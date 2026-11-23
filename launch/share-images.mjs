@@ -15,7 +15,7 @@ const f = (p) => pathToFileURL(join(root, p)).href;
 const CARDS = [
   ['home-en', ['Make beats in', 'your browser.'], 'Neusic Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view. Free to make music.', 'neusicwave.com', 'shot:hero'],
   ['home-es', ['Haz beats en', 'tu navegador.'], 'Neusic Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Hacer música es gratis.', 'neusicwave.com/es', 'shot:hero'],
-  ['release-pack', ['Release Pack', '$125 flat.'], 'Cover artwork, a bio and press kit, and promo clips for artists who need help developing.', 'neusicwave.com/release-pack', 'none'],
+  ['release-pack', ['Release Pack', '$125 flat.'], 'Cover artwork and a bio and press kit for artists who need help developing.', 'neusicwave.com/release-pack', 'none'],
   ['release-pack-privacy', ['Release Pack', 'privacy notice'], 'What NeusicWave does with the files and details you send through the Release Pack form.', 'neusicwave.com/release-pack/privacy', 'none'],
   ['books', ['Monetize', 'Your Music'], 'Stop performing. Start owning. A practical guide for independent artists, by Anderson Paulino.', 'neusicwave.com/books', 'book'],
   ['studio-door', ['A studio in', 'your browser.'], 'Neusic Studio. Play first; come in when it sounds good. Free to make music.', 'studio.neusicwave.com', 'shot:hero'],
