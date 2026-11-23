@@ -274,6 +274,7 @@ def page(lang, t):
   {REF_JS}
   <script type="module" src="/scripts/site/main.js?v=9"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Site Pulse: one cookie-less page view (see the Privacy Policy) --><script>try{{navigator.sendBeacon('https://site-pulse.bns-foundry-site.workers.dev/e',JSON.stringify({{s:'nw',p:location.pathname,r:document.referrer}}))}}catch(e){{}}</script>
 </body>
 </html>
 '''
