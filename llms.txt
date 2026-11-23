@@ -1,0 +1,15 @@
+# NeusicWave
+
+> NeusicWave makes Neusic Studio, a music studio (DAW) that runs in a web browser on phones, tablets and computers, made by Anderson Paulino. Making music in it is free; saving and export cost $5 for 24 hours (Session Pass) or $50 once (Studio).
+
+## Neusic Studio
+
+- [Neusic Studio, English](https://neusicwave.com/): what is inside (channel rack, playlist, sound browser and sampler, piano roll, mixer, DJ view, phone layout), what is new, prices and answers to common questions.
+- [Neusic Studio, Spanish](https://neusicwave.com/es/): the same page in Spanish.
+- [Open the studio](https://studio.neusicwave.com/): the app itself.
+- [Terms of Use](https://studio.neusicwave.com/terms) and [Privacy Policy](https://studio.neusicwave.com/privacy).
+
+## Also from NeusicWave
+
+- [Release Pack](https://neusicwave.com/release-pack/): cover artwork, a bio and press kit, and promo clips for independent artists, $125 flat; an optional search presence (SEO) add-on is $62.
+- [Monetize Your Music](https://neusicwave.com/books/): a practical guide for independent artists by Anderson Paulino.

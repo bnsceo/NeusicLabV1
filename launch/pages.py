@@ -1,109 +1,185 @@
 #!/usr/bin/env python3
 """Writes the landing page in English (/) and Spanish (/es/). Run: python3 launch/pages.py
-OPEN = False while Neusic Studio is invite-only (the page asks for an invite); set it to True on launch day and run again."""
+The pictures are real screenshots of the studio (launch/studio-shots.mjs, then launch/studio-images.sh); the share images come from launch/share-images.mjs.
+Keep both languages in step: every key in T['en'] has its Spanish twin in T['es']."""
 import os, json
-OPEN = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+SITE = 'https://neusicwave.com'
 STUDIO = 'https://studio.neusicwave.com/'
-DJ = STUDIO + 'dj'
+TERMS, PRIVACY = STUDIO + 'terms', STUDIO + 'privacy'
+# (name, width, height) of each screenshot at its largest size; the page asks for the 1200 or 2000 wide WebP, a JPEG for old browsers
+SHOTS = {'hero': (2000, 1250), 'rack': (2000, 556), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
+PRICES = ('0', '5', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
 T = {
- 'en': dict(path='index.html', url='https://neusicwave.com/', other=('/es/', 'Español', 'es'), locale='en_US',
-  title='Neusic Studio: make a beat in your browser | NeusicWave',
-  desc='A music studio in your browser: drum patterns, 18 genre starters, recording and WAV export on any phone, tablet or computer. Free to make music.',
-  og_t='Neusic Studio: make a beat in your browser', og_d='A music studio in your browser. Nothing to install. Free to make music. Made by Anderson Paulino.',
-  skip='Skip to content', nav=('What is inside', 'Prices', 'Books', 'Release Pack'), books='/books/', open='Open Neusic Studio', ask='Request an invite', see='See the prices',
-  h1='Make a beat right here.', lead='Tap the pads, press play. This small board is a taste. Neusic Studio is the whole music studio, in your browser, with nothing to install.',
-  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear', hint='Eight steps, four drums. Tap any pad.',
-  in_h='What is inside the studio',
-  inside=[('Genre starters', 'Eighteen of them. Pick reggaeton, bachata, salsa, hip hop, dancehall or another, and a beat is playing.'), ('Drum patterns', 'Step grids like the one above, for every drum track.'),
-          ('Arrange and record', 'Lay parts out on a timeline, and record your voice or an instrument over them.'), ('Real sounds', 'A sampled bass and upright piano are built in, and you can load your own SoundFont files.'),
-          ('Export', 'Your finished track as a WAV file. What you make is yours.'), ('Any screen', 'Phone, tablet or computer. It opens in the browser you already have.')],
-  dj_h='New: the DJ view', dj_p='Two decks, a mixer, 16 sampler pads and a soundboard, inside Neusic Studio.', dj_pts=(('Tempo, beat grid and key', 'Every track you load gets them worked out for you.'), ('Free in the studio', 'Sync, hot cues, loops, beat jump and scratching on the platters.'), ('A soundboard to cut in', 'Air horn, scratch, rewind, bass drop, rimshot and more, ready to tap. Add your own sounds.'), ('Studio adds', 'Recorded sets, AutoMIX, MIDI controller mapping and headphone cue.')), dj_not='Not there yet: key lock, more than two decks, and scratching with a hardware jog wheel.', dj_btn='See the DJ view',
+ 'en': dict(path='index.html', url=SITE + '/', other=('/es/', 'Español', 'es'), locale='en_US', share='/social/home-en-v8.jpg',
+  title='Neusic Studio: a music studio in your browser | NeusicWave',
+  desc='Make beats in your browser with Neusic Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view on any phone or computer. Free to make music.',
+  og_t='Neusic Studio: make beats in your browser', og_d='A whole music studio in a browser tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install. Free to make music.',
+  og_alt='Neusic Studio, a music studio in your browser: the channel rack and playlist, with the words Make beats in your browser',
+  skip='Skip to content', nav=('Features', "What's new", 'Pricing', 'FAQ'), open='Open Neusic Studio', see='See the prices',
+  h1=('Make beats in', 'your browser.'),
+  lead='Neusic Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
+  facts=('Free to make music', '$5 for a day of saving and export', '$50 once to keep it'),
+  hero_alt='Neusic Studio in a browser: the channel rack with a drum pattern on its steps, open over the playlist and its pattern lanes',
+  in_h="See what's inside", in_p='Everything a beat needs, in one tab. F6, F7 and F8 open the rack, the piano roll and the sounds; Shift 2 and Shift 3 open the mixer and the DJ view.',
+  tour=[('rack', 'Channel rack', 'Patterns of drums, bass and keys on step rows. Paint steps, set swing and a length of up to 8 bars, mute or solo a row, and give every sound its own level and pan.',
+         'The channel rack: rows for kick, deep kick, snare, clap, hats and crash, with lit steps in a four-bar pattern'),
+        ('playlist', 'Playlist', 'Lay out the song. Pattern lanes on top, tracks below, markers for intro, verse, chorus and bridge, and coloured highlights for notes to yourself.',
+         'The playlist of the demo beat: eight coloured tracks across intro, verse, build, chorus and bridge markers'),
+        ('browser', 'Sound browser and sampler', 'Press F8 for every sound with its waveform. Click to hear it, drag it onto the rack or the playlist. The sampler trims, fades, reverses and pitches it, and the slicer cuts a loop into rack rows.',
+         'The sound browser with waveforms beside the sampler window, where a percussion loop is cut into eight slices'),
+        ('roll', 'Piano roll', 'Draw notes, drag them, set their velocity, snap them to the grid and follow a scale. Contour, the built-in synth under it, has 21 presets.',
+         'The piano roll editing a bass line, with velocity bars below and the Contour synth controls at the bottom'),
+        ('mixer', 'Mixer', 'A strip for every track with level, pan, mute and solo, sends to an effects bus, and EQ, compressor, drive, reverb and echo to add.',
+         'The mixer with nine strips and a master strip, meters moving while the demo beat plays'),
+        ('dj', 'DJ view', 'Two decks with tempo, key and beat grid worked out for every track, a crossfader, hot cues, loops, sync and a soundboard to cut in. Studio adds recorded sets, AutoMIX and MIDI controller mapping.',
+         'The DJ view: deck A playing an 88 BPM practice track in A minor, deck B loaded at 92 BPM, the mixer between them and the soundboard below'),
+        ('phone', 'On a phone', 'The same studio laid out for a thumb: rack, editor and sounds in tabs under the music, and a top bar you can rearrange or fold to one row.',
+         'Neusic Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
+  dj_not='Not in the DJ view yet: key lock, more than two decks, and scratching with a hardware jog wheel.',
+  try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
+  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear',
+  new_h="What's new", new_p='In the November 2026 studio update.',
+  news=[('Sound browser and sampler', 'Every sound with its waveform, drag and drop onto the rack or the playlist, a sampler window and a slicer.'),
+        ('Phone workspace', 'Rack, editor and sounds in tabs under the music, a split you can drag, and the timeline tools in the bar.'),
+        ('Modular toolbar', 'Drag a top-bar module by its label and hide the ones you do not use. On a phone, build your own bar or fold it to one row.'),
+        ('A level for every sound', 'Level and pan on every row of the channel rack and the drum grid.'),
+        ('Export dialog', 'Export a WAV of the whole song or only the loop, see the time left, and cancel at any point.')],
   pr_h='Free to make. Pay to keep.',
-  plans=[('Free', '$0', '', ['Every instrument, pattern, genre and recording tool', 'Nothing is saved when you close it', 'No export']),
+  plans=[('Free', '$0', 'always', ['Every instrument, pattern, genre starter and recording tool', 'Nothing is saved when you close it', 'No export']),
          ('Session Pass', '$5', 'for 24 hours', ['Save, reopen and export for a day', 'When it ends, your projects stay in your browser, locked, until you get another pass or Studio']),
          ('Studio', '$50', 'once', ['Save and reopen your projects', 'Export any time', 'Every update we release'])],
-  fine='Prices in US dollars. Secure checkout by Stripe. Refunds within 14 days: see the <a href="https://studio.neusicwave.com/terms">Terms of Use</a>.',
-  inv_h='It is invite-only for now.', inv_p='Neusic Studio is in a private preview. Leave your email and an invite link arrives when there is room.',
-  inv_ph='you@example.com', inv_note='What do you make? (optional)',
-  inv_fine='We keep your email, your note and your country for up to 90 days, only to send you an invite. Ask us to delete it any time. <a href="https://studio.neusicwave.com/privacy">Privacy</a>',
-  m_bad='That email address looks incomplete. Check it and try again.', m_off='You seem to be offline. Reconnect and try again.', m_send='Sending…', m_fail='We could not send that just now. Try again in a minute.', m_ok='Thanks. When there is room, your invite link will arrive by email.',
-  bk_h='Also from NeusicWave', pk_h='Release Pack', pk_tag='The pack', pk_addon_tag='Optional add-on', pk_addon_h='Search presence (SEO)', pk_addon_price='+$62', pk_addon_p='We improve how you show up in search, using the information you send. The more you send, the more we can do.', pk_p='For artists who need help developing. You make the music; we build the pieces a release needs around it. A person approves everything before it goes out.', pk_flat='flat', pk_keep='One price for the pack. You keep everything.', pk_btn='See the Release Pack', pk_note='', pk_items=(('Cover artwork', 'Three directions built from your sound and look, plus the crops every platform needs.'), ('Bio + press kit', 'Written from facts you confirm.'), ('Promo clips', 'Short vertical clips and caption drafts for TikTok, Reels and Shorts.')), bk='<b>Monetize Your Music.</b> Stop performing. Start owning. <a href="/books/">About the book</a> · <a href="https://www.amazon.com/dp/B0H962CWC6" rel="noopener">On Amazon</a>',
-  terms='Terms of Use', privacy='Privacy Policy', made='made by Anderson Paulino'),
- 'es': dict(path='es/index.html', url='https://neusicwave.com/es/', other=('/', 'English', 'en'), locale='es_LA',
-  title='Neusic Studio: haz un beat en tu navegador | NeusicWave',
-  desc='Un estudio de música en tu navegador: patrones de batería, 18 géneros para empezar, grabación y exportación WAV. Gratis para hacer música.',
-  og_t='Neusic Studio: haz un beat en tu navegador', og_d='Un estudio de música en tu navegador. Sin instalar nada. Hacer música es gratis. Hecho por Anderson Paulino.',
-  skip='Saltar al contenido', nav=('Qué trae', 'Precios', 'Libros', 'Release Pack'), books='/books/', open='Abrir Neusic Studio', ask='Pide una invitación', see='Ver los precios',
-  h1='Haz un beat aquí mismo.', lead='Toca los pads y dale a reproducir. Este tablero es una probadita. Neusic Studio es el estudio completo, en tu navegador, sin instalar nada.',
-  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', clear='Borrar', hint='Ocho pasos, cuatro tambores. Toca cualquier pad.',
-  in_h='Qué trae el estudio',
-  inside=[('Géneros para empezar', 'Dieciocho. Elige reguetón, bachata, salsa, hip hop, dancehall u otro, y ya suena un beat.'), ('Patrones de batería', 'Cuadrículas de pasos como la de arriba, para cada pista de batería.'),
-          ('Arregla y graba', 'Ordena las partes en una línea de tiempo y graba tu voz o un instrumento encima.'), ('Sonidos reales', 'Trae un bajo y un piano vertical sampleados, y puedes cargar tus propios archivos SoundFont.'),
-          ('Exporta', 'Tu tema terminado en un archivo WAV. Lo que haces es tuyo.'), ('Cualquier pantalla', 'Teléfono, tableta o computadora. Se abre en el navegador que ya tienes.')],
-  dj_h='Nuevo: la vista DJ', dj_p='Dos platos, una mezcladora, 16 pads de muestras y una botonera de sonidos, dentro de Neusic Studio.', dj_pts=(('Tempo, cuadrícula de pulsos y tonalidad', 'Cada pista que cargas los recibe de forma automática.'), ('Gratis en el estudio', 'Sincronizar, puntos de cue, bucles, salto de pulsos y scratch en los platos.'), ('Una botonera para meter sonidos', 'Bocina, scratch, rewind, caída de bajo, rimshot y más, listos para tocar. Añade tus propios sonidos.'), ('Studio añade', 'Sets grabados, AutoMIX, mapeo de controladores MIDI y cue en auriculares.')), dj_not='Todavía no: bloqueo de tonalidad, más de dos platos y scratch con una rueda física.', dj_btn='Ver la vista DJ',
+  fine=f'Prices in US dollars. Secure checkout by Stripe. Refunds within 14 days: see the <a href="{TERMS}">Terms of Use</a>.',
+  faq_h='Questions',
+  faq=[('Is Neusic Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Session Pass ($5 for 24 hours) or Studio ($50 once).'),
+       ('Do I need to install anything?', 'No. Neusic Studio opens in the browser you already have, on a phone, a tablet or a computer.'),
+       ('Where are my projects kept?', 'In your browser, on your device. When a Session Pass ends, your projects stay there, locked, until you get another pass or Studio.'),
+       ('Can I use my own sounds?', 'Yes. Import WAV, MP3 or FLAC files, drag sounds from the sound browser onto the rack or the playlist, record your voice or an instrument, and load your own SoundFont (.sf2) files.'),
+       ('Does it work with MIDI?', 'A MIDI keyboard can play the instruments. In the DJ view, Studio adds MIDI controller mapping.'),
+       ('Who owns the music I make?', 'You do. What you make and export is yours.'),
+       ('Can I get a refund?', 'Yes, within 14 days of buying. The Terms of Use have the details.')],
+  also_h='Also from NeusicWave',
+  pk_h='Release Pack', pk_p='For artists who need help developing. You make the music; we build the pieces a release needs around it: cover artwork, a bio and press kit, and short promo clips. A person approves everything before it goes out.',
+  pk_price='$125 flat', pk_addon='Optional search presence (SEO) add-on, +$62.', pk_btn='See the Release Pack', pk_note='',
+  bk_h='Monetize Your Music', bk_p='Stop performing. Start owning. A practical guide for independent artists, by Anderson Paulino.', bk_btn='About the book', bk_amz='On Amazon',
+  bk_alt='Cover of the book Monetize Your Music', terms='Terms of Use', privacy='Privacy Policy', made='Made by Anderson Paulino'),
+ 'es': dict(path='es/index.html', url=SITE + '/es/', other=('/', 'English', 'en'), locale='es_LA', share='/social/home-es-v8.jpg',
+  title='Neusic Studio: estudio de música en tu navegador | NeusicWave',
+  desc='Haz beats en tu navegador con Neusic Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ en tu teléfono o computadora. Es gratis.',
+  og_t='Neusic Studio: haz beats en tu navegador', og_d='Un estudio de música completo en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada. Hacer música es gratis.',
+  og_alt='Neusic Studio, un estudio de música en tu navegador: el rack de canales y la playlist, con las palabras Haz beats en tu navegador',
+  skip='Saltar al contenido', nav=('Funciones', 'Novedades', 'Precios', 'Preguntas'), open='Abrir Neusic Studio', see='Ver los precios',
+  h1=('Haz beats en', 'tu navegador.'),
+  lead='Neusic Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
+  facts=('Hacer música es gratis', '$5 por un día de guardar y exportar', '$50 una vez para quedártelo'),
+  hero_alt='Neusic Studio en un navegador: el rack de canales con un patrón de batería en sus pasos, abierto sobre la playlist y sus carriles de patrones',
+  in_h='Mira lo que trae', in_p='Todo lo que pide un beat, en una pestaña. F6, F7 y F8 abren el rack, el piano roll y los sonidos; Shift 2 y Shift 3 abren el mezclador y la vista DJ.',
+  tour=[('rack', 'Rack de canales', 'Patrones de batería, bajo y teclados en filas de pasos. Pinta pasos, ajusta el swing y una duración de hasta 8 compases, silencia o deja sola una fila, y dale a cada sonido su propio nivel y paneo.',
+         'El rack de canales: filas de bombo, bombo grave, caja, palmada, hi-hats y crash, con pasos encendidos en un patrón de cuatro compases'),
+        ('playlist', 'Playlist', 'Arma la canción. Carriles de patrones arriba, pistas abajo, marcadores para intro, verso, coro y puente, y resaltados de colores para tus notas.',
+         'La playlist del beat de demostración: ocho pistas de colores entre los marcadores de intro, verso, subida, coro y puente'),
+        ('browser', 'Explorador de sonidos y sampler', 'Pulsa F8 y ves cada sonido con su forma de onda. Haz clic para oírlo y arrástralo al rack o a la playlist. El sampler lo recorta, le pone fundidos, lo invierte y le cambia el tono, y el cortador parte un loop en filas del rack.',
+         'El explorador de sonidos con formas de onda junto a la ventana del sampler, donde un loop de percusión se corta en ocho partes'),
+        ('roll', 'Piano roll', 'Dibuja notas, muévelas, ajusta su velocidad, ajústalas a la cuadrícula y sigue una escala. Contour, el sintetizador que trae debajo, tiene 21 presets.',
+         'El piano roll editando una línea de bajo, con las barras de velocidad abajo y los controles del sintetizador Contour al pie'),
+        ('mixer', 'Mezclador', 'Una tira por pista con nivel, paneo, silencio y solo, envíos a un bus de efectos, y EQ, compresor, saturación, reverb y eco para añadir.',
+         'El mezclador con nueve tiras y la tira master, con los medidores moviéndose mientras suena el beat de demostración'),
+        ('dj', 'Vista DJ', 'Dos platos con el tempo, la tonalidad y la cuadrícula de pulsos de cada pista calculados, crossfader, hot cues, bucles, sincronía y una botonera para meter sonidos. Studio añade sets grabados, AutoMIX y mapeo de controladores MIDI.',
+         'La vista DJ: el plato A tocando una pista de práctica a 88 BPM en la menor, el plato B cargado a 92 BPM, el mezclador entre ambos y la botonera abajo'),
+        ('phone', 'En el teléfono', 'El mismo estudio pensado para el pulgar: rack, editor y sonidos en pestañas bajo la música, y una barra superior que puedes reordenar o plegar a una fila.',
+         'Neusic Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
+  dj_not='Todavía no en la vista DJ: bloqueo de tonalidad, más de dos platos y scratch con una rueda física.',
+  try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
+  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', clear='Borrar',
+  new_h='Novedades', new_p='En la actualización del estudio de noviembre de 2026.',
+  news=[('Explorador de sonidos y sampler', 'Cada sonido con su forma de onda, arrastrar y soltar en el rack o la playlist, una ventana de sampler y un cortador.'),
+        ('Espacio de trabajo en el teléfono', 'Rack, editor y sonidos en pestañas bajo la música, una división que puedes arrastrar y las herramientas de la línea de tiempo en la barra.'),
+        ('Barra de herramientas modular', 'Arrastra un módulo de la barra por su etiqueta y oculta los que no usas. En el teléfono, arma tu propia barra o pliégala a una fila.'),
+        ('Un nivel para cada sonido', 'Nivel y paneo en cada fila del rack de canales y de la cuadrícula de batería.'),
+        ('Ventana de exportación', 'Exporta un WAV de toda la canción o solo del bucle, mira el tiempo que falta y cancela cuando quieras.')],
   pr_h='Hacer es gratis. Guardar se paga.',
-  plans=[('Gratis', '$0', '', ['Todos los instrumentos, patrones, géneros y la grabación', 'Nada se guarda al cerrar', 'Sin exportar']),
+  plans=[('Gratis', '$0', 'siempre', ['Todos los instrumentos, patrones, géneros para empezar y la grabación', 'Nada se guarda al cerrar', 'Sin exportar']),
          ('Pase de sesión', '$5', 'por 24 horas', ['Guarda, reabre y exporta durante un día', 'Al terminar, tus proyectos quedan en tu navegador, bloqueados, hasta que tengas otro pase o Studio']),
          ('Studio', '$50', 'una sola vez', ['Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'Todas las actualizaciones'])],
-  fine='Precios en dólares de EE. UU. Pago seguro con Stripe. Reembolsos dentro de 14 días: mira los <a href="https://studio.neusicwave.com/terms">Términos de uso</a> (en inglés).',
-  inv_h='Por ahora es solo con invitación.', inv_p='Neusic Studio está en vista previa privada. Deja tu correo y te llega un enlace de invitación cuando haya lugar.',
-  inv_ph='tu@correo.com', inv_note='¿Qué música haces? (opcional)',
-  inv_fine='Guardamos tu correo, tu nota y tu país hasta 90 días, solo para enviarte la invitación. Pídenos borrarlo cuando quieras. <a href="https://studio.neusicwave.com/privacy">Privacidad</a> (en inglés)',
-  m_bad='Ese correo parece incompleto. Revísalo e inténtalo otra vez.', m_off='Parece que no tienes conexión. Conéctate e inténtalo otra vez.', m_send='Enviando…', m_fail='No pudimos enviarlo ahora. Inténtalo en un minuto.', m_ok='Gracias. Cuando haya lugar, tu enlace de invitación llegará por correo.',
-  bk_h='También de NeusicWave', pk_h='Release Pack', pk_tag='El pack', pk_addon_tag='Opcional', pk_addon_h='Presencia en buscadores (SEO)', pk_addon_price='+$62', pk_addon_p='Mejoramos cómo apareces en las búsquedas, con la información que nos envías. Mientras más nos envíes, más podemos hacer.', pk_p='Para artistas que necesitan ayuda para desarrollarse. Tú haces la música; nosotros armamos lo que un lanzamiento necesita a su alrededor. Una persona aprueba todo antes de que salga.', pk_flat='precio único', pk_keep='Un solo precio por el pack. Todo sigue siendo tuyo.', pk_btn='Ver el Release Pack', pk_note='La página del Release Pack está en inglés.', pk_items=(('Arte de portada', 'Tres direcciones basadas en tu sonido y tu estilo, más los recortes que pide cada plataforma.'), ('Bio y kit de prensa', 'Escritos con datos que tú confirmas.'), ('Clips promocionales', 'Clips verticales cortos y borradores de textos para TikTok, Reels y Shorts.')), bk='<b>Monetize Your Music.</b> Deja de actuar. Empieza a ser dueño. <a href="/books/">Sobre el libro</a> · <a href="https://www.amazon.com/dp/B0H962CWC6" rel="noopener">En Amazon</a> (en inglés)',
-  terms='Términos de uso', privacy='Política de privacidad', made='hecho por Anderson Paulino'),
+  fine=f'Precios en dólares de EE. UU. Pago seguro con Stripe. Reembolsos dentro de 14 días: mira los <a href="{TERMS}">Términos de uso</a> (en inglés).',
+  faq_h='Preguntas',
+  faq=[('¿Neusic Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase de sesión ($5 por 24 horas) o Studio ($50 una sola vez).'),
+       ('¿Tengo que instalar algo?', 'No. Neusic Studio se abre en el navegador que ya tienes, en un teléfono, una tableta o una computadora.'),
+       ('¿Dónde se guardan mis proyectos?', 'En tu navegador, en tu dispositivo. Cuando termina un Pase de sesión, tus proyectos se quedan ahí, bloqueados, hasta que tengas otro pase o Studio.'),
+       ('¿Puedo usar mis propios sonidos?', 'Sí. Importa archivos WAV, MP3 o FLAC, arrastra sonidos del explorador al rack o a la playlist, graba tu voz o un instrumento, y carga tus propios archivos SoundFont (.sf2).'),
+       ('¿Funciona con MIDI?', 'Un teclado MIDI puede tocar los instrumentos. En la vista DJ, Studio añade el mapeo de controladores MIDI.'),
+       ('¿De quién es la música que hago?', 'Tuya. Lo que haces y exportas es tuyo.'),
+       ('¿Puedo pedir un reembolso?', 'Sí, dentro de 14 días desde la compra. Los Términos de uso tienen los detalles.')],
+  also_h='También de NeusicWave',
+  pk_h='Release Pack', pk_p='Para artistas que necesitan ayuda para desarrollarse. Tú haces la música; nosotros armamos lo que un lanzamiento necesita a su alrededor: arte de portada, bio y kit de prensa, y clips promocionales cortos. Una persona aprueba todo antes de que salga.',
+  pk_price='$125 precio único', pk_addon='Opcional: presencia en buscadores (SEO), +$62.', pk_btn='Ver el Release Pack', pk_note=' (en inglés)',
+  bk_h='Monetize Your Music', bk_p='Deja de actuar. Empieza a ser dueño. Una guía práctica para artistas independientes, de Anderson Paulino (en inglés).', bk_btn='Sobre el libro', bk_amz='En Amazon',
+  bk_alt='Portada del libro Monetize Your Music', terms='Términos de uso', privacy='Política de privacidad', made='Hecho por Anderson Paulino'),
 }
 # A partner's link (/?ref=code) keeps its code on the links that lead on (the studio, the other language), so the studio can credit them. Nothing is stored on this site.
 REF_JS = """<script>(function(){var r=new URLSearchParams(location.search).get('ref');if(!/^[A-Za-z0-9_-]{3,24}$/.test(r||''))return;document.querySelectorAll('a[href^="https://studio.neusicwave.com"],a[href="/"],a[href="/es/"]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('ref',r);a.href=u.href})})()</script>"""
+SIZES = {'hero': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'rack': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'phone': '(min-width: 900px) 340px, 70vw'}
+
+def pic(name, alt, eager=False):
+    w, h = SHOTS[name]
+    small = 400 if name == 'phone' else 1200
+    big = 780 if name == 'phone' else 2000
+    sizes = SIZES.get(name, '(min-width: 900px) 64vw, calc(100vw - 32px)')
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<picture><source type="image/webp" srcset="/assets/studio/{name}-{small}.webp {small}w, /assets/studio/{name}-{big}.webp {big}w" sizes="{sizes}" />'
+            f'<img src="/assets/studio/{name}.jpg" alt="{alt}" width="{w}" height="{h}" {load} decoding="async" /></picture>')
+
+def ld(lang, t):
+    page_id = t['url'] + '#page'
+    app = {'@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Neusic Studio', 'url': STUDIO, 'applicationCategory': 'MultimediaApplication',
+           'applicationSubCategory': 'Digital audio workstation', 'operatingSystem': 'Any (web browser)', 'browserRequirements': 'A current web browser with JavaScript and Web Audio',
+           'inLanguage': ['en', 'es'], 'description': t['desc'], 'screenshot': [f'{SITE}/assets/studio/{n}.jpg' for n in ('hero', 'playlist', 'browser', 'mixer', 'dj', 'phone')],
+           'featureList': [x[1] for x in t['tour']], 'author': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'publisher': {'@id': SITE + '/#org'},
+           'offers': [{'@type': 'Offer', 'name': pl[0], 'price': p, 'priceCurrency': 'USD', 'url': STUDIO, 'description': f'{pl[2]}: ' + '; '.join(pl[3])}
+                      for p, pl in zip(PRICES, t['plans'])]}
+    return {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'NeusicWave', 'url': SITE + '/', 'logo': SITE + '/apple-touch-icon.png', 'email': 'hello@neusicwave.com',
+         'founder': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'sameAs': ['https://www.tiktok.com/@neusicwave1', 'https://www.instagram.com/neusicwave/']},
+        {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'NeusicWave', 'inLanguage': ['en', 'es'], 'publisher': {'@id': SITE + '/#org'}},
+        {'@type': 'WebPage', '@id': page_id, 'url': t['url'], 'name': t['title'], 'description': t['desc'], 'inLanguage': lang, 'isPartOf': {'@id': SITE + '/#website'},
+         'about': {'@id': SITE + '/#app'}, 'primaryImageOfPage': {'@type': 'ImageObject', 'url': f'{SITE}/assets/studio/hero.jpg', 'width': 1600, 'height': 1000}},
+        app,
+        {'@type': 'FAQPage', '@id': t['url'] + '#faq', 'inLanguage': lang, 'isPartOf': {'@id': page_id},
+         'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
+    ]}
 
 def page(lang, t):
-    go = f'<a class="btn go" href="{STUDIO}">{t["open"]}</a>' if OPEN else f'<a class="btn go" href="#invite">{t["ask"]}</a>'
-    inside = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in t['inside'])
-    dj_li = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in t['dj_pts'])
-    def plan(i, n, p, s, li):
-        best = ' class="best"' if i == 2 else ''
-        small = f' <small>{s}</small>' if s else ''
-        return f'<article{best}><h3>{n}</h3><p class="price">{p}{small}</p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
-    plans = ''.join(plan(i, *x) for i, x in enumerate(t['plans']))
-    pack_items = ''.join(f'<li><b>{a}</b> {b}</li>' for a, b in t['pk_items'])
-    pack_note = f'<p class="fine">{t["pk_note"]}</p>' if t['pk_note'] else ''
-    invite = '' if OPEN else f'''
-    <section class="invite" id="invite" aria-labelledby="invite-h">
-      <h2 id="invite-h">{t["inv_h"]}</h2>
-      <p class="lead">{t["inv_p"]}</p>
-      <form class="notify" action="{STUDIO}_api/request-invite" method="POST" novalidate data-bad="{t["m_bad"]}" data-off="{t["m_off"]}" data-send="{t["m_send"]}" data-fail="{t["m_fail"]}" data-ok="{t["m_ok"]}">
-        <div class="field"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="{t["inv_ph"]}" aria-label="Email" required /><button class="btn go" type="submit">{t["ask"]}</button></div>
-        <div class="field"><input id="note" name="note" type="text" maxlength="300" autocomplete="off" placeholder="{t["inv_note"]}" aria-label="{t["inv_note"]}" /></div>
-        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <p class="fine">{t["inv_fine"]}</p>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-'''
-    inv_js = '' if OPEN else '\n  <script src="/scripts/site/invite.js?v=1" defer></script>'
+    go = f'<a class="btn go" href="{STUDIO}">{t["open"]}</a>'
     home = '/' if lang == 'en' else '/es/'
     alt_locale = 'es_LA' if lang == 'en' else 'en_US'
-    ld_graph = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Organization', '@id': 'https://neusicwave.com/#org', 'name': 'NeusicWave', 'url': 'https://neusicwave.com/', 'logo': 'https://neusicwave.com/apple-touch-icon.png', 'founder': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'sameAs': ['https://www.tiktok.com/@neusicwave1', 'https://www.instagram.com/neusicwave/']},
-        {'@type': 'WebSite', '@id': 'https://neusicwave.com/#website', 'url': 'https://neusicwave.com/', 'name': 'NeusicWave', 'inLanguage': ['en', 'es'], 'publisher': {'@id': 'https://neusicwave.com/#org'}},
-        {'@type': 'SoftwareApplication', 'name': 'Neusic Studio', 'url': t['url'], 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any (web browser)', 'inLanguage': lang, 'description': t['desc'], 'author': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'publisher': {'@id': 'https://neusicwave.com/#org'}},
-    ]}
-    ld_json = json.dumps(ld_graph, ensure_ascii=False, separators=(',', ':'))
+    ids = ('features', 'new', 'pricing', 'faq')
+    nav = ''.join(f'<a href="#{i}">{n}</a>' for i, n in zip(ids, t['nav']))
+    def tour_item(x):
+        name, h, p, alt = x
+        note = f'<p class="note">{t["dj_not"]}</p>' if name == 'dj' else ''
+        return f'<article class="shot {name}" id="{name}"><figure>{pic(name, alt)}</figure><div class="say"><h3>{h}</h3><p>{p}</p>{note}</div></article>'
+    tour = ''.join(tour_item(x) for x in t['tour'])
+    news = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t['news'])
+    def plan(i, n, p, s, li):
+        return f'<article{" class=best" if i == 2 else ""}><h3>{n}</h3><p class="price">{p} <small>{s}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
+    plans = ''.join(plan(i, *x) for i, x in enumerate(t['plans']))
+    faq = ''.join(f'<div class="qa"><h3>{q}</h3><p>{a}</p></div>' for q, a in t['faq'])
+    ld_json = json.dumps(ld(lang, t), ensure_ascii=False, separators=(',', ':'))
+    share = SITE + t['share']
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#11131e" />
+  <meta name="theme-color" content="#0d0e10" />
   <title>{t["title"]}</title>
   <meta name="description" content="{t["desc"]}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Anderson Paulino" />
   <link rel="canonical" href="{t["url"]}" />
-  <link rel="alternate" hreflang="en" href="https://neusicwave.com/" />
-  <link rel="alternate" hreflang="es" href="https://neusicwave.com/es/" />
-  <link rel="alternate" hreflang="x-default" href="https://neusicwave.com/" />
+  <link rel="alternate" hreflang="en" href="{SITE}/" />
+  <link rel="alternate" hreflang="es" href="{SITE}/es/" />
+  <link rel="alternate" hreflang="x-default" href="{SITE}/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NeusicWave" />
   <meta property="og:locale" content="{t["locale"]}" />
@@ -111,107 +187,99 @@ def page(lang, t):
   <meta property="og:url" content="{t["url"]}" />
   <meta property="og:title" content="{t["og_t"]}" />
   <meta property="og:description" content="{t["og_d"]}" />
-  <meta property="og:image" content="https://neusicwave.com/social/neusicwave-share-v7.jpg" />
+  <meta property="og:image" content="{share}" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{t["og_t"]}, {t["made"]}" />
+  <meta property="og:image:alt" content="{t["og_alt"]}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{t["og_t"]}" />
   <meta name="twitter:description" content="{t["og_d"]}" />
-  <meta name="twitter:image" content="https://neusicwave.com/social/neusicwave-share-v7.jpg" />
+  <meta name="twitter:image" content="{share}" />
+  <meta name="twitter:image:alt" content="{t["og_alt"]}" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/site/launch.css?v=9" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=10" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
   <a class="skip" href="#main">{t["skip"]}</a>
-  <canvas id="light" aria-hidden="true"></canvas>
   <header class="top">
-    <a class="brand" href="{home}"><img src="/assets/site/logo.jpg" alt="" width="40" height="40" /><span>NeusicWave</span></a>
-    <nav aria-label="Main"><a href="#inside">{t["nav"][0]}</a><a href="#prices">{t["nav"][1]}</a><a href="{t["books"]}">{t["nav"][2]}</a><a href="/release-pack/">{t["nav"][3]}</a></nav>
+    <a class="brand" href="{home}"><img src="/assets/site/logo-72.webp" alt="" width="36" height="36" /><span>NeusicWave</span></a>
+    <nav aria-label="Main">{nav}</nav>
     <a class="lang" href="{t["other"][0]}" hreflang="{t["other"][2]}" lang="{t["other"][2]}">{t["other"][1]}</a>
     {go}
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="title">
-      <div class="say">
-        <p class="kicker">Neusic Studio</p>
-        <h1 id="title">{t["h1"]}</h1>
+      <h1 id="title"><span class="l"><span>{t["h1"][0]}</span></span> <span class="l"><span>{t["h1"][1]}</span></span></h1>
+      <div class="pitch">
         <p class="lead">{t["lead"]}</p>
-        <p class="acts">{go}<a class="btn" href="#prices">{t["see"]}</a></p>
+        <p class="acts">{go}<a class="btn" href="#pricing">{t["see"]}</a></p>
+        <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
       </div>
-      <div class="board">
-        <div class="well">
-          <canvas id="pads" aria-hidden="true"></canvas>
-          <p class="nogl">{t["nogl"]}</p>
-          <ol class="rows" aria-hidden="true">{"".join(f"<li>{r}</li>" for r in t["rows"])}</ol>
-        </div>
-        <p class="keys"><button id="play" class="btn round" type="button" aria-pressed="false" data-play="{t["play"]}" data-stop="{t["stop"]}"><i aria-hidden="true"></i><span>{t["play"]}</span></button><button id="clear" class="btn" type="button">{t["clear"]}</button><span class="hint">{t["hint"]}</span></p>
-      </div>
-    </section>
-{invite}
-    <section class="inside" id="inside" aria-labelledby="inside-h">
-      <h2 id="inside-h">{t["in_h"]}</h2>
-      <ul>{inside}</ul>
+      <figure class="screen">{pic("hero", t["hero_alt"], eager=True)}</figure>
     </section>
 
-    <section class="dj" id="dj" aria-labelledby="dj-h">
-      <h2 id="dj-h">{t["dj_h"]}</h2>
-      <p class="lead">{t["dj_p"]}</p>
-      <div class="pack-card dj-card">
-        <div class="dj-deck" aria-hidden="true"><i class="plat"></i><i class="xf"></i><i class="plat"></i><canvas id="decks"></canvas></div>
-        <ul>{dj_li}</ul>
-      </div>
-      <p class="fine">{t["dj_not"]}</p>
-      <p class="acts"><a class="btn" href="{DJ}">{t["dj_btn"]}</a></p>
+    <section class="tour" id="features" aria-labelledby="features-h">
+      <div class="head"><h2 id="features-h">{t["in_h"]}</h2><p>{t["in_p"]}</p></div>
+      {tour}
     </section>
 
-    <section class="prices" id="prices" aria-labelledby="prices-h">
-      <h2 id="prices-h">{t["pr_h"]}</h2>
+    <section class="try" id="try" aria-labelledby="try-h">
+      <div class="head"><h2 id="try-h">{t["try_h"]}</h2><p>{t["try_p"]}</p>
+        <p class="keys"><button id="play" class="btn go round" type="button" aria-pressed="false" data-play="{t["play"]}" data-stop="{t["stop"]}"><i aria-hidden="true"></i><span>{t["play"]}</span></button><button id="clear" class="btn" type="button">{t["clear"]}</button></p></div>
+      <div class="well">
+        <canvas id="pads" aria-hidden="true"></canvas>
+        <p class="nogl">{t["nogl"]}</p>
+        <ol class="rows" aria-hidden="true">{"".join(f"<li>{r}</li>" for r in t["rows"])}</ol>
+      </div>
+    </section>
+
+    <section class="new" id="new" aria-labelledby="new-h">
+      <div class="head"><h2 id="new-h">{t["new_h"]}</h2><p>{t["new_p"]}</p></div>
+      <ul>{news}</ul>
+    </section>
+
+    <section class="prices" id="pricing" aria-labelledby="pricing-h">
+      <h2 id="pricing-h">{t["pr_h"]}</h2>
       <div class="plans">{plans}</div>
       <p class="acts">{go}</p>
       <p class="fine">{t["fine"]}</p>
     </section>
 
-    <section class="pack" id="release-pack" aria-labelledby="pack-h">
-      <h2 id="pack-h">{t["pk_h"]}</h2>
-      <p class="lead">{t["pk_p"]}</p>
-      <div class="pack-card">
-        <div class="pack-buy">
-          <p class="pack-tag">{t["pk_tag"]}</p>
-          <p class="price">$125 <small>{t["pk_flat"]}</small></p>
-          <p>{t["pk_keep"]}</p>
-          <p class="acts"><a class="btn go" href="/release-pack/">{t["pk_btn"]}</a></p>{pack_note}
-        </div>
-        <ul>{pack_items}</ul>
-      </div>
-      <div class="pack-addon">
-        <p class="pack-addon-head"><span>{t["pk_addon_tag"]}</span><b>{t["pk_addon_h"]}</b><em>{t["pk_addon_price"]}</em></p>
-        <p>{t["pk_addon_p"]}</p>
-      </div>
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">{t["faq_h"]}</h2>
+      {faq}
     </section>
 
-    <section class="book" aria-labelledby="book-h">
-      <h2 id="book-h">{t["bk_h"]}</h2>
-      <p>{t["bk"]}</p>
+    <section class="also" aria-labelledby="also-h">
+      <h2 id="also-h">{t["also_h"]}</h2>
+      <div class="pair">
+        <article class="pack"><h3>{t["pk_h"]}</h3><p class="price">{t["pk_price"]}</p><p>{t["pk_p"]}</p><p class="fine">{t["pk_addon"]}</p><p class="acts"><a class="btn" href="/release-pack/">{t["pk_btn"]}</a>{t["pk_note"]}</p></article>
+        <article class="book"><img src="/books/monetize-your-music-cover.jpg" alt="{t["bk_alt"]}" width="832" height="1248" loading="lazy" decoding="async" /><div><h3>{t["bk_h"]}</h3><p>{t["bk_p"]}</p><p class="acts"><a class="btn" href="/books/">{t["bk_btn"]}</a><a class="btn" href="https://www.amazon.com/dp/B0H962CWC6" rel="noopener">{t["bk_amz"]}</a></p></div></article>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>NeusicWave · {t["made"]} · <a href="mailto:hello@neusicwave.com">hello@neusicwave.com</a></p>
-    <p><a href="https://studio.neusicwave.com/terms">{t["terms"]}</a><a href="https://studio.neusicwave.com/privacy">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave1" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></p>
+    <p class="mark">NeusicWave</p>
+    <nav aria-label="Footer"><a href="{STUDIO}">Neusic Studio</a><a href="/release-pack/">Release Pack</a><a href="/books/">Books</a><a href="{TERMS}">{t["terms"]}</a><a href="{PRIVACY}">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave1" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></nav>
+    <p>{t["made"]} · <a href="mailto:hello@neusicwave.com">hello@neusicwave.com</a></p>
   </footer>
   {REF_JS}
-  <script type="module" src="/scripts/site/main.js?v=8"></script>{inv_js}
+  <script type="module" src="/scripts/site/main.js?v=9"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
+assert T['en'].keys() == T['es'].keys(), 'English and Spanish must have the same keys'
+assert all(pl[1] == '$' + p for t in T.values() for p, pl in zip(PRICES, t['plans'])), 'the plans and the JSON-LD prices differ'
+assert all(len(T['en'][k]) == len(T['es'][k]) for k in ('tour', 'news', 'plans', 'faq', 'nav')), 'English and Spanish lists must match'
 for lang, t in T.items():
     p = os.path.join(ROOT, t['path']); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(page(lang, t)); print(t['path'], 'written')

@@ -2,7 +2,6 @@
 // The pads and the surface are one colour; all the depth is light and shadow, worked out in the shaders.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { emit } from './beat.js';
 
 const cv = document.getElementById('pads');
 const COLS = 8, ROWS = 4, N = COLS * ROWS;
@@ -107,10 +106,9 @@ function start() {
   // Clock. shortcut: steps are timed on animation frames, fine for a demo board; the Studio schedules on the audio clock.
   let step = -1, t0 = performance.now() / 1000, last = t0, raf = 0, W = 1, H = 1, hot = true, dist = 10, visible = true, idle = !still, idleStep = -1;
   const tilt = [0, 0], tiltTo = [0, 0]; // the camera sways a little toward the pointer
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), wp = new THREE.Vector3();
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const place = () => { camera.position.set(tilt[0] * 0.4, dist * 0.86 + tilt[1] * 0.25, dist * 0.52); camera.lookAt(0, 0, 0.1); };
   // Tell the hero light a drum played, and where on the page its pad is.
-  function beat(r, i) { const b = cv.getBoundingClientRect(); pads[i].getWorldPosition(wp); wp.project(camera); emit(r, i % COLS, b.left + (wp.x * 0.5 + 0.5) * b.width, b.top + (0.5 - wp.y * 0.5) * b.height); }
   function resize() {
     W = cv.clientWidth || 1; H = cv.clientHeight || 1; renderer.setSize(W, H, false); camera.aspect = W / H;
     // fit the board's width (and its height on wide screens) with the camera tilted down at it
@@ -124,7 +122,7 @@ function start() {
     if (document.hidden || !visible) return;
     if (playing) {
       const s = Math.floor((now - t0) / STEP) % COLS;
-      if (s !== step) { step = s; for (let r = 0; r < ROWS; r++) { const i = r * COLS + s; hit[i] = 1; if (on[i]) { sound(r); beat(r, i); } } hot = true; }
+      if (s !== step) { step = s; for (let r = 0; r < ROWS; r++) { const i = r * COLS + s; hit[i] = 1; if (on[i]) sound(r); } hot = true; }
     } else if (idle) {
       // until the first tap, a light runs along the board and rests a moment: it shows the pads are alive. Silent.
       const s = Math.floor(now * 8) % (COLS + 8);
@@ -147,7 +145,7 @@ function start() {
   cv.addEventListener('pointerdown', (e) => {
     const i = pick(e); if (i < 0) return;
     on[i] = on[i] ? 0 : 1; hit[i] = 1; hot = true; idle = false;
-    if (audio()) { ac.resume(); if (on[i]) { voice[Math.floor(i / COLS)](); beat(Math.floor(i / COLS), i); } }
+    if (audio()) { ac.resume(); if (on[i]) voice[Math.floor(i / COLS)](); }
   });
   if (!still && matchMedia('(hover: hover)').matches) {
     addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); tiltTo[0] = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)); tiltTo[1] = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2)); });
