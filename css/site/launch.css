@@ -1,20 +1,26 @@
-/* NeusicWave landing, v10. The studio's own look carried onto the page: a near-black ground, its panels one tone up, its red on the one action,
-   heavy condensed type (Archivo at its narrow width), square corners, and the real studio shown big. No shadows, gradients or rules. */
+/* NeusicWave landing, v11. The logo's look: the vinyl's blacks for the ground and panels, its neon (cyan > blue > violet > pink, the ring and the
+   waveform) on the one action and the few things that glow, brushed chrome for the big type. Every colour below is sampled from the logo's pixels
+   (python3 launch/logo-colours.py). Heavy condensed type (Archivo at its narrow width), square corners, the real studio shown big. */
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/assets/fonts/archivo-latin.woff2) format('woff2')}
-:root{--ground:#0d0e10;--panel:#17191c;--panel2:#1f2226;--ink:#f1f1ec;--soft:#a9adb3;--red:#e60012;--red-hi:#ff1f30;--red-ink:#ff5c66;
+:root{--ground:#040612;--panel:#141622;--panel2:#1e2132;--ink:#e1e0e6;--soft:#b2b1b6;
+  --cyan:#73c9ff;--blue:#8f88ff;--violet:#d75aff;--pink:#ff8bc2;--sheen:#6e4985;--chrome-hi:#e1e0e6;--chrome-mid:#cbcac8;--chrome-lo:#b2b1b6;--chrome-dark:#857487;
+  --neon:linear-gradient(90deg,var(--cyan),var(--blue) 36%,var(--violet) 68%,var(--pink));
+  --chrome:linear-gradient(180deg,var(--chrome-hi) 0%,var(--chrome-hi) 38%,var(--chrome-lo) 54%,var(--chrome-mid) 72%,var(--chrome-hi) 100%);
   --m:clamp(16px,2.6vw,40px);--gap:clamp(16px,2vw,32px);--sec:clamp(88px,12vw,200px);
   --display:clamp(48px,15vw,96px);--h2:clamp(40px,11vw,64px);--h3:clamp(24px,2.2vw,32px);--body:18px;--small:15px;
-  /* the pad board's shader reads these: its surface, and one colour per drum row, taken from the studio's track colours */
-  --bg:#17191c;--led:#e9a33b;--violet:#5bb5e0;--pink:#e58fd8;--pad-lift:.1}
-@media (min-width:900px){:root{--display:clamp(80px,9.4vw,168px);--h2:clamp(56px,6vw,104px)}}
+  /* the pad board's shader reads these: its surface, and the first drum row's colour (the others are --blue, --violet, --pink) */
+  --bg:#141622;--led:#73c9ff;--pad-lift:.1}
+@media (min-width:900px){:root{--display:clamp(76px,8.2vw,150px);--h2:clamp(56px,6vw,104px)}}
 *{box-sizing:border-box}
 html{color-scheme:dark;background:var(--ground);color:var(--ink);font:400 var(--body)/1.55 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 figure{margin:0}
-:focus-visible{outline:3px solid var(--red-ink);outline-offset:3px}
-::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+::selection{background:var(--violet);color:var(--ground)}
+/* brushed chrome on the big words, like the logo's wordmark */
+h1 .l>span,h2,.foot .mark{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
 .skip{position:absolute;left:-999px;top:10px;background:var(--ink);color:var(--ground);padding:10px 14px}.skip:focus{left:10px;z-index:9}
 h1,h2,h3{margin:0;font-weight:850;font-stretch:68%;letter-spacing:-.01em;line-height:.92;text-wrap:balance}
 h1{font-size:var(--display);line-height:.88}
@@ -23,10 +29,11 @@ h3{font-size:var(--h3);line-height:1.02;font-stretch:75%}
 p{margin:0}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;border-radius:2px;cursor:pointer;font:700 16px/1 Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none;background:var(--panel2);padding:15px 22px;transition:background-color .15s,transform .15s}
-.btn:hover{background:#2c3036}
+.btn:hover{background:#2a2e44}
 .btn:active{transform:translateY(1px)}
-.btn.go{background:var(--red);color:#fff}
-.btn.go:hover{background:var(--red-hi)}
+/* the one action wears the logo's neon; its dark text passes AA on every stop (6.5:1 or more) */
+.btn.go{background:var(--neon) 0 0/160% 100%;color:var(--ground);font-weight:800;transition:background-position .4s,transform .15s,box-shadow .3s}
+.btn.go:hover{background-position:100% 0;box-shadow:0 0 22px rgba(215,90,255,.45)}
 .btn.round i{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .btn.round[aria-pressed=true] i{width:11px;height:12px;border:0;background:currentColor}
 
@@ -41,14 +48,20 @@ p{margin:0}
 main{padding:0 var(--m)}
 section{padding-block:var(--sec) 0}
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:clamp(32px,7vh,96px)}
-.hero h1{grid-column:1/span 8}
+.hero .copy{grid-column:1/span 7;display:grid;align-content:center;gap:clamp(28px,4vh,44px)}
+.hero h1{width:fit-content}
+.hero h1::after{content:'';display:block;height:clamp(6px,.7vw,11px);margin-top:.12em;background:linear-gradient(180deg,var(--chrome-hi),var(--chrome-lo) 60%,var(--chrome-dark))} /* the logo's chrome underline */
+.disc{grid-column:8/-1;align-self:center;position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:end}
+.disc img,.disc canvas{position:absolute;inset:0;width:100%;height:100%}
+.disc canvas{opacity:0;transition:opacity .8s}
+.disc.live canvas{opacity:1}.disc.live img{opacity:0;transition:opacity .8s .2s}
 .hero .l{display:block;overflow:hidden;padding-bottom:.04em}
 .hero .l>span{display:inline-block;animation:rise .9s cubic-bezier(.16,.84,.24,1) both}
 .hero .l+.l>span{animation-delay:.11s}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-.pitch{grid-column:9/-1;align-self:end;display:grid;gap:24px;animation:fade .7s .45s ease-out both}
+.pitch{display:grid;gap:24px;animation:fade .7s .45s ease-out both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.lead{max-width:44ch}
+.lead{max-width:52ch}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--small);color:var(--soft)}
 .screen{grid-column:1/-1;margin-top:clamp(40px,6vh,72px);background:var(--panel)}
@@ -93,13 +106,15 @@ html.gl .rows{display:flex}
 .prices h2{max-width:14ch}
 .plans{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .plans article{display:grid;align-content:start;gap:18px;padding:clamp(24px,2.6vw,40px);background:var(--panel)}
-.plans .best{background:var(--red);color:#fff}
+.plans .best{border:2px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--neon) border-box;box-shadow:0 0 48px rgba(143,136,255,.18)}
+.best .price{background:var(--neon);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .price{font-size:var(--h2);font-weight:850;font-stretch:68%;line-height:.9;letter-spacing:-.01em}
 .price small{font-size:var(--small);font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--soft)}
-.best .price small{color:#fff}
+.best .price small{-webkit-text-fill-color:var(--soft)}
 .plans ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .prices .acts{margin-top:40px}
 .fine{margin-top:20px;font-size:var(--small);color:var(--soft)}
+.fine a,.qa a{color:var(--cyan)}
 
 .faq h2{margin-bottom:clamp(32px,4vw,56px)}
 .qa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;margin-inline:calc(var(--m) * -1);padding:clamp(28px,3.4vw,52px) var(--m)}
@@ -118,10 +133,11 @@ html.gl .rows{display:flex}
 .foot{margin-top:var(--sec);padding:0 var(--m) 40px;display:grid;gap:24px;color:var(--soft);font-size:var(--small)}
 .foot .mark{font-size:20.4vw;font-weight:850;font-stretch:68%;letter-spacing:-.02em;line-height:.8;color:var(--ink);margin-left:-.03em;white-space:nowrap}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
-.foot a{text-decoration:none;color:var(--ink)}.foot a:hover{text-decoration:underline}
+.foot a{text-decoration:none;color:var(--ink)}.foot a:hover{color:var(--cyan)}
+.foot .wave{display:block;width:100%;height:clamp(36px,5vw,72px)}
 
 @media (max-width:1100px){
-  .hero h1,.pitch{grid-column:1/-1}.pitch{margin-top:28px}
+  .hero .copy{grid-column:1/-1}.disc{grid-column:1/-1;justify-self:center;max-width:min(520px,100%);margin-top:clamp(24px,4vh,40px)}
   .head h2,.head p{grid-column:1/-1}
   .try .head,.well{grid-column:1/-1}
   .new .head{position:static}.new .head,.new ul{grid-column:1/-1}.new ul{margin-top:40px}

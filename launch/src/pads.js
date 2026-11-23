@@ -1,7 +1,8 @@
-// NeusicWave landing: a neumorphic drum-pad board drawn in WebGL (Three.js, two custom shaders) that really plays.
+// NeusicWave landing: a drum-pad board drawn in WebGL (Three.js, two custom shaders) that really plays.
 // The pads and the surface are one colour; all the depth is light and shadow, worked out in the shaders.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { emit } from './beat.js'; // tells the hero's vinyl scene which drum played
 
 const cv = document.getElementById('pads');
 const COLS = 8, ROWS = 4, N = COLS * ROWS;
@@ -20,9 +21,9 @@ function start() {
   const lift = (parseFloat(css.getPropertyValue('--pad-lift')) || 1).toFixed(4);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, 2, 0.1, 100);
   const press = new Float32Array(N), hit = new Float32Array(N), on = Float32Array.from(pattern), lit = new Float32Array(N);
-  // Each drum has its own light, from the page's neon: kick cyan, snare violet, hat pink, rim pale. The hero light uses the same four.
+  // Each drum has its own light, in the order of the logo's neon: kick cyan, snare blue, hat violet, rim pink (the same colours as the hero's waveform).
   const neon = (v, d) => new THREE.Color(css.getPropertyValue(v).trim() || d);
-  const rowCols = [led, neon('--violet', '#a070ee'), neon('--pink', '#ff6fb0'), led.clone().lerp(new THREE.Color('#ffffff'), 0.65)];
+  const rowCols = [led, neon('--blue', '#8f88ff'), neon('--violet', '#d75aff'), neon('--pink', '#ff8bc2')];
   const U = { uBase: { value: base }, uLed: { value: led }, uPress: { value: press }, uTime: { value: 0 }, uRow: { value: rowCols }, uLit: { value: lit } };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -119,15 +120,16 @@ function start() {
   function frame() {
     raf = requestAnimationFrame(frame);
     const now = performance.now() / 1000, dt = Math.min(now - last, 0.05); last = now;
-    if (document.hidden || !visible) return;
+    if (document.hidden) return;
     if (playing) {
       const s = Math.floor((now - t0) / STEP) % COLS;
-      if (s !== step) { step = s; for (let r = 0; r < ROWS; r++) { const i = r * COLS + s; hit[i] = 1; if (on[i]) sound(r); } hot = true; }
-    } else if (idle) {
+      if (s !== step) { step = s; for (let r = 0; r < ROWS; r++) { const i = r * COLS + s; hit[i] = 1; if (on[i]) { sound(r); emit(r, s); } } hot = true; }
+    } else if (idle && visible) {
       // until the first tap, a light runs along the board and rests a moment: it shows the pads are alive. Silent.
       const s = Math.floor(now * 8) % (COLS + 8);
       if (s !== idleStep) { idleStep = s; if (s < COLS) for (let r = 0; r < ROWS; r++) hit[r * COLS + s] = Math.max(hit[r * COLS + s], 0.4); hot = true; }
     }
+    if (!visible) return; // off screen, a playing beat keeps going (the hero's vinyl answers it) and nothing is drawn
     let moving = false;
     for (let i = 0; i < N; i++) {
       const target = on[i] ? 0.55 : 0, p0 = press[i];
@@ -145,7 +147,7 @@ function start() {
   cv.addEventListener('pointerdown', (e) => {
     const i = pick(e); if (i < 0) return;
     on[i] = on[i] ? 0 : 1; hit[i] = 1; hot = true; idle = false;
-    if (audio()) { ac.resume(); if (on[i]) voice[Math.floor(i / COLS)](); }
+    if (audio()) { ac.resume(); if (on[i]) { voice[Math.floor(i / COLS)](); emit(Math.floor(i / COLS), i % COLS); } }
   });
   if (!still && matchMedia('(hover: hover)').matches) {
     addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); tiltTo[0] = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)); tiltTo[1] = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2)); });

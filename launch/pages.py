@@ -11,7 +11,7 @@ TERMS, PRIVACY = STUDIO + 'terms', STUDIO + 'privacy'
 SHOTS = {'hero': (2000, 1250), 'rack': (2000, 556), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
 PRICES = ('0', '5', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
 T = {
- 'en': dict(path='index.html', url=SITE + '/', other=('/es/', 'Español', 'es'), locale='en_US', share='/social/home-en-v8.jpg',
+ 'en': dict(path='index.html', url=SITE + '/', other=('/es/', 'Español', 'es'), locale='en_US', share='/social/home-en-v9.jpg',
   title='Neusic Studio: a music studio in your browser | NeusicWave',
   desc='Make beats in your browser with Neusic Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view on any phone or computer. Free to make music.',
   og_t='Neusic Studio: make beats in your browser', og_d='A whole music studio in a browser tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install. Free to make music.',
@@ -63,7 +63,7 @@ T = {
   pk_price='$125 flat', pk_addon='Optional search presence (SEO) add-on, +$62.', pk_btn='See the Release Pack', pk_note='',
   bk_h='Monetize Your Music', bk_p='Stop performing. Start owning. A practical guide for independent artists, by Anderson Paulino.', bk_btn='About the book', bk_amz='On Amazon',
   bk_alt='Cover of the book Monetize Your Music', terms='Terms of Use', privacy='Privacy Policy', made='Made by Anderson Paulino'),
- 'es': dict(path='es/index.html', url=SITE + '/es/', other=('/', 'English', 'en'), locale='es_LA', share='/social/home-es-v8.jpg',
+ 'es': dict(path='es/index.html', url=SITE + '/es/', other=('/', 'English', 'en'), locale='es_LA', share='/social/home-es-v9.jpg',
   title='Neusic Studio: estudio de música en tu navegador | NeusicWave',
   desc='Haz beats en tu navegador con Neusic Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ en tu teléfono o computadora. Es gratis.',
   og_t='Neusic Studio: haz beats en tu navegador', og_d='Un estudio de música completo en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada. Hacer música es gratis.',
@@ -120,6 +120,19 @@ T = {
 REF_JS = """<script>(function(){var r=new URLSearchParams(location.search).get('ref');if(!/^[A-Za-z0-9_-]{3,24}$/.test(r||''))return;document.querySelectorAll('a[href^="https://studio.neusicwave.com"],a[href="/"],a[href="/es/"]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('ref',r);a.href=u.href})})()</script>"""
 SIZES = {'hero': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'rack': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'phone': '(min-width: 900px) 340px, 70vw'}
 
+# The logo's waveform, drawn once for the footer: thin bars, quiet at both ends, coloured cyan to pink like the logo (the same heights every build)
+def wave_svg(n=120):
+    import math
+    bars = []
+    for i in range(n):
+        x = i / (n - 1); r = (math.sin((i + 1) * 39.425) * 43758.5453) % 1
+        h = 2 + 26 * math.sin(math.pi * x) ** 0.7 * (0.25 + 0.75 * r ** 1.6) * (0.65 + 0.35 * math.sin(x * 19))
+        bars.append(f'<rect x="{i * 10 + 4}" y="{30 - h:.1f}" width="2" height="{2 * h:.1f}" rx="1"/>')
+    stops = ''.join(f'<stop offset="{o}" style="stop-color:var(--{c})"/>' for o, c in ((0, 'cyan'), (0.36, 'blue'), (0.68, 'violet'), (1, 'pink')))
+    return (f'<svg class="wave" viewBox="0 0 {n * 10} 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            f'<defs><linearGradient id="neon-wave" gradientUnits="userSpaceOnUse" x1="0" x2="{n * 10}" y1="0" y2="0">{stops}</linearGradient></defs><g fill="url(#neon-wave)">{"".join(bars)}</g></svg>')
+WAVE = wave_svg()
+
 def pic(name, alt, eager=False):
     w, h = SHOTS[name]
     small = 400 if name == 'phone' else 1200
@@ -171,7 +184,7 @@ def page(lang, t):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0d0e10" />
+  <meta name="theme-color" content="#040612" />
   <title>{t["title"]}</title>
   <meta name="description" content="{t["desc"]}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -202,7 +215,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=10" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=11" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -216,12 +229,15 @@ def page(lang, t):
 
   <main id="main">
     <section class="hero" aria-labelledby="title">
+      <div class="copy">
       <h1 id="title"><span class="l"><span>{t["h1"][0]}</span></span> <span class="l"><span>{t["h1"][1]}</span></span></h1>
       <div class="pitch">
         <p class="lead">{t["lead"]}</p>
         <p class="acts">{go}<a class="btn" href="#pricing">{t["see"]}</a></p>
         <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
       </div>
+      </div>
+      <div class="disc" aria-hidden="true"><img src="/assets/site/vinyl-600.webp" srcset="/assets/site/vinyl-600.webp 600w, /assets/site/vinyl-1100.webp 1100w" sizes="(min-width: 1100px) 36vw, min(440px, 100vw - 32px)" alt="" width="1100" height="1100" decoding="async" /><canvas></canvas></div>
       <figure class="screen">{pic("hero", t["hero_alt"], eager=True)}</figure>
     </section>
 
@@ -267,12 +283,13 @@ def page(lang, t):
   </main>
 
   <footer class="foot">
+    {WAVE}
     <p class="mark">NeusicWave</p>
     <nav aria-label="Footer"><a href="{STUDIO}">Neusic Studio</a><a href="/release-pack/">Release Pack</a><a href="/books/">Books</a><a href="{TERMS}">{t["terms"]}</a><a href="{PRIVACY}">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave1" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></nav>
     <p>{t["made"]} · <a href="mailto:hello@neusicwave.com">hello@neusicwave.com</a></p>
   </footer>
   {REF_JS}
-  <script type="module" src="/scripts/site/main.js?v=9"></script>
+  <script type="module" src="/scripts/site/main.js?v=10"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: one cookie-less page view (see the Privacy Policy) --><script>try{{navigator.sendBeacon('https://site-pulse.bns-foundry-site.workers.dev/e',JSON.stringify({{s:'nw',p:location.pathname,r:document.referrer}}))}}catch(e){{}}</script>
 </body>

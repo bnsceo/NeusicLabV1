@@ -1,4 +1,4 @@
-// Bundles the landing page's script into scripts/site/main.js (+ chunks/ for the pad board, fetched when it is near).
+// Bundles the landing page's script into scripts/site/main.js (+ chunks/: the hero vinyl scene, the pad board and the three.js they share, each fetched late).
 // Needs three@0.180 and esbuild in the folder given as the first argument:
 //   mkdir -p ~/.cache/claude-build && cd ~/.cache/claude-build && npm i three@0.180.0 esbuild
 //   node launch/build.mjs ~/.cache/claude-build/node_modules
