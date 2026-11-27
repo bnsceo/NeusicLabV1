@@ -11,17 +11,18 @@ const wait = (p, ms) => p.waitForTimeout(ms);
 
 async function open(viewport, scale = 1.5, touch = false) {
   const p = await b.newPage({ viewport, deviceScaleFactor: scale, hasTouch: touch, isMobile: touch });
-  await p.addInitScript(() => { localStorage.setItem('ns_plan_override', 'full'); });
+  await p.addInitScript(() => { localStorage.setItem('ns_plan_override', 'full'); localStorage.setItem('neusic.tour.seen', '1'); }); // no first-visit tour over the pictures
   await p.goto(URL);
   await wait(p, 1200);
   return p;
 }
 const gotIt = (p) => p.getByRole('button', { name: 'Got it' }).first().click({ timeout: 2000 }).catch(() => {});
 const shot = (p, name, el) => (el || p).screenshot({ path: `${out}/${name}.png` }).then(() => console.log(name));
-const DESK = { width: 1600, height: 1000 };
+const DESK = { width: 1600, height: 1120 }; // tall enough for the full track cards (with their live graphs)
 
 // 1. Make a beat: the playlist with its pattern lanes, the channel rack open on top (the hero), then the rack alone.
-{
+const { existsSync } = await import('node:fs');
+if (!existsSync(`${out}/rack.png`)) {
   const p = await open(DESK);
   await p.getByRole('button', { name: /Make a beat/ }).first().click();
   await wait(p, 2500); await gotIt(p);
@@ -31,13 +32,15 @@ const DESK = { width: 1600, height: 1000 };
   await p.close();
 }
 // 2. The demo beat: playlist, piano roll (its bass verse), mixer while it plays.
-{
+if (!existsSync(`${out}/mixer.png`)) {
   const p = await open(DESK);
-  await p.getByRole('button', { name: 'Open the demo beat' }).click();
-  await wait(p, 2500); await gotIt(p); await wait(p, 2500);
+  await p.getByRole('complementary', { name: 'Browser' }).getByRole('button', { name: 'Demo beat' }).click();
+  await p.getByRole('button', { name: /^Stop the tour/ }).click({ timeout: 30000 }).catch(() => {}); // the guided show's captions off: the music plays on
+  await wait(p, 1500); await gotIt(p); await wait(p, 3000);
+  await p.evaluate(() => document.querySelectorAll('section[aria-label="Timeline"] *').forEach((e) => e.scrollTop && (e.scrollTop = 0))); await wait(p, 400); // the top of the song
   await shot(p, 'playlist');
   await p.keyboard.press('Space'); await wait(p, 400);
-  await p.mouse.dblclick(600, 320); await wait(p, 900); // the Bass track's verse region
+  await p.getByRole('region', { name: /^Bass lane/ }).getByRole('button', { name: /^Region Verse/ }).first().dblclick(); await wait(p, 900); // the bass's verse in the piano roll
   await shot(p, 'roll');
   await p.keyboard.press('Space');
   await p.keyboard.press('Shift+2'); await wait(p, 2500);
@@ -50,8 +53,8 @@ const DESK = { width: 1600, height: 1000 };
   await p.getByRole('button', { name: /Make a beat/ }).first().click();
   await wait(p, 2500); await gotIt(p);
   await p.keyboard.press('Space');
-  await p.keyboard.press('F8'); await wait(p, 1500);
-  const loop = p.locator('[data-sound="starter:loop-perc-1.ogg"]');
+  await wait(p, 800); // the browser at the left shows every sound with its waveform
+  const loop = p.getByRole('complementary', { name: 'Browser' }).locator('[data-sound="starter:loop-perc-1.ogg"]').first();
   await loop.click(); await wait(p, 600);
   const rack = p.getByRole('region', { name: 'Channel rack' });
   if (!(await rack.isVisible())) await p.keyboard.press('F6');
