@@ -18,6 +18,7 @@ async function open(viewport, scale = 1.5, touch = false) {
 }
 const gotIt = (p) => p.getByRole('button', { name: 'Got it' }).first().click({ timeout: 2000 }).catch(() => {});
 const shot = (p, name, el) => (el || p).screenshot({ path: `${out}/${name}.png` }).then(() => console.log(name));
+const ready = (p) => p.getByRole('button', { name: /^Track Bass/ }).first().waitFor({ timeout: 45000 }).then(() => wait(p, 1500), () => {}); // the beat waits for its sounds (up to 20 s)
 const DESK = { width: 1600, height: 1120 }; // tall enough for the full track cards (with their live graphs)
 
 // 1. Make a beat: the playlist with its pattern lanes, the channel rack open on top (the hero), then the rack alone.
@@ -25,7 +26,7 @@ const { existsSync } = await import('node:fs');
 if (!existsSync(`${out}/rack.png`)) {
   const p = await open(DESK);
   await p.getByRole('button', { name: /Make a beat/ }).first().click();
-  await wait(p, 2500); await gotIt(p);
+  await ready(p); await gotIt(p);
   await p.keyboard.press('Space'); await wait(p, 600); // stopped, so the picture is still
   await shot(p, 'hero');
   await shot(p, 'rack', p.getByRole('region', { name: 'Channel rack' }));
@@ -51,7 +52,7 @@ if (!existsSync(`${out}/mixer.png`)) {
 {
   const p = await open(DESK);
   await p.getByRole('button', { name: /Make a beat/ }).first().click();
-  await wait(p, 2500); await gotIt(p);
+  await ready(p); await gotIt(p);
   await p.keyboard.press('Space');
   await wait(p, 800); // the browser at the left shows every sound with its waveform
   const loop = p.getByRole('complementary', { name: 'Browser' }).locator('[data-sound="starter:loop-perc-1.ogg"]').first();
@@ -64,7 +65,7 @@ if (!existsSync(`${out}/mixer.png`)) {
   await shot(p, 'browser');
   await p.close();
 }
-// 4. The DJ view with the two practice tracks loaded and deck A playing.
+// 4. The DJ view with the two practice tracks loaded, both decks playing in sync.
 {
   const p = await open(DESK);
   await p.keyboard.press('Shift+3'); await wait(p, 1500);
@@ -72,7 +73,10 @@ if (!existsSync(`${out}/mixer.png`)) {
   const a = p.getByRole('region', { name: 'Deck A' });
   await a.getByText('Practice 88 BPM', { exact: true }).waitFor({ timeout: 20000 });
   await gotIt(p);
-  await a.getByRole('button', { name: 'Play' }).click(); await wait(p, 3500);
+  await a.getByRole('button', { name: 'Play' }).click();
+  const bd = p.getByRole('region', { name: 'Deck B' }); // both decks running, synced, as in a mix
+  await bd.getByRole('button', { name: 'Sync' }).click().catch(() => {}); await bd.getByRole('button', { name: 'Play' }).click().catch(() => {});
+  await wait(p, 3500);
   await shot(p, 'dj');
   await p.close();
 }
@@ -80,7 +84,7 @@ if (!existsSync(`${out}/mixer.png`)) {
 {
   const p = await open({ width: 390, height: 844 }, 2, true);
   await p.getByRole('button', { name: /Make a beat/ }).first().tap();
-  await wait(p, 2500); await gotIt(p);
+  await p.getByText('Loading the sounds…').or(p.getByText('Loading the sounds...')).first().waitFor({ state: 'detached', timeout: 45000 }).catch(() => {}); await wait(p, 2500); await gotIt(p);
   await p.keyboard.press('Space');
   await p.getByRole('tab', { name: 'Rack' }).tap();
   await p.getByRole('button', { name: 'Show the panel' }).tap({ timeout: 2000 }).catch(() => {});
