@@ -8,7 +8,7 @@ SITE = 'https://neusicwave.com'
 STUDIO = 'https://studio.neusicwave.com/'
 TERMS, PRIVACY = STUDIO + 'terms', STUDIO + 'privacy'
 # (name, width, height) of each screenshot at its largest size; the page asks for the 1200 or 2000 wide WebP, a JPEG for old browsers
-SHOTS = {'hero': (2000, 1250), 'rack': (2000, 556), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
+SHOTS = {'hero': (2000, 1250), 'rack': (2000, 726), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
 PRICES = ('0', '5', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
 T = {
  'en': dict(path='index.html', url=SITE + '/', other=('/es/', 'Español', 'es'), locale='en_US', share='/social/home-en-v9.jpg',
@@ -20,7 +20,7 @@ T = {
   h1=('Make beats in', 'your browser.'),
   lead='Neusic Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
   facts=('Free to make music', '$5 for a day of saving and export', '$50 once to keep it'),
-  hero_alt='Neusic Studio in a browser: the channel rack with a drum pattern on its steps, open over the playlist and its pattern lanes',
+  hero_alt='Neusic Studio in a browser: the demo song playing in the playlist, its bass, keys, guitar and drum clips lit on their tracks',
   in_h="See what's inside", in_p='Everything a beat needs, in one tab. F6, F7 and F8 open the rack, the piano roll and the sounds; Shift 2 and Shift 3 open the mixer and the DJ view.',
   tour=[('rack', 'Channel rack', 'Patterns of drums, bass and keys on step rows. Paint steps, set swing and a length of up to 8 bars, mute or solo a row, and give every sound its own level and pan.',
          'The channel rack: rows for kick, deep kick, snare, clap, hats and crash, with lit steps in a four-bar pattern'),
@@ -72,7 +72,7 @@ T = {
   h1=('Haz beats en', 'tu navegador.'),
   lead='Neusic Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
   facts=('Hacer música es gratis', '$5 por un día de guardar y exportar', '$50 una vez para quedártelo'),
-  hero_alt='Neusic Studio en un navegador: el rack de canales con un patrón de batería en sus pasos, abierto sobre la playlist y sus carriles de patrones',
+  hero_alt='Neusic Studio en un navegador: la canción de demostración sonando en la playlist, con sus clips de bajo, teclados, guitarra y batería encendidos en sus pistas',
   in_h='Mira lo que trae', in_p='Todo lo que pide un beat, en una pestaña. F6, F7 y F8 abren el rack, el piano roll y los sonidos; Shift 2 y Shift 3 abren el mezclador y la vista DJ.',
   tour=[('rack', 'Rack de canales', 'Patrones de batería, bajo y teclados en filas de pasos. Pinta pasos, ajusta el swing y una duración de hasta 8 compases, silencia o deja sola una fila, y dale a cada sonido su propio nivel y paneo.',
          'El rack de canales: filas de bombo, bombo grave, caja, palmada, hi-hats y crash, con pasos encendidos en un patrón de cuatro compases'),
