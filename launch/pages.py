@@ -8,7 +8,7 @@ SITE = 'https://neusicwave.com'
 STUDIO = 'https://studio.neusicwave.com/'
 TERMS, PRIVACY = STUDIO + 'terms', STUDIO + 'privacy'
 # The Linux app: the newest release's file, so the link stays the same with every weekly update
-DOWNLOAD = 'https://github.com/bnsceo/NeusicLabV1/releases/latest/download/NeusicWave-Studio-x86_64.AppImage'
+DOWNLOAD = 'https://studio.neusicwave.com/download/linux'  # Studio buyers only: the page takes their key
 # (name, width, height) of each screenshot at its largest size; the page asks for the 1200 or 2000 wide WebP, a JPEG for old browsers
 SHOTS = {'hero': (2000, 1250), 'rack': (2000, 726), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
 PRICES = ('0', '5', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
@@ -22,7 +22,7 @@ T = {
   h1=('Make beats in', 'your browser.'),
   lead='NeusicWave Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
   facts=('Free to make music', '$5 for a day of saving and export', '$50 once: keep it, plus the Linux app'),
-  dl='Download for Linux', dl_fine=f'<a href="{DOWNLOAD}">NeusicWave Studio for Linux</a>: one file (AppImage, 64-bit, about 190 MB) with your own VST3 plugins. Free to try; your Studio key unlocks it. Windows and Mac are coming.',
+  dl='Linux app: $50 with Studio', dl_fine=f'NeusicWave Studio for Linux comes with Studio ($50 once): one file (AppImage, 64-bit, about 190 MB) with your own VST3 plugins. After you pay, the download is on the page with your key. Already have Studio? <a href="{DOWNLOAD}">Download it with your key</a>. Windows and Mac are coming.',
   all_h='Everything in it', all_p='What NeusicWave Studio has today. New updates every week.',
   all=[('Make beats', 'A channel rack with steps, swing and a level and pan for every sound; one playlist with pattern blocks, as in FL Studio; a piano roll with scales, chords, arpeggios, strum and humanize; a whole beat in one click in 18 styles.'),
        ('Sounds', 'Contour, a synth with 21 presets; recorded pianos, basses, guitar, strings, brass and vibraphone; nine recorded drum kits; your own samples and SoundFonts; a sampler and a slicer.'),
@@ -63,7 +63,7 @@ T = {
   nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear',
   new_h="What's new", new_p='New updates every week. The latest, from November 2026:',
   news=[('FLAC, OGG and AIFF export', 'Three more song formats, and a bit depth to choose: 16 or 24-bit, or 32-bit float for WAV.'),
-        ('Desktop app for Linux', 'Download it and use your own VST3 plugins. Free to try; your Studio key unlocks it.'),
+        ('Desktop app for Linux', 'Your own VST3 plugins in a desktop app. It comes with Studio ($50 once).'),
         ('Video DJ', 'Mix two music videos the way you mix the sound, on full screen or a second screen.'),
         ('Import MIDI', 'Bring in a MIDI file from any program: each part becomes a track on the closest sound.'),
         ('Piano roll tools', 'Chords, arpeggios, strum and humanize, in the piano roll’s Edit menu.')],
@@ -74,7 +74,7 @@ T = {
   fine=f'Prices in US dollars. Secure checkout by Stripe. All sales are final: try it free first. If it does not work as described, see the <a href="{TERMS}">Terms of Use</a>.',
   faq_h='Questions',
   faq=[('Is NeusicWave Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Session Pass ($5 for 24 hours) or Studio ($50 once).'),
-       ('Do I need to install anything?', 'No. NeusicWave Studio opens in the browser you already have, on a phone, a tablet or a computer. On Linux you can also download the desktop app, which runs your own VST3 plugins.'),
+       ('Do I need to install anything?', 'No. NeusicWave Studio opens in the browser you already have, on a phone, a tablet or a computer. Studio ($50 once) also comes with a desktop app for Linux that runs your own VST3 plugins.'),
        ('Where are my projects kept?', 'In your browser, on your device. When a Session Pass ends, your projects stay there, locked, until you get another pass or Studio.'),
        ('Can I use my own sounds?', 'Yes. Import WAV, MP3 or FLAC files, drag sounds from the sound browser onto the rack or the playlist, record your voice or an instrument, and load your own SoundFont (.sf2) files.'),
        ('Does it work with MIDI?', 'A MIDI keyboard can play the instruments, and MIDI files come in and go out. In the DJ view, Studio adds MIDI controller mapping.'),
@@ -94,7 +94,7 @@ T = {
   h1=('Haz beats en', 'tu navegador.'),
   lead='NeusicWave Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
   facts=('Hacer música es gratis', '$5 por un día de guardar y exportar', '$50 una vez: quédatelo, con la app para Linux'),
-  dl='Descargar para Linux', dl_fine=f'<a href="{DOWNLOAD}">NeusicWave Studio para Linux</a>: un archivo (AppImage, 64 bits, unos 190 MB) con tus propios plugins VST3. Pruébalo gratis; tu clave de Studio lo desbloquea. Windows y Mac vienen en camino.',
+  dl='App para Linux: $50 con Studio', dl_fine=f'NeusicWave Studio para Linux viene con Studio ($50 una sola vez): un archivo (AppImage, 64 bits, unos 190 MB) con tus propios plugins VST3. Después de pagar, la descarga está en la página con tu clave. ¿Ya tienes Studio? <a href="{DOWNLOAD}">Descárgala con tu clave</a>. Windows y Mac vienen en camino.',
   all_h='Todo lo que trae', all_p='Lo que NeusicWave Studio tiene hoy. Actualizaciones nuevas cada semana.',
   all=[('Haz beats', 'Un rack de canales con pasos, swing y nivel y paneo para cada sonido; una sola playlist con bloques de patrones, como en FL Studio; un piano roll con escalas, acordes, arpegios, rasgueo y humanizar; un beat entero con un clic en 18 estilos.'),
        ('Sonidos', 'Contour, un sintetizador con 21 presets; pianos, bajos, guitarra, cuerdas, metales y vibráfono grabados; nueve baterías grabadas; tus propios samples y SoundFonts; un sampler y un cortador.'),
@@ -135,7 +135,7 @@ T = {
   nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', clear='Borrar',
   new_h='Novedades', new_p='Actualizaciones nuevas cada semana. Lo último, de noviembre de 2026:',
   news=[('Exporta FLAC, OGG y AIFF', 'Tres formatos más para tus canciones, y la profundidad de bits a elegir: 16 o 24 bits, o 32 bits float para WAV.'),
-        ('App de escritorio para Linux', 'Descárgala y usa tus propios plugins VST3. Pruébala gratis; tu clave de Studio la desbloquea.'),
+        ('App de escritorio para Linux', 'Tus propios plugins VST3 en una app de escritorio. Viene con Studio ($50 una sola vez).'),
         ('Video DJ', 'Mezcla dos videos musicales como mezclas el sonido, en pantalla completa o en una segunda pantalla.'),
         ('Importar MIDI', 'Trae un archivo MIDI de cualquier programa: cada parte se vuelve una pista con el sonido más parecido.'),
         ('Herramientas del piano roll', 'Acordes, arpegios, rasgueo y humanizar, en el menú Editar del piano roll.')],
@@ -146,7 +146,7 @@ T = {
   fine=f'Precios en dólares de EE. UU. Pago seguro con Stripe. Todas las ventas son finales: pruébalo gratis primero. Si no funciona como se describe, mira los <a href="{TERMS}">Términos de uso</a> (en inglés).',
   faq_h='Preguntas',
   faq=[('¿NeusicWave Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase de sesión ($5 por 24 horas) o Studio ($50 una sola vez).'),
-       ('¿Tengo que instalar algo?', 'No. NeusicWave Studio se abre en el navegador que ya tienes, en un teléfono, una tableta o una computadora. En Linux también puedes descargar la app de escritorio, que usa tus propios plugins VST3.'),
+       ('¿Tengo que instalar algo?', 'No. NeusicWave Studio se abre en el navegador que ya tienes, en un teléfono, una tableta o una computadora. Studio ($50 una sola vez) también trae una app de escritorio para Linux que usa tus propios plugins VST3.'),
        ('¿Dónde se guardan mis proyectos?', 'En tu navegador, en tu dispositivo. Cuando termina un Pase de sesión, tus proyectos se quedan ahí, bloqueados, hasta que tengas otro pase o Studio.'),
        ('¿Puedo usar mis propios sonidos?', 'Sí. Importa archivos WAV, MP3 o FLAC, arrastra sonidos del explorador al rack o a la playlist, graba tu voz o un instrumento, y carga tus propios archivos SoundFont (.sf2).'),
        ('¿Funciona con MIDI?', 'Un teclado MIDI puede tocar los instrumentos, y los archivos MIDI entran y salen. En la vista DJ, Studio añade el mapeo de controladores MIDI.'),
