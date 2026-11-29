@@ -7,20 +7,43 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SITE = 'https://neusicwave.com'
 STUDIO = 'https://studio.neusicwave.com/'
 TERMS, PRIVACY = STUDIO + 'terms', STUDIO + 'privacy'
+# The Linux app: the newest release's file, so the link stays the same with every weekly update
+DOWNLOAD = 'https://github.com/bnsceo/NeusicLabV1/releases/latest/download/NeusicWave-Studio-x86_64.AppImage'
 # (name, width, height) of each screenshot at its largest size; the page asks for the 1200 or 2000 wide WebP, a JPEG for old browsers
 SHOTS = {'hero': (2000, 1250), 'rack': (2000, 726), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
 PRICES = ('0', '5', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
 T = {
  'en': dict(path='index.html', url=SITE + '/', other=('/es/', 'Español', 'es'), locale='en_US', share='/social/home-en-v9.jpg',
-  title='Neusic Studio: a music studio in your browser | NeusicWave',
-  desc='Make beats in your browser with Neusic Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view on any phone or computer. Free to make music.',
-  og_t='Neusic Studio: make beats in your browser', og_d='A whole music studio in a browser tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install. Free to make music.',
-  og_alt='Neusic Studio, a music studio in your browser: the channel rack and playlist, with the words Make beats in your browser',
-  skip='Skip to content', nav=('Features', "What's new", 'Pricing', 'FAQ'), open='Open Neusic Studio', see='See the prices',
+  title='NeusicWave Studio: a music studio in your browser | NeusicWave',
+  desc='Make beats in your browser with NeusicWave Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view on any phone or computer. Free to make music.',
+  og_t='NeusicWave Studio: make beats in your browser', og_d='A whole music studio in a browser tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install. Free to make music.',
+  og_alt='NeusicWave Studio, a music studio in your browser: the channel rack and playlist, with the words Make beats in your browser',
+  skip='Skip to content', nav=('Features', 'Everything', "What's new", 'Pricing', 'FAQ'), open='Open NeusicWave Studio', see='See the prices',
   h1=('Make beats in', 'your browser.'),
-  lead='Neusic Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
-  facts=('Free to make music', '$5 for a day of saving and export', '$50 once to keep it'),
-  hero_alt='Neusic Studio in a browser: the demo song playing in the playlist, its bass, keys, guitar and drum clips lit on their tracks',
+  lead='NeusicWave Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
+  facts=('Free to make music', '$5 for a day of saving and export', '$50 once: keep it, plus the Linux app'),
+  dl='Download for Linux', dl_fine=f'<a href="{DOWNLOAD}">NeusicWave Studio for Linux</a>: one file (AppImage, 64-bit, about 190 MB) with your own VST3 plugins. Free to try; your Studio key unlocks it. Windows and Mac are coming.',
+  all_h='Everything in it', all_p='What NeusicWave Studio has today. New updates every week.',
+  all=[('Make beats', 'A channel rack with steps, swing and a level and pan for every sound; one playlist with pattern blocks, as in FL Studio; a piano roll with scales, chords, arpeggios, strum and humanize; a whole beat in one click in 18 styles.'),
+       ('Sounds', 'Contour, a synth with 21 presets; recorded pianos, basses, guitar, strings, brass and vibraphone; nine recorded drum kits; your own samples and SoundFonts; a sampler and a slicer.'),
+       ('Record and edit audio', 'Record your voice or an instrument; import WAV, MP3, FLAC, OGG and M4A; stretch audio to the song’s tempo; split and trim; clean a voice of rumble, noise and harsh S sounds.'),
+       ('Mix', 'Faders, pan, mute, solo and meters; EQ, compressor, drive, reverb, echo and filter; effect buses and sends; automation; a limiter and a loudness target.'),
+       ('Arrange', 'Markers, loops, pattern and song mode, coloured highlights, tempo and time signature changes.'),
+       ('Export and share', 'WAV, MP3, stems, MIDI files in and out, and a vertical video for TikTok and Reels. Save files and automatic backups.'),
+       ('Learn', 'A coach with 11 hands-on lessons, a tour, a demo song that shows itself and a manual, in English and Spanish. One menu where you type what you want.'),
+       ('AI assistant', 'Ask it to mix your song or build a beat, and it does the work, on your own Claude plan.'),
+       ('DJ', 'Two or four decks with sync, key lock, hot cues, loops, EQ and filter; tempo and key worked out for every track; Make my set and AutoMIX; headphone cue, MIDI controller learn, a soundboard, and recorded sets.'),
+       ('Video DJ', 'Mix two music videos with the sound: the picture blends and cuts with the crossfader, on full screen, a second screen or a projector, with your camera too.'),
+       ('Desktop app for Linux', 'The whole studio as an app, with your own VST3 instruments and effects, their own windows and automation, and your plugins in every export.'),
+       ('Phone and tablet', 'The same studio laid out for a thumb, in the browser you already have.')],
+  next_h="What's coming", next_p='In the order we are building it. Studio gets all of it.',
+  next=[('Windows and Mac apps', 'The desktop app, with your own plugins, on Windows and Mac.'),
+        ('More instruments and effects', 'A second synth, a sampler that slices, chorus, phaser, more delays and a de-esser.'),
+        ('More export formats', 'FLAC, OGG and AIFF, and a choice of bit depth.'),
+        ('Vocal tools', 'Recording several takes and keeping the best parts, and pitch correction.'),
+        ('Stems from any song', 'Split a song into vocals, drums, bass and the rest.'),
+        ('Later', 'Several arrangements in one project, LFOs, sharing a project and cloud save.')],
+  hero_alt='NeusicWave Studio in a browser: the demo song playing in the playlist, its bass, keys, guitar and drum clips lit on their tracks',
   in_h="See what's inside", in_p='Everything a beat needs, in one tab. F6, F7 and F8 open the rack, the piano roll and the sounds; Shift 2 and Shift 3 open the mixer and the DJ view.',
   tour=[('rack', 'Channel rack', 'Patterns of drums, bass and keys on step rows. Paint steps, set swing and a length of up to 8 bars, mute or solo a row, and give every sound its own level and pan.',
          'The channel rack: rows for kick, deep kick, snare, clap, hats and crash, with lit steps in a four-bar pattern'),
@@ -35,27 +58,27 @@ T = {
         ('dj', 'DJ view', 'Two decks, or four, with tempo, key and beat grid worked out for every track, a crossfader, headphone cue, hot cues, loops, sync and a soundboard to cut in. Studio adds recorded sets, AutoMIX and MIDI controller mapping.',
          'The DJ view: deck A playing an 88 BPM practice track in A minor, deck B loaded at 92 BPM, the mixer between them and the soundboard below'),
         ('phone', 'On a phone', 'The same studio laid out for a thumb: rack, editor and sounds in tabs under the music, and a top bar you can rearrange or fold to one row.',
-         'Neusic Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
+         'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
   try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
   nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear',
-  new_h="What's new", new_p='In the November 2026 studio update.',
-  news=[('Sound browser and sampler', 'Every sound with its waveform, drag and drop onto the rack or the playlist, a sampler window and a slicer.'),
-        ('Phone workspace', 'Rack, editor and sounds in tabs under the music, a split you can drag, and the timeline tools in the bar.'),
-        ('Modular toolbar', 'Drag a top-bar module by its label and hide the ones you do not use. On a phone, build your own bar or fold it to one row.'),
-        ('A level for every sound', 'Level and pan on every row of the channel rack and the drum grid.'),
-        ('Export dialog', 'Export a WAV of the whole song or only the loop, see the time left, and cancel at any point.')],
+  new_h="What's new", new_p='New updates every week. The latest, from November 2026:',
+  news=[('Desktop app for Linux', 'Download it and use your own VST3 plugins. Free to try; your Studio key unlocks it.'),
+        ('Video DJ', 'Mix two music videos the way you mix the sound, on full screen or a second screen.'),
+        ('Import MIDI', 'Bring in a MIDI file from any program: each part becomes a track on the closest sound.'),
+        ('Piano roll tools', 'Chords, arpeggios, strum and humanize, in the piano roll’s Edit menu.'),
+        ('The beat coach', 'Eleven hands-on lessons, from your first beat to mixing and recording, in English and Spanish.')],
   pr_h='Free to make. Pay to keep.',
   plans=[('Free', '$0', 'always', ['Every instrument, pattern, genre starter and recording tool', 'Nothing is saved when you close it', 'No export, except one short video a day']),
          ('Session Pass', '$5', 'for 24 hours', ['Save, reopen and export for a day', 'When it ends, your projects stay in your browser, locked, until you get another pass or Studio']),
-         ('Studio', '$50', 'once', ['Save and reopen your projects', 'Export any time', 'Every update we release'])],
+         ('Studio', '$50', 'once', ['Save and reopen your projects', 'Export any time', 'The desktop app for Linux, with your own VST3 plugins', 'Every update we release, every week'])],
   fine=f'Prices in US dollars. Secure checkout by Stripe. All sales are final: try it free first. If it does not work as described, see the <a href="{TERMS}">Terms of Use</a>.',
   faq_h='Questions',
-  faq=[('Is Neusic Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Session Pass ($5 for 24 hours) or Studio ($50 once).'),
-       ('Do I need to install anything?', 'No. Neusic Studio opens in the browser you already have, on a phone, a tablet or a computer.'),
+  faq=[('Is NeusicWave Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Session Pass ($5 for 24 hours) or Studio ($50 once).'),
+       ('Do I need to install anything?', 'No. NeusicWave Studio opens in the browser you already have, on a phone, a tablet or a computer. On Linux you can also download the desktop app, which runs your own VST3 plugins.'),
        ('Where are my projects kept?', 'In your browser, on your device. When a Session Pass ends, your projects stay there, locked, until you get another pass or Studio.'),
        ('Can I use my own sounds?', 'Yes. Import WAV, MP3 or FLAC files, drag sounds from the sound browser onto the rack or the playlist, record your voice or an instrument, and load your own SoundFont (.sf2) files.'),
-       ('Does it work with MIDI?', 'A MIDI keyboard can play the instruments. In the DJ view, Studio adds MIDI controller mapping.'),
+       ('Does it work with MIDI?', 'A MIDI keyboard can play the instruments, and MIDI files come in and go out. In the DJ view, Studio adds MIDI controller mapping.'),
        ('Who owns the music I make?', 'You do. What you make and export is yours.'),
        ('Can I get a refund?', 'Only if it does not work as described. Making music is free, so you can try everything before you buy; after that, every sale is final. If something does not work, write within 14 days: we fix it first, and refund it if we cannot. The Terms of Use have the details.')],
   also_h='Also from NeusicWave',
@@ -64,15 +87,36 @@ T = {
   bk_h='Monetize Your Music', bk_p='Stop performing. Start owning. A practical guide for independent artists, by Anderson Paulino.', bk_btn='About the book', bk_amz='On Amazon',
   bk_alt='Cover of the book Monetize Your Music', terms='Terms of Use', privacy='Privacy Policy', made='Made by Anderson Paulino'),
  'es': dict(path='es/index.html', url=SITE + '/es/', other=('/', 'English', 'en'), locale='es_LA', share='/social/home-es-v9.jpg',
-  title='Neusic Studio: estudio de música en tu navegador | NeusicWave',
-  desc='Haz beats en tu navegador con Neusic Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ en tu teléfono o computadora. Es gratis.',
-  og_t='Neusic Studio: haz beats en tu navegador', og_d='Un estudio de música completo en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada. Hacer música es gratis.',
-  og_alt='Neusic Studio, un estudio de música en tu navegador: el rack de canales y la playlist, con las palabras Haz beats en tu navegador',
-  skip='Saltar al contenido', nav=('Funciones', 'Novedades', 'Precios', 'Preguntas'), open='Abrir Neusic Studio', see='Ver los precios',
+  title='NeusicWave Studio: estudio de música en tu navegador | NeusicWave',
+  desc='Haz beats en tu navegador con NeusicWave Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ en tu teléfono o computadora. Es gratis.',
+  og_t='NeusicWave Studio: haz beats en tu navegador', og_d='Un estudio de música completo en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada. Hacer música es gratis.',
+  og_alt='NeusicWave Studio, un estudio de música en tu navegador: el rack de canales y la playlist, con las palabras Haz beats en tu navegador',
+  skip='Saltar al contenido', nav=('Funciones', 'Todo', 'Novedades', 'Precios', 'Preguntas'), open='Abrir NeusicWave Studio', see='Ver los precios',
   h1=('Haz beats en', 'tu navegador.'),
-  lead='Neusic Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
-  facts=('Hacer música es gratis', '$5 por un día de guardar y exportar', '$50 una vez para quedártelo'),
-  hero_alt='Neusic Studio en un navegador: la canción de demostración sonando en la playlist, con sus clips de bajo, teclados, guitarra y batería encendidos en sus pistas',
+  lead='NeusicWave Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
+  facts=('Hacer música es gratis', '$5 por un día de guardar y exportar', '$50 una vez: quédatelo, con la app para Linux'),
+  dl='Descargar para Linux', dl_fine=f'<a href="{DOWNLOAD}">NeusicWave Studio para Linux</a>: un archivo (AppImage, 64 bits, unos 190 MB) con tus propios plugins VST3. Pruébalo gratis; tu clave de Studio lo desbloquea. Windows y Mac vienen en camino.',
+  all_h='Todo lo que trae', all_p='Lo que NeusicWave Studio tiene hoy. Actualizaciones nuevas cada semana.',
+  all=[('Haz beats', 'Un rack de canales con pasos, swing y nivel y paneo para cada sonido; una sola playlist con bloques de patrones, como en FL Studio; un piano roll con escalas, acordes, arpegios, rasgueo y humanizar; un beat entero con un clic en 18 estilos.'),
+       ('Sonidos', 'Contour, un sintetizador con 21 presets; pianos, bajos, guitarra, cuerdas, metales y vibráfono grabados; nueve baterías grabadas; tus propios samples y SoundFonts; un sampler y un cortador.'),
+       ('Graba y edita audio', 'Graba tu voz o un instrumento; importa WAV, MP3, FLAC, OGG y M4A; ajusta el audio al tempo de la canción; corta y recorta; limpia una voz de retumbes, ruido y eses ásperas.'),
+       ('Mezcla', 'Faders, paneo, silencio, solo y medidores; EQ, compresor, saturación, reverb, eco y filtro; buses de efectos y envíos; automatización; un limitador y un objetivo de volumen.'),
+       ('Arreglo', 'Marcadores, bucles, modo patrón y canción, resaltados de colores, cambios de tempo y de compás.'),
+       ('Exporta y comparte', 'WAV, MP3, stems, archivos MIDI de entrada y salida, y un video vertical para TikTok y Reels. Archivos guardados y copias de seguridad automáticas.'),
+       ('Aprende', 'Un coach con 11 lecciones prácticas, un recorrido, una canción de demostración que se muestra sola y un manual, en inglés y español. Un menú donde escribes lo que quieres.'),
+       ('Asistente de IA', 'Pídele que mezcle tu canción o arme un beat, y hace el trabajo, con tu propio plan de Claude.'),
+       ('DJ', 'Dos o cuatro platos con sincronía, bloqueo de tono, hot cues, bucles, EQ y filtro; tempo y tonalidad calculados para cada pista; Arma mi set y AutoMIX; escucha por auriculares, aprendizaje de controladores MIDI, una botonera y sets grabados.'),
+       ('Video DJ', 'Mezcla dos videos musicales con el sonido: la imagen se funde y corta con el crossfader, en pantalla completa, una segunda pantalla o un proyector, y también con tu cámara.'),
+       ('App de escritorio para Linux', 'Todo el estudio como app, con tus propios instrumentos y efectos VST3, sus ventanas y su automatización, y tus plugins en cada exportación.'),
+       ('Teléfono y tableta', 'El mismo estudio pensado para el pulgar, en el navegador que ya tienes.')],
+  next_h='Lo que viene', next_p='En el orden en que lo estamos haciendo. Studio lo recibe todo.',
+  next=[('Apps para Windows y Mac', 'La app de escritorio, con tus propios plugins, en Windows y Mac.'),
+        ('Más instrumentos y efectos', 'Un segundo sintetizador, un sampler que corta, chorus, phaser, más ecos y un de-esser.'),
+        ('Más formatos para exportar', 'FLAC, OGG y AIFF, y elegir la profundidad de bits.'),
+        ('Herramientas para voces', 'Grabar varias tomas y quedarte con las mejores partes, y corrección de afinación.'),
+        ('Stems de cualquier canción', 'Separa una canción en voces, batería, bajo y lo demás.'),
+        ('Más adelante', 'Varios arreglos en un proyecto, LFOs, compartir un proyecto y guardar en la nube.')],
+  hero_alt='NeusicWave Studio en un navegador: la canción de demostración sonando en la playlist, con sus clips de bajo, teclados, guitarra y batería encendidos en sus pistas',
   in_h='Mira lo que trae', in_p='Todo lo que pide un beat, en una pestaña. F6, F7 y F8 abren el rack, el piano roll y los sonidos; Shift 2 y Shift 3 abren el mezclador y la vista DJ.',
   tour=[('rack', 'Rack de canales', 'Patrones de batería, bajo y teclados en filas de pasos. Pinta pasos, ajusta el swing y una duración de hasta 8 compases, silencia o deja sola una fila, y dale a cada sonido su propio nivel y paneo.',
          'El rack de canales: filas de bombo, bombo grave, caja, palmada, hi-hats y crash, con pasos encendidos en un patrón de cuatro compases'),
@@ -87,27 +131,27 @@ T = {
         ('dj', 'Vista DJ', 'Dos platos, o cuatro, con el tempo, la tonalidad y la cuadrícula de pulsos de cada pista calculados, crossfader, escucha por auriculares, hot cues, bucles, sincronía y una botonera para meter sonidos. Studio añade sets grabados, AutoMIX y mapeo de controladores MIDI.',
          'La vista DJ: el plato A tocando una pista de práctica a 88 BPM en la menor, el plato B cargado a 92 BPM, el mezclador entre ambos y la botonera abajo'),
         ('phone', 'En el teléfono', 'El mismo estudio pensado para el pulgar: rack, editor y sonidos en pestañas bajo la música, y una barra superior que puedes reordenar o plegar a una fila.',
-         'Neusic Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
+         'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
   try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
   nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', clear='Borrar',
-  new_h='Novedades', new_p='En la actualización del estudio de noviembre de 2026.',
-  news=[('Explorador de sonidos y sampler', 'Cada sonido con su forma de onda, arrastrar y soltar en el rack o la playlist, una ventana de sampler y un cortador.'),
-        ('Espacio de trabajo en el teléfono', 'Rack, editor y sonidos en pestañas bajo la música, una división que puedes arrastrar y las herramientas de la línea de tiempo en la barra.'),
-        ('Barra de herramientas modular', 'Arrastra un módulo de la barra por su etiqueta y oculta los que no usas. En el teléfono, arma tu propia barra o pliégala a una fila.'),
-        ('Un nivel para cada sonido', 'Nivel y paneo en cada fila del rack de canales y de la cuadrícula de batería.'),
-        ('Ventana de exportación', 'Exporta un WAV de toda la canción o solo del bucle, mira el tiempo que falta y cancela cuando quieras.')],
+  new_h='Novedades', new_p='Actualizaciones nuevas cada semana. Lo último, de noviembre de 2026:',
+  news=[('App de escritorio para Linux', 'Descárgala y usa tus propios plugins VST3. Pruébala gratis; tu clave de Studio la desbloquea.'),
+        ('Video DJ', 'Mezcla dos videos musicales como mezclas el sonido, en pantalla completa o en una segunda pantalla.'),
+        ('Importar MIDI', 'Trae un archivo MIDI de cualquier programa: cada parte se vuelve una pista con el sonido más parecido.'),
+        ('Herramientas del piano roll', 'Acordes, arpegios, rasgueo y humanizar, en el menú Editar del piano roll.'),
+        ('El coach de beats', 'Once lecciones prácticas, desde tu primer beat hasta mezclar y grabar, en inglés y español.')],
   pr_h='Hacer es gratis. Guardar se paga.',
   plans=[('Gratis', '$0', 'siempre', ['Todos los instrumentos, patrones, géneros para empezar y la grabación', 'Nada se guarda al cerrar', 'Sin exportar, salvo un video corto al día']),
          ('Pase de sesión', '$5', 'por 24 horas', ['Guarda, reabre y exporta durante un día', 'Al terminar, tus proyectos quedan en tu navegador, bloqueados, hasta que tengas otro pase o Studio']),
-         ('Studio', '$50', 'una sola vez', ['Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'Todas las actualizaciones'])],
+         ('Studio', '$50', 'una sola vez', ['Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'La app de escritorio para Linux, con tus propios plugins VST3', 'Todas las actualizaciones, cada semana'])],
   fine=f'Precios en dólares de EE. UU. Pago seguro con Stripe. Todas las ventas son finales: pruébalo gratis primero. Si no funciona como se describe, mira los <a href="{TERMS}">Términos de uso</a> (en inglés).',
   faq_h='Preguntas',
-  faq=[('¿Neusic Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase de sesión ($5 por 24 horas) o Studio ($50 una sola vez).'),
-       ('¿Tengo que instalar algo?', 'No. Neusic Studio se abre en el navegador que ya tienes, en un teléfono, una tableta o una computadora.'),
+  faq=[('¿NeusicWave Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase de sesión ($5 por 24 horas) o Studio ($50 una sola vez).'),
+       ('¿Tengo que instalar algo?', 'No. NeusicWave Studio se abre en el navegador que ya tienes, en un teléfono, una tableta o una computadora. En Linux también puedes descargar la app de escritorio, que usa tus propios plugins VST3.'),
        ('¿Dónde se guardan mis proyectos?', 'En tu navegador, en tu dispositivo. Cuando termina un Pase de sesión, tus proyectos se quedan ahí, bloqueados, hasta que tengas otro pase o Studio.'),
        ('¿Puedo usar mis propios sonidos?', 'Sí. Importa archivos WAV, MP3 o FLAC, arrastra sonidos del explorador al rack o a la playlist, graba tu voz o un instrumento, y carga tus propios archivos SoundFont (.sf2).'),
-       ('¿Funciona con MIDI?', 'Un teclado MIDI puede tocar los instrumentos. En la vista DJ, Studio añade el mapeo de controladores MIDI.'),
+       ('¿Funciona con MIDI?', 'Un teclado MIDI puede tocar los instrumentos, y los archivos MIDI entran y salen. En la vista DJ, Studio añade el mapeo de controladores MIDI.'),
        ('¿De quién es la música que hago?', 'Tuya. Lo que haces y exportas es tuyo.'),
        ('¿Puedo pedir un reembolso?', 'Solo si no funciona como se describe. Hacer música es gratis, así que puedes probarlo todo antes de comprar; después, toda venta es final. Si algo no funciona, escríbenos dentro de 14 días: primero lo arreglamos, y si no podemos, te devolvemos el dinero. Los Términos de uso tienen los detalles.')],
   also_h='También de NeusicWave',
@@ -144,7 +188,7 @@ def pic(name, alt, eager=False):
 
 def ld(lang, t):
     page_id = t['url'] + '#page'
-    app = {'@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Neusic Studio', 'url': STUDIO, 'applicationCategory': 'MultimediaApplication',
+    app = {'@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'NeusicWave Studio', 'url': STUDIO, 'applicationCategory': 'MultimediaApplication',
            'applicationSubCategory': 'Digital audio workstation', 'operatingSystem': 'Any (web browser)', 'browserRequirements': 'A current web browser with JavaScript and Web Audio',
            'inLanguage': ['en', 'es'], 'description': t['desc'], 'screenshot': [f'{SITE}/assets/studio/{n}.jpg' for n in ('hero', 'playlist', 'browser', 'mixer', 'dj', 'phone')],
            'featureList': [x[1] for x in t['tour']], 'author': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'publisher': {'@id': SITE + '/#org'},
@@ -165,14 +209,16 @@ def page(lang, t):
     go = f'<a class="btn go" href="{STUDIO}">{t["open"]}</a>'
     home = '/' if lang == 'en' else '/es/'
     alt_locale = 'es_LA' if lang == 'en' else 'en_US'
-    ids = ('features', 'new', 'pricing', 'faq')
+    ids = ('features', 'all', 'new', 'pricing', 'faq')
     nav = ''.join(f'<a href="#{i}">{n}</a>' for i, n in zip(ids, t['nav']))
     def tour_item(x):
         name, h, p, alt = x
         note = f'<p class="note">{t["dj_not"]}</p>' if name == 'dj' else ''
         return f'<article class="shot {name}" id="{name}"><figure>{pic(name, alt)}</figure><div class="say"><h3>{h}</h3><p>{p}</p>{note}</div></article>'
     tour = ''.join(tour_item(x) for x in t['tour'])
-    news = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t['news'])
+    items = lambda k: ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t[k])
+    news, everything, coming = items('news'), items('all'), items('next')
+    dl = f'<a class="btn" href="{DOWNLOAD}">{t["dl"]}</a>'
     def plan(i, n, p, s, li):
         return f'<article{" class=best" if i == 2 else ""}><h3>{n}</h3><p class="price">{p} <small>{s}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
     plans = ''.join(plan(i, *x) for i, x in enumerate(t['plans']))
@@ -233,7 +279,7 @@ def page(lang, t):
       <h1 id="title"><span class="l"><span>{t["h1"][0]}</span></span> <span class="l"><span>{t["h1"][1]}</span></span></h1>
       <div class="pitch">
         <p class="lead">{t["lead"]}</p>
-        <p class="acts">{go}<a class="btn" href="#pricing">{t["see"]}</a></p>
+        <p class="acts">{go}{dl}<a class="btn" href="#pricing">{t["see"]}</a></p>
         <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
       </div>
       </div>
@@ -256,6 +302,16 @@ def page(lang, t):
       </div>
     </section>
 
+    <section class="new" id="all" aria-labelledby="all-h">
+      <div class="head"><h2 id="all-h">{t["all_h"]}</h2><p>{t["all_p"]}</p></div>
+      <ul>{everything}</ul>
+    </section>
+
+    <section class="new" id="next" aria-labelledby="next-h">
+      <div class="head"><h2 id="next-h">{t["next_h"]}</h2><p>{t["next_p"]}</p></div>
+      <ul>{coming}</ul>
+    </section>
+
     <section class="new" id="new" aria-labelledby="new-h">
       <div class="head"><h2 id="new-h">{t["new_h"]}</h2><p>{t["new_p"]}</p></div>
       <ul>{news}</ul>
@@ -264,7 +320,8 @@ def page(lang, t):
     <section class="prices" id="pricing" aria-labelledby="pricing-h">
       <h2 id="pricing-h">{t["pr_h"]}</h2>
       <div class="plans">{plans}</div>
-      <p class="acts">{go}</p>
+      <p class="acts">{go}{dl}</p>
+      <p class="fine">{t["dl_fine"]}</p>
       <p class="fine">{t["fine"]}</p>
     </section>
 
@@ -285,7 +342,7 @@ def page(lang, t):
   <footer class="foot">
     {WAVE}
     <p class="mark">NeusicWave</p>
-    <nav aria-label="Footer"><a href="{STUDIO}">Neusic Studio</a><a href="/release-pack/">Release Pack</a><a href="/books/">Books</a><a href="{TERMS}">{t["terms"]}</a><a href="{PRIVACY}">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave1" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></nav>
+    <nav aria-label="Footer"><a href="{STUDIO}">NeusicWave Studio</a><a href="/release-pack/">Release Pack</a><a href="/books/">Books</a><a href="{TERMS}">{t["terms"]}</a><a href="{PRIVACY}">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave1" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></nav>
     <p>{t["made"]} · <a href="mailto:hello@neusicwave.com">hello@neusicwave.com</a></p>
   </footer>
   {REF_JS}
@@ -297,7 +354,7 @@ def page(lang, t):
 '''
 assert T['en'].keys() == T['es'].keys(), 'English and Spanish must have the same keys'
 assert all(pl[1] == '$' + p for t in T.values() for p, pl in zip(PRICES, t['plans'])), 'the plans and the JSON-LD prices differ'
-assert all(len(T['en'][k]) == len(T['es'][k]) for k in ('tour', 'news', 'plans', 'faq', 'nav')), 'English and Spanish lists must match'
+assert all(len(T['en'][k]) == len(T['es'][k]) for k in ('tour', 'news', 'plans', 'faq', 'nav', 'all', 'next')), 'English and Spanish lists must match'
 for lang, t in T.items():
     p = os.path.join(ROOT, t['path']); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(page(lang, t)); print(t['path'], 'written')
