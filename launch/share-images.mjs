@@ -1,7 +1,7 @@
 // Draws the share previews (1200 x 630 JPEG, what chats and social sites show for a link) from HTML, in the logo's colours, with the studio's
 // real screenshots or the hero's vinyl (run launch/scene-poster.mjs first).
 // Run: node launch/share-images.mjs <a folder whose node_modules has playwright, e.g. the studio repo> [chromium path]
-// Writes social/<name>-v9.jpg. Change the -v9 suffix (here and in the pages) when a picture changes, so sites fetch it again.
+// Writes social/<name>-v10.jpg. Change the -v10 suffix (here and in the pages) when a picture changes, so sites fetch it again.
 import { createRequire } from 'node:module';
 import { mkdtempSync, writeFileSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,13 +14,13 @@ const f = (p) => pathToFileURL(join(root, p)).href;
 
 // name, headline (two lines), the line under it, the address shown, and the picture on the right: a screenshot, the book cover, or none
 const CARDS = [
-  ['home-en', ['Make beats in', 'your browser.'], 'Neusic Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view. Free to make music.', 'neusicwave.com', 'shot:hero'],
-  ['home-es', ['Haz beats en', 'tu navegador.'], 'Neusic Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Hacer música es gratis.', 'neusicwave.com/es', 'shot:hero'],
+  ['home-en', ['Make beats in', 'your browser.'], 'NeusicWave Studio: channel rack, playlist, piano roll, sampler, mixer and DJ view. Free to make music.', 'neusicwave.com', 'shot:hero'],
+  ['home-es', ['Haz beats en', 'tu navegador.'], 'NeusicWave Studio: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Hacer música es gratis.', 'neusicwave.com/es', 'shot:hero'],
   ['release-pack', ['Release Pack', '$125 flat.'], 'Cover artwork, plus a bio and press kit, for artists who need help developing.', 'neusicwave.com/release-pack', 'none'],
   ['release-pack-privacy', ['Release Pack', 'privacy notice'], 'What NeusicWave does with the files and details you send through the Release Pack form.', 'neusicwave.com/release-pack/privacy', 'none'],
   ['books', ['Monetize', 'Your Music'], 'Stop performing. Start owning. A practical guide for independent artists, by Anderson Paulino.', 'neusicwave.com/books', 'book'],
-  ['studio-door', ['A studio in', 'your browser.'], 'Neusic Studio. Play first; come in when it sounds good. Free to make music.', 'studio.neusicwave.com', 'shot:hero'],
-  ['studio-dj', ['Neusic Studio', 'DJ view'], 'Two decks, a crossfader, a soundboard, AutoMIX and MIDI controller support, in your browser.', 'studio.neusicwave.com/dj', 'shot:dj'],
+  ['studio-door', ['A studio in', 'your browser.'], 'NeusicWave Studio. Play first; come in when it sounds good. Free to make music.', 'studio.neusicwave.com', 'shot:hero'],
+  ['studio-dj', ['DJ in', 'your browser.'], 'NeusicWave Studio DJ view: four decks, AutoMIX, a soundboard, video DJ and MIDI controllers.', 'studio.neusicwave.com/dj', 'shot:dj'],
 ];
 
 // the logo's colours (sampled by launch/logo-colours.py, the same as css/site/launch.css)
@@ -64,11 +64,11 @@ for (const card of CARDS) {
   writeFileSync(file, html(card));
   await p.goto(pathToFileURL(file).href, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
-  const out = join(root, 'social', card[0] + '-v9.jpg');
+  const out = join(root, 'social', card[0] + '-v10.jpg');
   await p.screenshot({ path: out, type: 'jpeg', quality: 84 });
   const kb = statSync(out).size / 1024;
   if (kb > 300) throw new Error(`${out} is ${kb.toFixed(0)} KB; share images must stay under 300 KB`);
-  console.log('social/' + card[0] + '-v9.jpg', kb.toFixed(0) + ' KB');
+  console.log('social/' + card[0] + '-v10.jpg', kb.toFixed(0) + ' KB');
 }
 await b.close();
 rmSync(tmp, { recursive: true, force: true });
