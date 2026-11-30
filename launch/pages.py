@@ -23,7 +23,7 @@ T = {
   h1=('Make beats in', 'your browser.'),
   lead='NeusicWave Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
   facts=('Free to make music', '$5 for a day of saving and export', '$50 once: keep it, plus the desktop app'),
-  dl='Desktop app: $50 with Studio', dl_fine=f'The NeusicWave Studio desktop app for Windows and Linux comes with Studio ($50 once), with your own VST3 plugins. After you pay, the downloads are on the page with your key. Already have Studio? Download it with your key: <a href="{DOWNLOAD}">Windows</a> or <a href="{DOWNLOAD_LINUX}">Linux</a>. Mac is coming.',
+  dl='Windows app', dl_l='Linux app', dl_fine=f'The NeusicWave Studio desktop app for Windows and Linux comes with Studio ($50 once), with your own VST3 plugins. After you pay, the downloads are on the page with your key. Already have Studio? Download it with your key: <a href="{DOWNLOAD}">Windows</a> or <a href="{DOWNLOAD_LINUX}">Linux</a>. Mac is coming.',
   all_h='Everything in it', all_p='What NeusicWave Studio has today.',
   all=[('Make beats', 'A channel rack with steps, swing and a level and pan for every sound; one playlist with pattern blocks, as in FL Studio; a piano roll with scales, chords, arpeggios, strum and humanize; a whole beat in one click in 18 styles.'),
        ('Sounds', 'Contour, a synth with 21 presets; recorded pianos, basses, guitar, strings, brass and vibraphone; 11 drum kits; your own samples and SoundFonts; a sampler and a slicer.'),
@@ -97,7 +97,7 @@ T = {
   h1=('Haz beats en', 'tu navegador.'),
   lead='NeusicWave Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
   facts=('Hacer música es gratis', '$5 por un día de guardar y exportar', '$50 una vez: quédatelo, con la app de escritorio'),
-  dl='App de escritorio: $50 con Studio', dl_fine=f'La app de escritorio de NeusicWave Studio para Windows y Linux viene con Studio ($50 una sola vez), con tus propios plugins VST3. Después de pagar, las descargas están en la página con tu clave. ¿Ya tienes Studio? Descárgala con tu clave: <a href="{DOWNLOAD}">Windows</a> o <a href="{DOWNLOAD_LINUX}">Linux</a>. Mac viene en camino.',
+  dl='App para Windows', dl_l='App para Linux', dl_fine=f'La app de escritorio de NeusicWave Studio para Windows y Linux viene con Studio ($50 una sola vez), con tus propios plugins VST3. Después de pagar, las descargas están en la página con tu clave. ¿Ya tienes Studio? Descárgala con tu clave: <a href="{DOWNLOAD}">Windows</a> o <a href="{DOWNLOAD_LINUX}">Linux</a>. Mac viene en camino.',
   all_h='Todo lo que trae', all_p='Lo que NeusicWave Studio tiene hoy.',
   all=[('Haz beats', 'Un rack de canales con pasos, swing y nivel y paneo para cada sonido; una sola playlist con bloques de patrones, como en FL Studio; un piano roll con escalas, acordes, arpegios, rasgueo y humanizar; un beat entero con un clic en 18 estilos.'),
        ('Sonidos', 'Contour, un sintetizador con 21 presets; pianos, bajos, guitarra, cuerdas, metales y vibráfono grabados; 11 baterías; tus propios samples y SoundFonts; un sampler y un cortador.'),
@@ -220,7 +220,7 @@ def page(lang, t):
     tour = ''.join(tour_item(x) for x in t['tour'])
     items = lambda k: ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t[k])
     news, everything, coming = items('news'), items('all'), items('next')
-    dl = f'<a class="btn" href="{DOWNLOAD}">{t["dl"]}</a>'
+    dl = f'<a class="btn" href="{DOWNLOAD}">{t["dl"]}</a><a class="btn" href="{DOWNLOAD_LINUX}">{t["dl_l"]}</a>'
     def plan(i, n, p, s, li):
         return f'<article{" class=best" if i == 2 else ""}><h3>{n}</h3><p class="price">{p} <small>{s}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
     plans = ''.join(plan(i, *x) for i, x in enumerate(t['plans']))
