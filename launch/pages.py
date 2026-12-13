@@ -73,7 +73,7 @@ T = {
   pr_h='Free to make. Pay to keep.',
   plans=[('Free', '$0', 'always', ['Every instrument, pattern, genre starter and recording tool', 'Nothing is saved when you close it', 'No export, except one short video a day']),
          ('Session Pass', '$5', 'for 24 hours', ['Save, reopen and export for a day', 'When it ends, your projects stay in your browser, locked, until you get another pass or Studio']),
-         ('Studio', '$50', 'once', ['Save and reopen your projects', 'Export any time', 'The desktop app for Windows and Linux, with your own VST3 plugins', 'Always the newest on the web, and a year of desktop app updates'])],
+         ('Studio', '$50', 'once', ['Save and reopen your projects', 'Export any time', 'The desktop app for Windows and Linux, with your own VST3 plugins', 'Always the newest on the web, and a year of desktop app updates', '<b>Founding price: $29</b> with the code FOUNDER, for the first 50 buyers'])],
   fine=f'Prices in US dollars. Secure checkout by Stripe. All sales are final: try it free first. If it does not work as described, see the <a href="{TERMS}">Terms of Use</a>.',
   faq_h='Questions',
   faq=[('Is NeusicWave Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Session Pass ($5 for 24 hours) or Studio ($50 once).'),
@@ -146,7 +146,7 @@ T = {
   pr_h='Hacer es gratis. Guardar se paga.',
   plans=[('Gratis', '$0', 'siempre', ['Todos los instrumentos, patrones, géneros para empezar y la grabación', 'Nada se guarda al cerrar', 'Sin exportar, salvo un video corto al día']),
          ('Pase de sesión', '$5', 'por 24 horas', ['Guarda, reabre y exporta durante un día', 'Al terminar, tus proyectos quedan en tu navegador, bloqueados, hasta que tengas otro pase o Studio']),
-         ('Studio', '$50', 'una sola vez', ['Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'La app de escritorio para Windows y Linux, con tus propios plugins VST3', 'Siempre lo más nuevo en la web, y un año de actualizaciones de la app de escritorio'])],
+         ('Studio', '$50', 'una sola vez', ['Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'La app de escritorio para Windows y Linux, con tus propios plugins VST3', 'Siempre lo más nuevo en la web, y un año de actualizaciones de la app de escritorio', '<b>Precio de fundador: $29</b> con el código FOUNDER, para los primeros 50 compradores'])],
   fine=f'Precios en dólares de EE. UU. Pago seguro con Stripe. Todas las ventas son finales: pruébalo gratis primero. Si no funciona como se describe, mira los <a href="{TERMS}">Términos de uso</a> (en inglés).',
   faq_h='Preguntas',
   faq=[('¿NeusicWave Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase de sesión ($5 por 24 horas) o Studio ($50 una sola vez).'),
@@ -198,7 +198,7 @@ def ld(lang, t):
                       for p, pl in zip(PRICES, t['plans'])]}
     return {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'NeusicWave', 'url': SITE + '/', 'logo': SITE + '/apple-touch-icon.png', 'email': 'hello@neusicwave.com',
-         'founder': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'sameAs': ['https://www.tiktok.com/@neusicwave1', 'https://www.instagram.com/neusicwave/']},
+         'founder': {'@type': 'Person', 'name': 'Anderson Paulino'}, 'sameAs': ['https://www.tiktok.com/@neusicwave', 'https://www.instagram.com/neusicwave/']},
         {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'NeusicWave', 'inLanguage': ['en', 'es'], 'publisher': {'@id': SITE + '/#org'}},
         {'@type': 'WebPage', '@id': page_id, 'url': t['url'], 'name': t['title'], 'description': t['desc'], 'inLanguage': lang, 'isPartOf': {'@id': SITE + '/#website'},
          'about': {'@id': SITE + '/#app'}, 'primaryImageOfPage': {'@type': 'ImageObject', 'url': f'{SITE}/assets/studio/hero.jpg', 'width': 1600, 'height': 1000}},
@@ -344,7 +344,7 @@ def page(lang, t):
   <footer class="foot">
     {WAVE}
     <p class="mark">NeusicWave</p>
-    <nav aria-label="Footer"><a href="{STUDIO}">NeusicWave Studio</a><a href="/release-pack/">Release Pack</a><a href="/books/">Books</a><a href="{TERMS}">{t["terms"]}</a><a href="{PRIVACY}">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave1" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></nav>
+    <nav aria-label="Footer"><a href="{STUDIO}">NeusicWave Studio</a><a href="/release-pack/">Release Pack</a><a href="/books/">Books</a><a href="{TERMS}">{t["terms"]}</a><a href="{PRIVACY}">{t["privacy"]}</a><a href="https://www.tiktok.com/@neusicwave" rel="me noopener">TikTok</a><a href="https://www.instagram.com/neusicwave/" rel="me noopener">Instagram</a></nav>
     <p>{t["made"]} · <a href="mailto:hello@neusicwave.com">hello@neusicwave.com</a></p>
   </footer>
   {REF_JS}
