@@ -22,6 +22,7 @@ const DISC_FRAG = /* glsl */ `
   uniform float uTime, uSpin, uKick, uSnare;
   uniform vec2 uLight;
   uniform vec3 uBlack, uDeep, uSheen, uChrome;
+  uniform sampler2D uArch;
   varying vec2 vP;
   ${NEON}
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -57,6 +58,8 @@ const DISC_FRAG = /* glsl */ `
     float glow = (exp(-d / 0.03) * 0.75 + exp(-d / 0.11) * 0.28) * (0.85 + 0.6 * uKick + 0.3 * uSnare) * smoothstep(1.34, 1.16, r); // gone before the plane's edge
     float core = exp(-(d * d) / (0.0065 * 0.0065));
     vec3 ring = rc * glow + mix(rc, vec3(1.0), 0.7) * core;
+    float cs = cos(uSpin), sn = sin(uSpin); vec2 q = vec2(cs * vP.x + sn * vP.y, -sn * vP.x + cs * vP.y); // turns with the grooves
+    vec4 w = texture2D(uArch, q * 0.5 + 0.5); col = mix(col, w.rgb * (1.0 + 0.25 * uKick), w.a * inside); // his logo, arched on the record
     gl_FragColor = vec4(col * inside + ring, clamp(max(inside, glow + core), 0.0, 1.0)); // premultiplied: the glow adds light over the page
   }`;
 
@@ -97,7 +100,8 @@ function start() {
   const C = { uC0: { value: rgb('--cyan', '#73c9ff') }, uC1: { value: rgb('--blue', '#8f88ff') }, uC2: { value: rgb('--violet', '#d75aff') }, uC3: { value: rgb('--pink', '#ff8bc2') } };
 
   const DU = { ...C, uTime: { value: 0 }, uSpin: { value: 0 }, uKick: { value: 0 }, uSnare: { value: 0 }, uLight: { value: new THREE.Vector2(0.37, 0.93).normalize() },
-    uBlack: { value: rgb('--panel', '#141622') }, uDeep: { value: rgb('--ground', '#040612') }, uSheen: { value: rgb('--sheen', '#6e4985') }, uChrome: { value: rgb('--chrome-hi', '#e1e0e6') } };
+    uBlack: { value: rgb('--panel', '#141622') }, uDeep: { value: rgb('--ground', '#040612') }, uSheen: { value: rgb('--sheen', '#6e4985') }, uChrome: { value: rgb('--chrome-hi', '#e1e0e6') }, uArch: { value: new THREE.TextureLoader().load('/assets/site/logo-arch.webp?v=3', () => still && frame(last, 0)) } };
+  DU.uArch.value.colorSpace = THREE.NoColorSpace; // its pixels go out as they are, like the shader's other colours
   const discMat = new THREE.ShaderMaterial({ uniforms: DU, transparent: true, premultipliedAlpha: true, depthWrite: false,
     vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: DISC_FRAG });
@@ -129,6 +133,7 @@ function start() {
 
   const tilt = [0, 0], tiltTo = [0, 0];
   if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { tiltTo[0] = (e.clientX / innerWidth - 0.5) * 2; tiltTo[1] = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
+  if (!still) addEventListener('deviceorientation', (e) => { if (e.gamma != null) { tiltTo[0] = Math.max(-1, Math.min(1, e.gamma / 25)); tiltTo[1] = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); } }, { passive: true }); // a phone tilts the record
 
   let spin = 0, last = 0;
   function levels(t) {

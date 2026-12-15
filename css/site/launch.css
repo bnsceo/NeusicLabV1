@@ -171,3 +171,36 @@ html.gl .rows{display:flex}
 .js-reveal [data-r]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .js-reveal [data-r].in{opacity:1;transform:none}
 .js-reveal.fade [data-r]{transform:none}
+
+/* 4D: the record plays a beat; the hero's layers sit at different depths (mouse or phone tilt); the screens fly in through depth as you scroll */
+@media (prefers-reduced-motion:no-preference){.disc{animation:arrive 1.8s cubic-bezier(.16,.84,.24,1) backwards}@keyframes arrive{0%{scale:.15;opacity:0;rotate:z -90deg}60%{opacity:1}}}
+.disc .spin{position:absolute;left:50%;bottom:2%;translate:-50% 0;z-index:2;white-space:nowrap}
+.kick .hero h1::after{filter:brightness(1.7) drop-shadow(0 0 14px var(--cyan))}
+.snare .hero h1::after{filter:brightness(1.4) drop-shadow(0 0 10px var(--pink))}
+@media (prefers-reduced-motion:no-preference){
+  .hero .copy{translate:calc(var(--mx,0) * -16px) calc(var(--my,0) * -10px);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+  .disc{translate:calc(var(--mx,0) * 26px) calc(var(--my,0) * 18px);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+  .hero h1::after{transition:filter .12s}
+  @supports (animation-timeline:view()){
+    .hero,.shot{perspective:1500px}
+    .hero .screen,.shot figure{transform-origin:50% 100%;animation:fly linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes fly{0%{rotate:x 38deg;translate:0 140px -900px;scale:.7;opacity:.2}40%{opacity:1}45%,55%{rotate:x 0deg;translate:0 0 0;scale:1}100%{rotate:x -10deg;translate:0 -60px 260px;scale:1.08}}
+    main section:not(.hero) h2,.prices .plans>*,.new li,.faq .qa,.try .well{animation:come linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    main section:not(.hero){perspective:1200px}
+    @keyframes come{0%{translate:0 60px -700px;scale:.6;opacity:0}100%{translate:0 0 0;scale:1;opacity:1}}
+  }
+}
+
+/* The studio world (world.js): a tall section whose screen stays put while the camera flies; without WebGL or with reduce motion it is hidden
+   and the hero's flat screenshot stays */
+.world{display:none}
+.world-on .world{display:block;height:900vh;margin-top:clamp(40px,6vh,72px)}
+.world-on .hero .screen{display:none}
+.world .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.world canvas{position:absolute;inset:0;width:100%;height:100%}
+.world .stage::after{content:'';position:absolute;left:0;bottom:0;width:min(820px,90%);height:46%;background:radial-gradient(ellipse at 0% 100%,rgba(4,6,18,.9) 25%,rgba(4,6,18,0) 70%);pointer-events:none}
+.world .cap{z-index:1}
+.world .cap{list-style:none;margin:0;padding:0;position:absolute;left:var(--gutter,clamp(16px,4vw,64px));bottom:clamp(32px,9vh,96px);max-width:min(560px,86vw);pointer-events:none}
+.world .cap li{position:absolute;bottom:0;left:0;opacity:0;width:max-content;max-width:min(560px,86vw)}
+.world .cap h2{font-size:clamp(40px,5.4vw,88px);line-height:.95;background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 4px 40px #040612;animation:none!important;opacity:1;transform:none;translate:none;scale:none;rotate:none}
+.world .cap p{margin-top:16px;font-size:clamp(17px,1.4vw,21px);text-shadow:0 2px 18px #040612}

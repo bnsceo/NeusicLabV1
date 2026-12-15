@@ -70,10 +70,11 @@ T = {
          'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
   try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
-  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear',
+  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
   new_h="What's new", new_p='The latest, from November 2026:',
   # The same list as the studio's main menu > What's new (neusicwave-daw, src/ui/whatsNew.ts): change both together.
-  news=[('FL Studio mouse and keys', 'Right-click deletes clips and notes (keep dragging to delete several), Shift-drag copies, Ctrl+B duplicates, hold Alt to move off the grid, and Ctrl+C / Ctrl+V copies steps from one row of the channel rack to another.'),
+  news=[('Demo beat laid out like FL Studio', 'The Demo beat now opens as patterns, one per section, with a playlist row for every sound, just like Make a beat. Pick any pattern to see its steps in the channel rack.'),
+        ('FL Studio mouse and keys', 'Right-click deletes clips and notes (keep dragging to delete several), Shift-drag copies, Ctrl+B duplicates, hold Alt to move off the grid, and Ctrl+C / Ctrl+V copies steps from one row of the channel rack to another.'),
         ('Grab the notes', 'From an audio clip\'s menu, or an audio file from the main menu: every note in the sound shows as a glowing map over the piano keys. Play them, put them on a new track, or save a MIDI file.'),
         ('Open FL Studio projects', 'Open .flp files from FL Studio, Ableton Live sets, DAWproject files (Bitwig, Studio One, Cubase) and Reaper projects: each channel on its own track, with its notes where they were.'),
         ('De-esser, Gate, Lo-fi, Stereo width, Drive types', 'Four new effects: a De-esser for harsh "s" sounds, a Gate, Lo-fi (bit crush, vinyl hiss and crackle) and Stereo width with mono bass. Drive now has Soft, Tape, Tube and Hard clip. Free for everyone.'),
@@ -158,9 +159,10 @@ T = {
          'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
   try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
-  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', clear='Borrar',
+  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
   new_h='Novedades', new_p='Lo último, de noviembre de 2026:',
-  news=[('Ratón y teclas de FL Studio', 'El clic derecho borra clips y notas (sigue arrastrando para borrar varios), Mayús y arrastrar copia, Ctrl+B duplica, mantén Alt para mover fuera de la cuadrícula, y Ctrl+C / Ctrl+V copia los pasos de una fila del channel rack a otra.'),
+  news=[('Demo beat organizado como en FL Studio', 'El Demo beat ahora abre como patrones, uno por sección, con una fila del playlist para cada sonido, igual que Make a beat. Elige cualquier patrón para ver sus pasos en el channel rack.'),
+        ('Ratón y teclas de FL Studio', 'El clic derecho borra clips y notas (sigue arrastrando para borrar varios), Mayús y arrastrar copia, Ctrl+B duplica, mantén Alt para mover fuera de la cuadrícula, y Ctrl+C / Ctrl+V copia los pasos de una fila del channel rack a otra.'),
         ('Saca las notas', 'Desde el menú de un clip de audio, o con un archivo de audio desde el menú principal: cada nota del sonido aparece como un mapa brillante sobre las teclas del piano. Tócalas, ponlas en una pista nueva o guarda un archivo MIDI.'),
         ('Abre proyectos de FL Studio', 'Abre archivos .flp de FL Studio, sets de Ableton Live, archivos DAWproject (Bitwig, Studio One, Cubase) y proyectos de Reaper: cada canal en su propia pista, con sus notas donde estaban.'),
         ('De-esser, Puerta, Lo-fi, Anchura estéreo, tipos de saturación', 'Cuatro efectos nuevos: un De-esser para las "s" ásperas, una Puerta, Lo-fi (trituración de bits, siseo y chasquidos de vinilo) y Anchura estéreo con graves mono. La Saturación ahora tiene Suave, Cinta, Válvula y Recorte duro. Gratis para todos.'),
@@ -299,7 +301,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=12" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=20" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -321,8 +323,12 @@ def page(lang, t):
         <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
       </div>
       </div>
-      <div class="disc" aria-hidden="true"><img src="/assets/site/vinyl-600.webp" srcset="/assets/site/vinyl-600.webp 600w, /assets/site/vinyl-1100.webp 1100w" sizes="(min-width: 1100px) 36vw, min(440px, 100vw - 32px)" alt="" width="1100" height="1100" decoding="async" /><canvas></canvas></div>
+      <div class="disc"><img aria-hidden="true" src="/assets/site/vinyl-logo-600.webp" srcset="/assets/site/vinyl-logo-600.webp 600w, /assets/site/vinyl-logo-1100.webp 1100w" sizes="(min-width: 1100px) 36vw, min(440px, 100vw - 32px)" alt="" width="1100" height="1100" decoding="async" /><canvas aria-hidden="true"></canvas><button class="btn go round spin" type="button" aria-pressed="false" data-play="{t["tap"]}" data-stop="{t["stop"]}"><i aria-hidden="true"></i><span>{t["tap"]}</span></button></div>
       <figure class="screen">{pic("hero", t["hero_alt"], eager=True)}</figure>
+    </section>
+
+    <section class="world" aria-label="{t["world_l"]}">
+      <div class="stage"><canvas aria-hidden="true"></canvas><ol class="cap">{"".join(f"<li><h2>{a}</h2><p>{b}</p></li>" for a, b in t["world"])}</ol></div>
     </section>
 
     <section class="tour" id="features" aria-labelledby="features-h">
@@ -385,7 +391,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=10"></script>
+  <script type="module" src="/scripts/site/main.js?v=35"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>

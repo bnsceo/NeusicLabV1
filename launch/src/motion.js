@@ -15,3 +15,11 @@ if ('IntersectionObserver' in window) {
   });
   document.documentElement.classList.add('js-reveal'); if (still) document.documentElement.classList.add('fade');
 }
+
+// Depth: the hero's layers sit at different depths and shift with the mouse, or with the phone's tilt (CSS reads --mx and --my, -1..1).
+if (!still) {
+  const st = document.documentElement.style, c = (v) => Math.max(-1, Math.min(1, v));
+  const set = (x, y) => { st.setProperty('--mx', c(x).toFixed(3)); st.setProperty('--my', c(y).toFixed(3)); };
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
+  addEventListener('deviceorientation', (e) => { if (e.gamma != null) set(e.gamma / 25, (e.beta - 45) / 25); }, { passive: true });
+}
