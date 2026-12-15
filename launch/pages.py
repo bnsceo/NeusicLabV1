@@ -207,7 +207,7 @@ T = {
 }
 # A partner's link (/?ref=code) keeps its code on the links that lead on (the studio, the other language), so the studio can credit them. Nothing is stored on this site.
 # Tour clips play only while on screen (and never with reduced motion); the poster shows otherwise
-CLIP_JS = """<script>(function(){var v=document.querySelectorAll('video.live');if(!v.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.preload='auto';var p=x.play();p&&p.catch(function(){})}else x.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})()</script>"""
+CLIP_JS = """<script>(function(){var v=document.querySelectorAll('video.live');if(!v.length||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.preload='auto';var p=x.play();p&&p.catch(function(){})}else x.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})()</script>"""
 REF_JS = """<script>(function(){var r=new URLSearchParams(location.search).get('ref');if(!/^[A-Za-z0-9_-]{3,24}$/.test(r||''))return;document.querySelectorAll('a[href^="https://studio.neusicwave.com"],a[href="/"],a[href="/es/"]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('ref',r);a.href=u.href})})()</script>"""
 SIZES = {'hero': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'rack': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'phone': '(min-width: 900px) 340px, 70vw'}
 
@@ -313,7 +313,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=23" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=24" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -403,7 +403,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=40"></script>
+  <script type="module" src="/scripts/site/main.js?v=41"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>

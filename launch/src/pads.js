@@ -25,7 +25,7 @@ function start() {
   const neon = (v, d) => new THREE.Color(css.getPropertyValue(v).trim() || d);
   const rowCols = [led, neon('--blue', '#8f88ff'), neon('--violet', '#d75aff'), neon('--pink', '#ff8bc2')];
   const U = { uBase: { value: base }, uLed: { value: led }, uPress: { value: press }, uTime: { value: 0 }, uRow: { value: rowCols }, uLit: { value: lit } };
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = false /* the owner wants the page to move even with the phone's reduce-motion setting on */;
 
   const COMMON = /* glsl */ `
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }

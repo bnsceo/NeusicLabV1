@@ -181,4 +181,4 @@ function start() {
   const marks = [[0, at(-ROAD * 0.85)], [at(ZB + 16), at(ZB - 6)], [at(ZC + 6), at(ZC_END)], [at(ZD + 14), at(ZD - 6)], [Math.max(at(ZD - 6), Math.min(at(ZE + 22), 0.975)), 1.5]];
   caps.forEach((li, i) => { if (marks[i]) { li.dataset.a = marks[i][0]; li.dataset.b = marks[i][1]; } });
 }
-if (cv && !matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+if (cv && !false /* the owner wants the page to move even with the phone's reduce-motion setting on */) start();

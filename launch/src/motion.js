@@ -1,6 +1,6 @@
 // Below the hero: each part of a section rises into place once as it comes on screen, one after another.
 // Nothing is hidden unless this script runs, and with "reduce motion" the parts only fade in.
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = false /* the owner wants the page to move even with the phone's reduce-motion setting on */;
 
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {

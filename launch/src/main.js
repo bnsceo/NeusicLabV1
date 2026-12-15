@@ -14,7 +14,7 @@ if (document.querySelector('.disc canvas')) {
 
 // the studio world you fly through as you scroll: fetched when it is about a screen away
 const world = document.querySelector('.world');
-if (world && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (world && 'IntersectionObserver' in window && !false /* the owner wants the page to move even with the phone's reduce-motion setting on */) {
   document.documentElement.classList.add('world-on'); // the section takes its height now; world.js takes it away again if WebGL fails
   const w = chunk(() => import('./world.js'));
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); w(); } }, { rootMargin: '150% 0px' });

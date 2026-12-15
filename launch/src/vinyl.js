@@ -8,7 +8,7 @@ import { on as onBeat } from './beat.js';
 
 const box = document.querySelector('.disc');
 const cv = box && box.querySelector('canvas');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = false /* the owner wants the page to move even with the phone's reduce-motion setting on */;
 const css = getComputedStyle(document.documentElement);
 // colours as written in the CSS (sampled from the logo by launch/logo-colours.py), passed to the shaders as sRGB and written out as they are
 const rgb = (v, d) => { const s = (css.getPropertyValue(v).trim() || d).replace('#', ''); return new THREE.Vector3(...[0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16) / 255)); };
