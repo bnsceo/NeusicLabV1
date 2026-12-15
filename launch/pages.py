@@ -301,7 +301,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=20" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=22" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -323,7 +323,7 @@ def page(lang, t):
         <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
       </div>
       </div>
-      <div class="disc"><img aria-hidden="true" src="/assets/site/vinyl-logo-600.webp" srcset="/assets/site/vinyl-logo-600.webp 600w, /assets/site/vinyl-logo-1100.webp 1100w" sizes="(min-width: 1100px) 36vw, min(440px, 100vw - 32px)" alt="" width="1100" height="1100" decoding="async" /><canvas aria-hidden="true"></canvas><button class="btn go round spin" type="button" aria-pressed="false" data-play="{t["tap"]}" data-stop="{t["stop"]}"><i aria-hidden="true"></i><span>{t["tap"]}</span></button></div>
+      <div class="disc"><img aria-hidden="true" src="/assets/site/vinyl-logo-600.webp?v=2" srcset="/assets/site/vinyl-logo-600.webp?v=2 600w, /assets/site/vinyl-logo-1100.webp?v=2 1100w" sizes="(min-width: 1100px) 36vw, min(440px, 100vw - 32px)" alt="" width="1100" height="1100" decoding="async" /><canvas aria-hidden="true"></canvas><button class="btn go round spin" type="button" aria-pressed="false" data-play="{t["tap"]}" data-stop="{t["stop"]}"><i aria-hidden="true"></i><span>{t["tap"]}</span></button></div>
       <figure class="screen">{pic("hero", t["hero_alt"], eager=True)}</figure>
     </section>
 
@@ -391,7 +391,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=35"></script>
+  <script type="module" src="/scripts/site/main.js?v=40"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>
