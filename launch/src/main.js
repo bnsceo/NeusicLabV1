@@ -12,6 +12,10 @@ if (document.querySelector('.disc canvas')) {
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
 
+// the page's background surface (bg.js): after the page has loaded, when the browser is idle
+{ const bg = chunk(() => import('./bg.js')); const later = () => ('requestIdleCallback' in window ? requestIdleCallback(bg, { timeout: 2500 }) : setTimeout(bg, 600));
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true }); }
+
 // the studio world you fly through as you scroll: fetched when it is about a screen away
 const world = document.querySelector('.world');
 if (world && 'IntersectionObserver' in window && !false /* the owner wants the page to move even with the phone's reduce-motion setting on */) {
@@ -32,16 +36,12 @@ if (well) {
   } else go();
 }
 
-// The record plays a beat: tapping it starts the pad board's beat (the same one as below), and the record and the page pulse to it.
+// The record and the pad board under it are one tool: the record's button starts and stops the board's beat, and the record and the page pulse to it.
 // On an iPhone the same tap asks once for the motion sensor, so tilting the phone moves the hero in depth.
-const spin = document.querySelector('.disc .spin'), play = () => document.getElementById('play');
-const label = () => { const p = play(), on = p && p.getAttribute('aria-pressed') === 'true'; spin.setAttribute('aria-pressed', String(!!on)); spin.querySelector('span').textContent = on ? spin.dataset.stop : spin.dataset.play; };
-if (spin) {
-  spin.addEventListener('click', () => {
-    const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => {});
-    import('./pads.js').then(() => { const p = play(); if (p) { p.click(); label(); } });
-  });
-  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#play')) setTimeout(label); });
-}
+const spin = document.querySelector('.disc .spin');
+if (spin) spin.addEventListener('click', () => {
+  const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => {});
+  import('./pads.js').then(() => window.__pads && window.__pads.toggle());
+});
 let pulse = 0;
 onBeat((row) => { if (row > 1) return; const r = document.documentElement.classList; r.add(row ? 'snare' : 'kick'); clearTimeout(pulse); pulse = setTimeout(() => r.remove('kick', 'snare'), 130); });

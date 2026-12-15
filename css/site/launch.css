@@ -51,7 +51,8 @@ section{padding-block:var(--sec) 0}
 .hero .copy{grid-column:1/span 7;display:grid;align-content:center;gap:clamp(28px,4vh,44px)}
 .hero h1{width:fit-content}
 .hero h1::after{content:'';display:block;height:clamp(6px,.7vw,11px);margin-top:.12em;background:linear-gradient(180deg,var(--chrome-hi),var(--chrome-lo) 60%,var(--chrome-dark))} /* the logo's chrome underline */
-.disc{grid-column:8/-1;align-self:center;position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:end}
+.deck{grid-column:8/-1;align-self:center;display:grid;gap:14px;justify-items:end}
+.disc{position:relative;aspect-ratio:1;width:100%;max-width:560px}
 .disc img,.disc canvas{position:absolute;inset:0;width:100%;height:100%}
 .disc canvas{opacity:0;transition:opacity .8s}
 .disc.live canvas{opacity:1}.disc.live img{opacity:0;transition:opacity .8s .2s}
@@ -74,7 +75,7 @@ section{padding-block:var(--sec) 0}
 .shot figure{grid-column:1/span 8;background:var(--panel);overflow:hidden}
 .shot figure video{display:block;width:100%;height:auto}
 .shot figure img{width:100%;transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
-.shot:hover figure img{transform:scale(1.015)}
+
 .shot .say{grid-column:9/-1;display:grid;gap:16px;max-width:46ch}
 .shot.browser figure,.shot.mixer figure,.shot.grab figure,.shot.mouse figure{grid-column:5/-1;grid-row:1}
 .shot.browser .say,.shot.mixer .say,.shot.grab .say,.shot.mouse .say{grid-column:1/span 4;grid-row:1}
@@ -86,11 +87,8 @@ section{padding-block:var(--sec) 0}
 .shot.phone .say{grid-column:7/span 5}
 .note{font-size:var(--small);color:var(--soft)}
 
-.try{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:32px;align-items:center;margin:var(--sec) calc(var(--m) * -1) 0;padding:clamp(64px,8vw,120px) var(--m);background:var(--panel)}
-.try .head{grid-column:1/span 4;display:grid;gap:20px;align-items:start;grid-template-columns:none}
-.try .head h2,.try .head p{grid-column:auto}
 .keys{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.well{grid-column:5/-1;position:relative;padding:10px 10px 10px 64px;aspect-ratio:16/7.2;background:var(--panel)}
+.well{position:relative;width:100%;padding:0 0 0 58px;aspect-ratio:16/5}
 #pads{display:none;width:100%;height:100%;touch-action:manipulation}
 html.gl #pads{display:block}html.gl .nogl{display:none}
 .nogl{padding:24px;color:var(--soft)}
@@ -138,9 +136,8 @@ html.gl .rows{display:flex}
 .foot .wave{display:block;width:100%;height:clamp(36px,5vw,72px)}
 
 @media (max-width:1100px){
-  .hero .copy{grid-column:1/-1}.disc{grid-column:1/-1;justify-self:center;max-width:min(520px,100%);margin-top:clamp(24px,4vh,40px)}
+  .hero .copy{grid-column:1/-1}.deck{grid-column:1/-1;justify-items:center;margin-top:clamp(24px,4vh,40px)}.disc{max-width:min(520px,100%)}
   .head h2,.head p{grid-column:1/-1}
-  .try .head,.well{grid-column:1/-1}
   .new .head{position:static}.new .head,.new ul{grid-column:1/-1}.new ul{margin-top:40px}
 }
 @media (max-width:860px){
@@ -153,7 +150,7 @@ html.gl .rows{display:flex}
   .shot.rack h3,.shot.rack .say p{grid-column:1/-1}
   .shot.phone figure{grid-column:2/span 10;max-width:340px;justify-self:center}
   .shot.phone .say{grid-column:1/-1}
-  .well{padding-left:10px;aspect-ratio:16/11}.rows{display:none!important}
+  .well{padding-left:8px;aspect-ratio:16/6}.rows{display:none!important}
   .plans,.pair{grid-template-columns:1fr}
   .qa h3,.qa p{grid-column:1/-1}
 }
@@ -205,3 +202,4 @@ html.gl .rows{display:flex}
 .world .cap h2{font-size:clamp(40px,5.4vw,88px);line-height:.95;background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 4px 40px #040612;animation:none!important;opacity:1;transform:none;translate:none;scale:none;rotate:none}
 .world .cap p{margin-top:16px;font-size:clamp(17px,1.4vw,21px);text-shadow:0 2px 18px #040612}
 @media (min-width:861px) and (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+canvas.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;animation:bgin 1.6s .2s forwards}@keyframes bgin{to{opacity:1}}

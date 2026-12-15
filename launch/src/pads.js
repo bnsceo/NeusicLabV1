@@ -5,10 +5,12 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { emit } from './beat.js'; // tells the hero's vinyl scene which drum played
 
 const cv = document.getElementById('pads');
-const COLS = 8, ROWS = 4, N = COLS * ROWS;
-// Kick, snare, hat, rim: a dembow to start from.
-const pattern = [1, 0, 0, 0, 1, 0, 0, 0, /**/ 0, 0, 0, 1, 0, 0, 1, 0, /**/ 1, 1, 1, 1, 1, 1, 1, 1, /**/ 0, 0, 1, 0, 0, 1, 0, 0];
-const BPM = 96, STEP = 60 / BPM / 2;
+const COLS = 16, ROWS = 4, N = COLS * ROWS;
+// Kick, snare, hat, rim: one bar of the Demo song's chill hip-hop groove (Anderson: the old dembow "beat suck"). X loud, x medium, o ghost.
+const GROOVE = ['X.......x.x.....', '....X.......X..o', 'x.o.x.o.x.o.x.ox', '.......o........'];
+const VEL = { X: 1, x: 0.75, o: 0.42 };
+const vel = Float32Array.from(GROOVE.join(''), (c) => VEL[c] || 0.8), pattern = [...GROOVE.join('')].map((c) => (VEL[c] ? 1 : 0));
+const BPM = 82, STEP = 60 / BPM / 4, SWING = STEP * 0.29; // sixteenths, the off ones late like the Studio's medium swing
 
 function start() {
   let renderer;
@@ -32,7 +34,7 @@ function start() {
     float sdRound(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }`;
 
   // The surface: for every pixel, the soft dark shadow a pad throws down-right and the soft light it throws up-left.
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 10), new THREE.ShaderMaterial({
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), new THREE.ShaderMaterial({
     transparent: true, uniforms: U,
     vertexShader: /* glsl */ `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
@@ -89,23 +91,22 @@ function start() {
     scene.add(m); pads.push(m);
   }
 
-  // Sound: four small synthesized drums. Nothing is loaded.
-  let ac = null, noise = null, playing = false;
+  // Sound: the lo-fi jazz kit's kick, snare, hat and rim from the Studio (CC0, Karoryfer Samples), cut to small files.
+  const KIT = ['kick', 'snare', 'hat', 'rim'], GAIN = [1, 0.72, 0.32, 0.45];
+  const raw = KIT.map((k) => fetch(`/assets/site/kit/${k}.wav`).then((r) => r.arrayBuffer()).catch(() => null));
+  let ac = null, out = null, bufs = [], playing = false;
   function audio() {
     if (ac) return ac;
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-    ac = new A(); noise = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
-    const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    ac = new A(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 3; out.connect(ac.destination);
+    raw.forEach((p, i) => p.then((b) => b && ac.decodeAudioData(b.slice(0))).then((d) => { if (d) bufs[i] = d; }).catch(() => {}));
     return ac;
   }
-  function env(g, t, peak, len) { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0008, t + len); }
-  function tone(type, f0, f1, len, peak) { const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); env(g, t, peak, len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + 0.02); }
-  function hiss(freq, len, peak, q) { const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; f.type = q ? 'bandpass' : 'highpass'; f.frequency.value = freq; if (q) f.Q.value = q; env(g, t, peak, len); s.connect(f).connect(g).connect(ac.destination); s.start(t); s.stop(t + len + 0.02); }
-  const voice = [() => tone('sine', 150, 42, 0.32, 0.9), () => { hiss(1800, 0.18, 0.5, 0.8); tone('triangle', 220, 150, 0.1, 0.3); }, () => hiss(7500, 0.05, 0.22, 0), () => tone('square', 1700, 900, 0.035, 0.18)];
-  const sound = (row) => { if (ac && ac.state === 'running') voice[row](); };
+  const sound = (row, v = 0.9, at = 0) => { if (!ac || ac.state !== 'running' || !bufs[row]) return; const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = bufs[row]; g.gain.value = GAIN[row] * v * v; src.connect(g).connect(out); src.start(at || ac.currentTime); };
 
-  // Clock. shortcut: steps are timed on animation frames, fine for a demo board; the Studio schedules on the audio clock.
-  let step = -1, t0 = performance.now() / 1000, last = t0, raf = 0, W = 1, H = 1, hot = true, dist = 10, visible = true, idle = !still, idleStep = -1;
+  // Clock: steps are scheduled a little ahead on the audio clock (tight, with swing); the lights follow when each step really sounds.
+  let next = 0, nextStep = 0; const due = [];
+  let step = -1, last = performance.now() / 1000, raf = 0, W = 1, H = 1, hot = true, dist = 10, visible = true, idle = !still, idleStep = -1;
   const tilt = [0, 0], tiltTo = [0, 0]; // the camera sways a little toward the pointer
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const place = () => { camera.position.set(tilt[0] * 0.4, dist * 0.86 + tilt[1] * 0.25, dist * 0.52); camera.lookAt(0, 0, 0.1); };
@@ -122,8 +123,16 @@ function start() {
     const now = performance.now() / 1000, dt = Math.min(now - last, 0.05); last = now;
     if (document.hidden) return;
     if (playing) {
-      const s = Math.floor((now - t0) / STEP) % COLS;
-      if (s !== step) { step = s; for (let r = 0; r < ROWS; r++) { const i = r * COLS + s; hit[i] = 1; if (on[i]) { sound(r); emit(r, s); } } hot = true; }
+      while (next < ac.currentTime + 0.12) {
+        const s = nextStep, at = next + (s % 2 ? SWING : 0);
+        for (let r = 0; r < ROWS; r++) if (on[r * COLS + s]) sound(r, vel[r * COLS + s], at);
+        due.push([at, s]); nextStep = (s + 1) % COLS; next += STEP;
+      }
+      while (due.length && due[0][0] <= ac.currentTime) {
+        const [, s] = due.shift(); step = s;
+        for (let r = 0; r < ROWS; r++) { const i = r * COLS + s; hit[i] = 1; if (on[i]) emit(r, s); }
+        hot = true;
+      }
     } else if (idle && visible) {
       // until the first tap, a light runs along the board and rests a moment: it shows the pads are alive. Silent.
       const s = Math.floor(now * 8) % (COLS + 8);
@@ -147,27 +156,22 @@ function start() {
   cv.addEventListener('pointerdown', (e) => {
     const i = pick(e); if (i < 0) return;
     on[i] = on[i] ? 0 : 1; hit[i] = 1; hot = true; idle = false;
-    if (audio()) { ac.resume(); if (on[i]) { voice[Math.floor(i / COLS)](); emit(Math.floor(i / COLS), i % COLS); } }
+    vel[i] = 0.8; if (audio()) { ac.resume(); if (on[i]) { sound(Math.floor(i / COLS), 0.9); emit(Math.floor(i / COLS), i % COLS); } }
   });
-  if (!still && matchMedia('(hover: hover)').matches) {
-    addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); tiltTo[0] = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)); tiltTo[1] = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2)); });
-    document.documentElement.addEventListener('pointerleave', () => { tiltTo[0] = tiltTo[1] = 0; });
-  }
   // draw only while the board is on screen
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { hot = true; last = performance.now() / 1000; } }).observe(cv);
-  const btn = document.getElementById('play');
+  const btn = document.querySelector('.disc .spin'); // the record's button is the board's play button: one tool
   function setPlaying(v) {
-    playing = v && !!audio(); if (playing) { ac.resume(); t0 = performance.now() / 1000; step = -1; idle = false; }
+    playing = v && !!audio(); if (playing) { ac.resume(); next = ac.currentTime + 0.06; nextStep = 0; due.length = 0; step = -1; idle = false; }
     if (btn) { btn.setAttribute('aria-pressed', String(playing)); btn.querySelector('span').textContent = playing ? btn.dataset.stop : btn.dataset.play; }
   }
-  if (btn) btn.addEventListener('click', () => setPlaying(!playing));
   const clear = document.getElementById('clear'); if (clear) clear.addEventListener('click', () => { on.fill(0); hot = true; });
   addEventListener('resize', resize); addEventListener('pagehide', () => { cancelAnimationFrame(raf); if (ac) ac.close(); renderer.dispose(); geo.dispose(); });
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); document.documentElement.classList.remove('gl'); });
   document.documentElement.classList.add('gl'); resize();
   if (still) for (let i = 0; i < N; i++) { press[i] = on[i] ? 0.55 : 0; pads[i].userData.u.uOn.value = on[i]; }
   raf = requestAnimationFrame(frame);
-  window.__pads = { on, get playing() { return playing; }, renderer };
+  window.__pads = { on, get playing() { return playing; }, toggle: () => setPlaying(!playing), renderer };
   return true;
 }
 if (cv) start();

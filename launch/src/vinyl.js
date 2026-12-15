@@ -132,7 +132,6 @@ function start() {
   onBeat((row, col) => { if (row === 0) kick = 1; else if (row === 1) snare = 1; else hat = 1; colHit[col & 7] = 1; if (still) frame(last, 0); });
 
   const tilt = [0, 0], tiltTo = [0, 0];
-  if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { tiltTo[0] = (e.clientX / innerWidth - 0.5) * 2; tiltTo[1] = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
   if (!still) addEventListener('deviceorientation', (e) => { if (e.gamma != null) { tiltTo[0] = Math.max(-1, Math.min(1, e.gamma / 25)); tiltTo[1] = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); } }, { passive: true }); // a phone tilts the record
 
   let spin = 0, last = 0;
