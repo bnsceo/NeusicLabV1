@@ -11,6 +11,7 @@ TERMS, PRIVACY = STUDIO + 'terms', STUDIO + 'privacy'
 DOWNLOAD = 'https://studio.neusicwave.com/download/windows'
 DOWNLOAD_LINUX = 'https://studio.neusicwave.com/download/linux'
 # (name, width, height) of each screenshot at its largest size; the page asks for the 1200 or 2000 wide WebP, a JPEG for old browsers
+CLIPS = {'rack': (1600, 580), 'playlist': (1280, 800), 'roll': (1280, 800), 'mixer': (1280, 800), 'dj': (1280, 800), 'grab': (1280, 800), 'styles': (1280, 800), 'mouse': (1280, 800), 'flp': (1280, 800)}  # moving clips of the real studio (neusic-promo/ad-features/build.py web)
 SHOTS = {'hero': (2000, 1250), 'rack': (2000, 726), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
 PRICES = ('0', '5', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
 T = {
@@ -57,6 +58,14 @@ T = {
          'The mixer with a strip for every drum and instrument, the effect buses and the master, meters moving while the demo beat plays'),
         ('dj', 'DJ view', 'Two decks, or four, with tempo, key and beat grid worked out for every track, a crossfader, headphone cue, hot cues, loops, sync and a soundboard to cut in. Studio adds recorded sets, AutoMIX and MIDI controller mapping.',
          'The DJ view: deck A playing an 88 BPM practice track in A minor, deck B loaded at 92 BPM, the mixer between them and the soundboard below'),
+        ('grab', 'Grab the notes', 'Open any sound and every note in it lights up over the piano keys. Play them, put them on a new track with your own instrument, or save a MIDI file.',
+         'Grab the notes: a trap loop turned into glowing notes over a piano keyboard, ready to put on a track'),
+        ('styles', 'Start from a style', 'Reggaeton, trap, drill, boom bap, lo-fi, afrobeats, dancehall, house and jazz: a whole song of patterns at the right tempo, ready to change.',
+         'A reggaeton style just made: intro, verse, hook and break patterns on a row for each sound, playing'),
+        ('mouse', 'The FL Studio mouse', 'Right-click deletes a clip or a note, and dragging on deletes every one you cross. Shift-drag copies, Ctrl+B duplicates, and holding Alt moves off the grid.',
+         'The playlist: a right-click drag deleting a row of clips, then Ctrl+B duplicating'),
+        ('flp', 'Open FL Studio projects', 'Open an .flp file from FL Studio, an Ableton Live set, a DAWproject file from Bitwig, Studio One or Cubase, or a Reaper project: each channel on its own row, with its notes where they were.',
+         'An FL Studio project opened in NeusicWave Studio, each channel on its own coloured row'),
         ('phone', 'On a phone', 'The same studio laid out for a thumb: rack, editor and sounds in tabs under the music, and a top bar you can rearrange or fold to one row.',
          'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
@@ -137,6 +146,14 @@ T = {
          'El mezclador con una tira por cada tambor e instrumento, los buses de efectos y el master, con los medidores moviéndose mientras suena el beat de demostración'),
         ('dj', 'Vista DJ', 'Dos platos, o cuatro, con el tempo, la tonalidad y la cuadrícula de pulsos de cada pista calculados, crossfader, escucha por auriculares, hot cues, bucles, sincronía y una botonera para meter sonidos. Studio añade sets grabados, AutoMIX y mapeo de controladores MIDI.',
          'La vista DJ: el plato A tocando una pista de práctica a 88 BPM en la menor, el plato B cargado a 92 BPM, el mezclador entre ambos y la botonera abajo'),
+        ('grab', 'Saca las notas', 'Abre cualquier sonido y cada nota que tiene se enciende sobre las teclas del piano. Tócalas, ponlas en una pista nueva con tu propio instrumento o guarda un archivo MIDI.',
+         'Saca las notas: un loop de trap convertido en notas brillantes sobre un teclado de piano, listas para una pista'),
+        ('styles', 'Empieza con un estilo', 'Reggaetón, trap, drill, boom bap, lo-fi, afrobeats, dancehall, house y jazz: una canción entera de patrones al tempo justo, lista para cambiar.',
+         'Un estilo de reggaetón recién hecho: patrones de intro, verso, coro y break en una fila por sonido, sonando'),
+        ('mouse', 'El ratón de FL Studio', 'El clic derecho borra un clip o una nota, y si sigues arrastrando borra todos los que cruzas. Mayús y arrastrar copia, Ctrl+B duplica y con Alt mueves fuera de la cuadrícula.',
+         'La playlist: un arrastre con clic derecho borrando una fila de clips, y luego Ctrl+B duplicando'),
+        ('flp', 'Abre proyectos de FL Studio', 'Abre un archivo .flp de FL Studio, un set de Ableton Live, un archivo DAWproject de Bitwig, Studio One o Cubase, o un proyecto de Reaper: cada canal en su fila, con sus notas donde estaban.',
+         'Un proyecto de FL Studio abierto en NeusicWave Studio, cada canal en su propia fila de color'),
         ('phone', 'En el teléfono', 'El mismo estudio pensado para el pulgar: rack, editor y sonidos en pestañas bajo la música, y una barra superior que puedes reordenar o plegar a una fila.',
          'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
@@ -175,6 +192,8 @@ T = {
   bk_alt='Portada del libro Monetize Your Music', terms='Términos de uso', privacy='Política de privacidad', made='Hecho por Anderson Paulino'),
 }
 # A partner's link (/?ref=code) keeps its code on the links that lead on (the studio, the other language), so the studio can credit them. Nothing is stored on this site.
+# Tour clips play only while on screen (and never with reduced motion); the poster shows otherwise
+CLIP_JS = """<script>(function(){var v=document.querySelectorAll('video.live');if(!v.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.preload='auto';var p=x.play();p&&p.catch(function(){})}else x.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})()</script>"""
 REF_JS = """<script>(function(){var r=new URLSearchParams(location.search).get('ref');if(!/^[A-Za-z0-9_-]{3,24}$/.test(r||''))return;document.querySelectorAll('a[href^="https://studio.neusicwave.com"],a[href="/"],a[href="/es/"]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('ref',r);a.href=u.href})})()</script>"""
 SIZES = {'hero': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'rack': '(min-width: 1760px) 1696px, calc(100vw - 32px)', 'phone': '(min-width: 900px) 340px, 70vw'}
 
@@ -228,7 +247,12 @@ def page(lang, t):
     def tour_item(x):
         name, h, p, alt = x
         note = f'<p class="note">{t["dj_not"]}</p>' if name == 'dj' else ''
-        return f'<article class="shot {name}" id="{name}"><figure>{pic(name, alt)}</figure><div class="say"><h3>{h}</h3><p>{p}</p>{note}</div></article>'
+        if name in CLIPS:
+            cw, ch = CLIPS[name]
+            fig = f'<video class="live" muted loop playsinline preload="none" poster="/assets/studio/clips/{name}.jpg" width="{cw}" height="{ch}" aria-label="{alt}"><source src="/assets/studio/clips/{name}.mp4" type="video/mp4" /></video>'
+        else:
+            fig = pic(name, alt)
+        return f'<article class="shot {name}" id="{name}"><figure>{fig}</figure><div class="say"><h3>{h}</h3><p>{p}</p>{note}</div></article>'
     tour = ''.join(tour_item(x) for x in t['tour'])
     items = lambda k: ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t[k])
     news, everything, coming = items('news'), items('all'), items('next')
@@ -275,7 +299,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=11" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=12" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -360,6 +384,7 @@ def page(lang, t):
     <p>{t["made"]} · <a href="mailto:hello@neusicwave.com">hello@neusicwave.com</a></p>
   </footer>
   {REF_JS}
+  {CLIP_JS}
   <script type="module" src="/scripts/site/main.js?v=10"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>

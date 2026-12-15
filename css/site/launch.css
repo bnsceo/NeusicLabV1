@@ -72,11 +72,12 @@ section{padding-block:var(--sec) 0}
 .head p{grid-column:8/-1;max-width:52ch}
 .shot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:24px;align-items:center;margin-top:clamp(72px,9vw,144px)}
 .shot figure{grid-column:1/span 8;background:var(--panel);overflow:hidden}
+.shot figure video{display:block;width:100%;height:auto}
 .shot figure img{width:100%;transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
 .shot:hover figure img{transform:scale(1.015)}
 .shot .say{grid-column:9/-1;display:grid;gap:16px;max-width:46ch}
-.shot.browser figure,.shot.mixer figure{grid-column:5/-1;grid-row:1}
-.shot.browser .say,.shot.mixer .say{grid-column:1/span 4;grid-row:1}
+.shot.browser figure,.shot.mixer figure,.shot.grab figure,.shot.mouse figure{grid-column:5/-1;grid-row:1}
+.shot.browser .say,.shot.mixer .say,.shot.grab .say,.shot.mouse .say{grid-column:1/span 4;grid-row:1}
 .shot.rack{align-items:start;margin-top:clamp(48px,6vw,88px)}
 .shot.rack figure{grid-column:1/-1;grid-row:2}
 .shot.rack .say{grid-column:1/-1;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);max-width:none}
@@ -147,7 +148,7 @@ html.gl .rows{display:flex}
   .top nav{order:5;width:calc(100% + 2 * var(--m));margin:2px calc(var(--m) * -1) 0;padding:0 calc(var(--m) - 12px);overflow-x:auto;scrollbar-width:none}
   .top nav a{padding:12px;white-space:nowrap;font-size:var(--small)}
   .lang{padding:10px 6px}
-  .shot figure,.shot .say,.shot.browser figure,.shot.mixer figure,.shot.browser .say,.shot.mixer .say{grid-column:1/-1;grid-row:auto}
+  .shot figure,.shot .say,.shot.browser figure,.shot.mixer figure,.shot.browser .say,.shot.mixer .say,.shot.grab figure,.shot.mouse figure,.shot.grab .say,.shot.mouse .say{grid-column:1/-1;grid-row:auto}
   .shot.rack figure{grid-row:auto}
   .shot.rack h3,.shot.rack .say p{grid-column:1/-1}
   .shot.phone figure{grid-column:2/span 10;max-width:340px;justify-self:center}
