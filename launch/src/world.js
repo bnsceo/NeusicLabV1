@@ -141,6 +141,15 @@ function start() {
     new THREE.Vector3(0, 3.6, ZB - 4), new THREE.Vector3(0.75, py((lo + hi) / 2) + 0.6, ZC + 8), new THREE.Vector3(0.75, py((lo + hi) / 2) + 0.6, ZC_END), // between two instruments' notes
     new THREE.Vector3(0, 4.4, ZD + 11), new THREE.Vector3(0, 4.2, ZD - 4), new THREE.Vector3(0, 3, ZE + 13)]);
   const zAt = (u) => path.getPointAt(u).z;
+  // Scroll to path: the camera slows at the channel rack and the mixer, so each takes about three times the scroll of the road
+  // (Anderson: "the channel rack and the mixer scrolls by too fast"). u = place on the path, s = scroll progress; both 0..1.
+  const uAtZ = (z) => { let a = 0, b = 1; for (let k = 0; k < 30; k++) { const m = (a + b) / 2; if (zAt(m) > z) a = m; else b = m; } return a; };
+  const slow = [[uAtZ(ZB + 18), uAtZ(ZB - 6)], [uAtZ(ZD + 16), uAtZ(ZD - 6)]];
+  const N = 600, cum = new Float32Array(N + 1);
+  for (let i = 1; i <= N; i++) { const u = (i - 0.5) / N; cum[i] = cum[i - 1] + (slow.some(([a, b]) => u >= a && u <= b) ? 3 : 1); }
+  for (let i = 0; i <= N; i++) cum[i] /= cum[N];
+  const sOf = (u) => { const f = Math.min(N, Math.max(0, u * N)), i = Math.floor(f); return i >= N ? 1 : cum[i] + (cum[i + 1] - cum[i]) * (f - i); };
+  const uOf = (s2) => { let a = 0, b = N; while (b - a > 1) { const m = (a + b) >> 1; if (cum[m] <= s2) a = m; else b = m; } return (a + (s2 - cum[a]) / Math.max(1e-9, cum[b] - cum[a])) / N; };
 
   let kick = 0, p = 0, pTo = 0, last = performance.now(), t0 = last;
   onBeat((row) => { if (row === 0) kick = 1; else if (row === 1) kick = Math.max(kick, 0.6); });
@@ -150,7 +159,7 @@ function start() {
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), t = (now - t0) / 1000; last = now; // a frame time can run behind the clock on resume
     p = Math.min(1, Math.max(0, p + (pTo - p) * (1 - Math.exp(-dt * 5)))); kick *= Math.exp(-dt * 5);
-    camera.position.copy(path.getPointAt(p)); look.copy(path.getPointAt(Math.min(1, p + 0.035))); look.y -= 0.6; camera.lookAt(look);
+    const u = Math.min(1, Math.max(0, uOf(p))); camera.position.copy(path.getPointAt(u)); look.copy(path.getPointAt(Math.min(1, u + 0.035))); look.y -= 0.6; camera.lookAt(look);
     const cz = camera.position.z, step = Math.floor(t * (DNA.bpm / 60) * 4) % 16;
     head.position.set(0, 0.64, Math.max(-ROAD, Math.min(0, cz - 12)));
     for (const m of mats) m.emissiveIntensity = m.userData.e * (1 + kick * 1.4);
@@ -177,8 +186,9 @@ function start() {
   document.documentElement.classList.add('world-on');
   frame(performance.now());
   // the words sit where the flight reaches each part
-  const at = (z) => { let lo2 = 0, hi2 = 1; for (let k = 0; k < 30; k++) { const m = (lo2 + hi2) / 2; if (zAt(m) > z) lo2 = m; else hi2 = m; } return lo2; };
-  const marks = [[0, at(-ROAD * 0.85)], [at(ZB + 16), at(ZB - 6)], [at(ZC + 6), at(ZC_END)], [at(ZD + 14), at(ZD - 6)], [Math.max(at(ZD - 6), Math.min(at(ZE + 22), 0.975)), 1.5]];
+  const at = (z) => sOf(uAtZ(z)); // the scroll progress at which the camera reaches z
+  const marks = [[0, at(-ROAD * 0.85)], [at(-ROAD * 0.85), at(ZB)], [at(ZB), at(ZC_END + 8)], [at(ZC_END + 8), at(ZD - 6)], // each title comes in as the one before it goes, ahead of its part (Anderson: "the titles need to come before the 3D")
+    [Math.max(at(ZD - 6), Math.min(at(ZE + 22), 0.975)), 1.5]];
   caps.forEach((li, i) => { if (marks[i]) { li.dataset.a = marks[i][0]; li.dataset.b = marks[i][1]; } });
 }
 if (cv && !false /* the owner wants the page to move even with the phone's reduce-motion setting on */) start();
