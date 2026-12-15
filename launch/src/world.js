@@ -13,12 +13,11 @@ const BAR = 8; // world units per bar on the road
 
 function start() {
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.documentElement.classList.remove('world-on'); return; }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); renderer.setClearColor(0x000000, 0); } catch (e) { document.documentElement.classList.remove('world-on'); return; }
   const small = innerWidth < 700;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.25 : 1.75));
   // no tone mapping: the studio's colours stay as punchy as they are in the app
-  const ground = new THREE.Color('#040612');
-  const scene = new THREE.Scene(); scene.background = ground; scene.fog = new THREE.FogExp2(ground, 0.028);
+  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(new THREE.Color('#1f2638'), 0.028); // no background of its own: the page's surface shows through (Anderson: no black box around the 3D); far things fade toward that surface's colour
   const camera = new THREE.PerspectiveCamera(small ? 70 : 58, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight('#a8c6ff', '#241640', 1.5));
   const key = new THREE.DirectionalLight('#ffffff', 2.4); key.position.set(4, 10, 6); scene.add(key);
@@ -128,7 +127,7 @@ function start() {
 
   // ---- 5. the record, at the end of the flight
   const ZE = ZD - 34;
-  const vinyl = new THREE.TextureLoader().load('/assets/site/vinyl-1100.webp'); vinyl.colorSpace = THREE.SRGBColorSpace;
+  const vinyl = new THREE.TextureLoader().load('/assets/site/vinyl-1100.webp?v=2'); vinyl.colorSpace = THREE.SRGBColorSpace;
   const disc = new THREE.Mesh(new THREE.CircleGeometry(6, 96), new THREE.MeshBasicMaterial({ map: vinyl, transparent: true }));
   disc.position.set(0, 3, ZE); scene.add(disc);
   const archT = new THREE.TextureLoader().load('/assets/site/logo-arch.webp?v=3'); archT.colorSpace = THREE.SRGBColorSpace;
