@@ -397,7 +397,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=50"></script>
+  <script type="module" src="/scripts/site/main.js?v=51"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>

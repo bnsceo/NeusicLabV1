@@ -84,10 +84,11 @@ function start() {
   // ---- 2. the channel rack: a wall of step pads, 16 steps per drum row, that opens as you fly through it
   const ZB = -ROAD - 26, drums = DNA.melodic.filter((m) => DRUMS.includes(m[0]));
   const rows = drums.length, padMesh = inst(rows * 16, glow('#ffffff', 0.4)), pads = [];
+  const K = small ? 0.5 : 1; // a phone sees a narrow slice: a half-width rack fits it while its title is up (Anderson 2026-12-15)
   drums.forEach(([n, c, notes], r) => {
     const on = new Set(notes.filter((x) => x[0] < 16).map((x) => Math.round(x[0])));
-    for (let s = 0; s < 16; s++) pads.push({ x: (s - 7.5) * 1.05 + (s >= 8 ? 0.35 : -0.35), y: 1.2 + (rows - 1 - r) * 1.15, on: on.has(s), c: on.has(s) ? vivid(c) : '#232c44', r, s });
-    const lb = label(n, 0.6); lb.position.set(-10.8, 1.2 + (rows - 1 - r) * 1.15, ZB);
+    for (let s = 0; s < 16; s++) pads.push({ x: ((s - 7.5) * 1.05 + (s >= 8 ? 0.35 : -0.35)) * K, y: 1.2 + (rows - 1 - r) * 1.15, on: on.has(s), c: on.has(s) ? vivid(c) : '#232c44', r, s });
+    const lb = label(n, small ? 0.4 : 0.6); lb.position.set(-10.8 * K, 1.2 + (rows - 1 - r) * 1.15, ZB);
   });
 
   // ---- 3. the piano roll: every note hanging in the air, a keyboard down the left
@@ -163,8 +164,8 @@ function start() {
     head.position.set(0, 0.64, Math.max(-ROAD, Math.min(0, cz - 12)));
     for (const m of mats) m.emissiveIntensity = m.userData.e * (1 + kick * 1.4);
     // the rack wall: lit pads flash on their step; the wall parts as the camera reaches it
-    const open = THREE.MathUtils.smoothstep(ZB + 16 - cz, 0, 10); // the wall parts to the sides before the camera reaches it
-    pads.forEach((d, i) => { const live = d.on && d.s === step; const sx2 = d.x + Math.sign(d.x) * open * 14; put(padMesh, i, sx2, d.y + (d.y - 3) * open * 0.6, ZB, 0.9, 0.9, live ? 0.7 : 0.35, live ? '#ffffff' : d.c); });
+    const open = small ? THREE.MathUtils.smoothstep(ZB + 9 - cz, 0, 7) : THREE.MathUtils.smoothstep(ZB + 16 - cz, 0, 10); // the wall parts to the sides before the camera reaches it
+    pads.forEach((d, i) => { const live = d.on && d.s === step; const sx2 = d.x + Math.sign(d.x) * open * 14; put(padMesh, i, sx2, d.y + (d.y - 3) * open * 0.6, ZB, 0.9 * K, 0.9 * K, live ? 0.7 : 0.35, live ? '#ffffff' : d.c); });
     padMesh.instanceMatrix.needsUpdate = true; padMesh.instanceColor.needsUpdate = true;
     // the meters dance to the song (and jump with the beat)
     DNA.strips.forEach(([, db], i) => { levels[i] = Math.max(0.06, Math.min(1, (0.55 + db / 30) * (0.5 + 0.35 * Math.abs(Math.sin(t * 3.1 + i * 1.7)) + kick * 0.45))); });
