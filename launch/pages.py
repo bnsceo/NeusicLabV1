@@ -75,7 +75,7 @@ T = {
          'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
   try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
-  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
+  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
   new_h="What's new", new_p='The latest, from November 2026:',
   # The same list as the studio's main menu > What's new (neusicwave-daw, src/ui/whatsNew.ts): change both together.
   news=[('Demo beat laid out like FL Studio', 'The Demo beat now opens as patterns, one per section, with a playlist row for every sound, just like Make a beat. Pick any pattern to see its steps in the channel rack.'),
@@ -170,7 +170,7 @@ T = {
          'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
   try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
-  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
+  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
   new_h='Novedades', new_p='Lo último, de noviembre de 2026:',
   news=[('Demo beat organizado como en FL Studio', 'El Demo beat ahora abre como patrones, uno por sección, con una fila del playlist para cada sonido, igual que Make a beat. Elige cualquier patrón para ver sus pasos en el channel rack.'),
         ('Ratón y teclas de FL Studio', 'El clic derecho borra clips y notas (sigue arrastrando para borrar varios), Mayús y arrastrar copia, Ctrl+B duplica, mantén Alt para mover fuera de la cuadrícula, y Ctrl+C / Ctrl+V copia los pasos de una fila del channel rack a otra.'),
@@ -252,6 +252,24 @@ def ld(lang, t):
          'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
     ]}
 
+def nw16(t):
+    """The hero's drum machine, the NW-16: a picture of the case, a WebGL canvas that draws the pads, screen and knob over it (launch/src/pads.js),
+    and an SVG on top with the labels and the buttons. Same 680x580 layout as Anderson's NeusicWave-Preview/Instrument design."""
+    keys = ''.join(f'<g class="key" role="button" tabindex="0" aria-pressed="false" aria-label="{t["step"]} {i + 1}" transform="translate({88 + i % 4 * 102} {204 + i // 4 * 93})">'
+                   f'<rect x="-46" y="-41" width="92" height="82" rx="10"/><text x="-31" y="-14">{i + 1:02}</text><rect class="lamp" x="-9" y="26" width="18" height="4" rx="2"/></g>' for i in range(16))
+    rows = ''.join(f'<g class="row" role="button" tabindex="0" aria-pressed="{str(i == 0).lower()}" transform="translate(550 {195 + i * 59})">'
+                   f'<rect x="-80" y="-25" width="160" height="50" rx="5"/><text text-anchor="middle" x="9" y="6">{r.upper()}</text></g>' for i, r in enumerate(t["rows"]))
+    return f'''<div class="nw16"><img src="/assets/site/nw16-700.webp" srcset="/assets/site/nw16-700.webp 700w, /assets/site/nw16-1360.webp 1360w" sizes="(min-width: 1100px) 40vw, 86vw" alt="" width="680" height="580" decoding="async" /><canvas aria-hidden="true"></canvas>
+        <svg viewBox="0 0 680 580" aria-label="NW-16">
+          <image href="/assets/site/logo-72.webp" x="92" y="43" width="50" height="50" clip-path="circle(25px at 25px 25px)"/>
+          <text x="117" y="118" text-anchor="middle" class="name">NeusicWave</text>
+          <g class="mono"><text x="215" y="153">NW–16</text><text x="407" y="153">82 BPM</text><text x="538" y="153">VOL</text></g>
+          <circle id="volume" cx="550" cy="82" r="60" tabindex="0" role="slider" aria-label="{t["vol"]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"/>
+          <g class="pads">{keys}{rows}</g>
+          <g id="play" role="button" aria-pressed="false" aria-label="{t["play"]}" tabindex="0" transform="translate(550 473)"><rect x="-80" y="-50" width="160" height="100"/><path id="symbol" d="M-13-19L19 0-13 19Z"/></g>
+        </svg></div>'''
+
+
 def page(lang, t):
     go = f'<a class="btn go" href="{STUDIO}">{t["open"]}</a>'
     home = '/' if lang == 'en' else '/es/'
@@ -313,7 +331,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=31" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=32" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -335,11 +353,7 @@ def page(lang, t):
         <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
       </div>
       </div>
-      <div class="deck">
-        <div class="disc"><img aria-hidden="true" src="/assets/site/vinyl-logo-600.webp?v=2" srcset="/assets/site/vinyl-logo-600.webp?v=2 600w, /assets/site/vinyl-logo-1100.webp?v=2 1100w" sizes="(min-width: 1100px) 36vw, min(440px, 100vw - 32px)" alt="" width="1100" height="1100" decoding="async" /><canvas aria-hidden="true"></canvas><button class="btn go round spin" type="button" aria-pressed="false" data-play="{t["tap"]}" data-stop="{t["stop"]}"><i aria-hidden="true"></i><span>{t["tap"]}</span></button></div>
-        <div class="well"><canvas id="pads" aria-hidden="true"></canvas><p class="nogl">{t["nogl"]}</p><ol class="rows" aria-hidden="true">{"".join(f"<li>{r}</li>" for r in t["rows"])}</ol></div>
-        <p class="keys"><button id="clear" class="btn" type="button">{t["clear"]}</button></p>
-      </div>
+      <div class="deck">{nw16(t)}</div>
       <figure class="screen">{pic("hero", t["hero_alt"], eager=True)}</figure>
     </section>
 

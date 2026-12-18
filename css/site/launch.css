@@ -52,10 +52,22 @@ section{padding-block:var(--sec) 0}
 .hero h1{width:fit-content}
 .hero h1::after{content:'';display:block;height:clamp(6px,.7vw,11px);margin-top:.12em;background:linear-gradient(180deg,var(--chrome-hi),var(--chrome-lo) 60%,var(--chrome-dark))} /* the logo's chrome underline */
 .deck{grid-column:8/-1;align-self:center;display:grid;gap:14px;justify-items:end}
-.disc{position:relative;aspect-ratio:1;width:100%;max-width:560px}
-.disc img,.disc canvas{position:absolute;inset:0;width:100%;height:100%}
-.disc canvas{opacity:0;transition:opacity .8s}
-.disc.live canvas{opacity:1}.disc.live img{opacity:0;transition:opacity .8s .2s}
+/* the NW-16 drum machine: case picture, WebGL canvas (pads, screen, knob) and the SVG labels and buttons, stacked and tilted as one */
+.nw16{position:relative;width:100%;max-width:600px;aspect-ratio:680/580;rotate:-8deg;margin:4% 7% 6% 0;filter:drop-shadow(0 34px 38px rgb(0 0 0/.55))}
+.nw16>*{position:absolute;inset:0;width:100%;height:100%}
+.nw16 img{clip-path:inset(.5% .3% round 4.9% / 5.7%)}.nw16.gl img{visibility:hidden} /* the case picture's corners are not see-through: clip them to the case */
+.nw16 canvas{opacity:0;transition:opacity .4s}.nw16.gl canvas{opacity:1}
+.nw16 svg{fill:#181916;font-family:Archivo,Arial,sans-serif;font-weight:700;user-select:none;-webkit-user-select:none}
+.nw16 .name{fill:#eee;font-size:19px;letter-spacing:-1px}.nw16 .mono{fill:#e7e8dd;font:700 13px ui-monospace,monospace}
+.nw16 .pads{font-size:17px}.nw16 .row text{fill:#f2eee4}.nw16 .row[aria-pressed=true] text{fill:#e3fa49}
+.nw16 rect,.nw16 circle{fill:transparent}
+.nw16 [role=button]{cursor:pointer;touch-action:manipulation}.nw16 #volume{cursor:ns-resize;touch-action:none}
+.nw16 .key[aria-pressed=true] .lamp{fill:#000}.nw16 .key[aria-pressed=false] .lamp{fill:#b3aa97}.nw16 .key.now .lamp{fill:#ff4e16;stroke:#ff4e16;stroke-width:6}
+.nw16 [role]:focus{outline:none}.nw16 [role]:focus-visible>rect:first-child,.nw16 #volume:focus-visible{stroke:#fc571f;stroke-width:3}
+.nw16 #play:hover path{fill:#fff}
+/* without WebGL the picture shows the case; the SVG paints the pads */
+.nw16:not(.gl) .key>rect:first-child{fill:#e6e0d6}.nw16:not(.gl) .key[aria-pressed=true]>rect:first-child{fill:#e3fa49}
+.nw16:not(.gl) .row>rect{fill:#272927}.nw16:not(.gl) #play>rect{fill:#ff4b14}
 .hero .l{display:block;overflow:hidden;padding-bottom:.04em}
 .hero .l>span{display:inline-block;animation:rise .9s cubic-bezier(.16,.84,.24,1) both}
 .hero .l+.l>span{animation-delay:.11s}
@@ -86,14 +98,6 @@ section{padding-block:var(--sec) 0}
 .shot.phone figure{grid-column:3/span 3;background:none}
 .shot.phone .say{grid-column:7/span 5}
 .note{font-size:var(--small);color:var(--soft)}
-
-.keys{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.well{position:relative;width:100%;padding:0 0 0 58px;aspect-ratio:16/5}
-#pads{display:none;width:100%;height:100%;touch-action:manipulation}
-html.gl #pads{display:block}html.gl .nogl{display:none}
-.nogl{padding:24px;color:var(--soft)}
-.rows{position:absolute;left:12px;top:10px;bottom:10px;margin:0;padding:8% 0;list-style:none;display:none;flex-direction:column;justify-content:space-around;font-size:var(--small);font-weight:700;color:var(--soft)}
-html.gl .rows{display:flex}
 
 .new{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
 .new .head{grid-column:1/span 5;display:grid;grid-template-columns:none;gap:20px;position:sticky;top:96px}
@@ -136,7 +140,7 @@ html.gl .rows{display:flex}
 .foot .wave{display:block;width:100%;height:clamp(36px,5vw,72px)}
 
 @media (max-width:1100px){
-  .hero .copy{grid-column:1/-1}.deck{grid-column:1/-1;justify-items:center;margin-top:clamp(24px,4vh,40px)}.disc{max-width:min(520px,100%)}
+  .hero .copy{grid-column:1/-1}.deck{grid-column:1/-1;justify-items:center;margin-top:clamp(24px,4vh,40px)}.nw16{width:86%;rotate:-4deg;margin:2% auto 6%}
   .head h2,.head p{grid-column:1/-1}
   .new .head{position:static}.new .head,.new ul{grid-column:1/-1}.new ul{margin-top:40px}
 }
@@ -150,7 +154,6 @@ html.gl .rows{display:flex}
   .shot.rack h3,.shot.rack .say p{grid-column:1/-1}
   .shot.phone figure{grid-column:2/span 10;max-width:340px;justify-self:center}
   .shot.phone .say{grid-column:1/-1}
-  .well{padding-left:8px;aspect-ratio:16/6}.rows{display:none!important}
   .plans,.pair{grid-template-columns:1fr}
   .qa h3,.qa p{grid-column:1/-1}
 }
@@ -170,19 +173,16 @@ html.gl .rows{display:flex}
 .js-reveal.fade [data-r]{transform:none}
 
 /* 4D: the record plays a beat; the hero's layers sit at different depths (mouse or phone tilt); the screens fly in through depth as you scroll */
-@media all{.disc{animation:arrive 1.8s cubic-bezier(.16,.84,.24,1) backwards}@keyframes arrive{0%{scale:.15;opacity:0;rotate:z -90deg}60%{opacity:1}}}
-.disc .spin{position:absolute;left:50%;bottom:2%;translate:-50% 0;z-index:2;white-space:nowrap}
 .kick .hero h1::after{filter:brightness(1.7) drop-shadow(0 0 14px var(--cyan))}
 .snare .hero h1::after{filter:brightness(1.4) drop-shadow(0 0 10px var(--pink))}
 @media all{
   .hero .copy{translate:calc(var(--mx,0) * -16px) calc(var(--my,0) * -10px);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
-  .disc{translate:calc(var(--mx,0) * 26px) calc(var(--my,0) * 18px);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
   .hero h1::after{transition:filter .12s}
   @supports (animation-timeline:view()){
     .hero,.shot{perspective:1500px}
     .hero .screen,.shot figure{transform-origin:50% 100%;animation:fly linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
     @keyframes fly{0%{rotate:x 38deg;translate:0 140px -900px;scale:.7;opacity:.2}40%{opacity:1}45%,55%{rotate:x 0deg;translate:0 0 0;scale:1}100%{rotate:x -10deg;translate:0 -60px 260px;scale:1.08}}
-    main section:not(.hero) h2,.prices .plans>*,.new li,.faq .qa,.try .well{animation:come linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    main section:not(.hero) h2,.prices .plans>*,.new li,.faq .qa{animation:come linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
     main section:not(.hero){perspective:1200px}
     @keyframes come{0%{translate:0 60px -700px;scale:.6;opacity:0}100%{translate:0 0 0;scale:1;opacity:1}}
   }
