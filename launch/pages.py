@@ -75,7 +75,7 @@ T = {
          'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
   try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
-  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', apps='Desktop app:', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
+  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', apps='Desktop app:', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
   new_h="What's new", new_p='The latest, updated December 17, 2026:',
   # The same list as the studio's main menu > What's new (neusicwave-daw, src/ui/whatsNew.ts): change both together.
   news=[('New Demo song: chill hip-hop', 'The Demo song is now a chill hip-hop beat: a lo-fi jazz kit, upright piano and bass, and a clean guitar melody. Its tour shows how every part is made.'),
@@ -171,7 +171,7 @@ T = {
          'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
   try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
-  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', apps='App de escritorio:', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
+  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', apps='App de escritorio:', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
   new_h='Novedades', new_p='Lo último, actualizado el 17 de diciembre de 2026:',
   news=[('Nueva canción de demostración de hip-hop', 'La nueva demo combina una batería de jazz lo-fi, un piano vertical, un contrabajo y una melodía de guitarra limpia. El recorrido te muestra cómo se hizo cada parte.'),
         ('Pase semanal', 'Por $15 puedes guardar, volver a abrir y exportar tus proyectos durante 7 días. Studio cuesta $50, en un solo pago.'),
@@ -334,7 +334,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=34" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=35" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -414,7 +414,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=53"></script>
+  <script type="module" src="/scripts/site/main.js?v=54"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>

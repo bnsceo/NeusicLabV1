@@ -1,7 +1,7 @@
 // The studio as a world you fly through as you scroll (Anderson 2026-12-15: "towards me as i scroll like a three.js world", "my DAW's DNA
 // deconstructed"). Built from a real Make a beat song (dna.json, exported from the studio): the playlist is the road, one lane per sound and
 // a block per clip; then the channel rack's steps as a wall of pads that opens as you pass; the piano roll's notes hanging in the air beside
-// a keyboard; and the record at the end. The pad board's beat makes it all pulse.
+// a keyboard; the mixer as one console laid back like a desk; and the record at the end. The pad board's beat makes it all pulse.
 import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -128,12 +128,41 @@ function start() {
   mel.forEach(([n], k) => { const lb = label(n, 0.7); lb.position.set(-6 + k * 4.5, py(hi) + 1.2, ZC + 1); });
   const ZC_END = ZC - Math.max(...all.map((n) => n[0] + n[1])) * 0.9;
 
-  // (the mixer stop was cut, Anderson 2026-12-17: "i dont like the mixer in the 3d"; the flight goes from the notes to the record)
+  // ---- 4. the mixer, v2 (Anderson 2026-12-17: "i dont like the mixer in the 3d" ... "you had to fix it"): one console laid back like a
+  // mixing desk, the camera flying low over it, instead of grey towers splitting apart. Per strip: a lit bar in its colour with its name,
+  // a chrome pan knob, a fader slot with a chrome cap at the track's level, two LED meters (cyan to pink, like the logo) that move with the beat.
+  const ZD = ZC_END - 26, S = DNA.strips.length, SW = 1.5, TILT = 1.0; // TILT: how far the desk leans back (radians)
+  const desk = new THREE.Group(); desk.position.set(0, 0.2, ZD); desk.rotation.x = -TILT; scene.add(desk);
+  const own = (m) => { scene.remove(m); desk.add(m); return m; };
+  const mx = (i) => (i - (S - 1) / 2) * SW;
+  const chrome = () => new THREE.MeshStandardMaterial({ color: '#dfe3ea', metalness: 1, roughness: 0.22 });
+  const SEG = 18, segH = 4.9 / SEG;
+  const segCol = Array.from({ length: SEG }, (_, k) => '#' + col.copy(waveA).lerp(waveB, k / (SEG - 1)).getHexString());
+  const base = own(new THREE.Mesh(round, body('#0d1120', 0.5, 0.32, 0.7))); base.scale.set(S * SW + 0.9, 8.4, 0.5); base.position.set(0, 3.9, -0.3);
+  const bars = own(inst(S, glow('#ffffff', 0.7))), slots = own(inst(S, new THREE.MeshBasicMaterial({ color: '#03050b' })));
+  const capsF = own(inst(S, chrome(), round)), meters = own(inst(S * 2 * SEG, glow('#ffffff', 0.6))), seams = own(inst(S - 1, new THREE.MeshBasicMaterial({ color: '#03050b' })));
+  const knobGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.12, 32); knobGeo.rotateX(Math.PI / 2);
+  const knobs = own(new THREE.InstancedMesh(knobGeo, chrome(), S));
+  const names = DNA.strips.map(([n]) => own(label(n, 0.32)));
+  const faderY = (db) => 1 + Math.max(0, Math.min(1, 0.78 + db / 40)) * 4.8;
+  DNA.strips.forEach(([, db, c], i) => {
+    const x = mx(i);
+    put(bars, i, x, 7.55, 0.02, SW * 0.82, 0.09, 0.04, vivid(c));
+    names[i].position.set(x - 0.55 + 0.64, 7.15, 0.03);
+    put(knobs, i, x, 6.45, 0.06, 1, 1, 1);
+    put(slots, i, x - 0.25, 3.4, 0.0, 0.08, 4.9, 0.02);
+    put(capsF, i, x - 0.25, faderY(db), 0.1, 0.5, 0.18, 0.14);
+    if (i) put(seams, i - 1, x - SW / 2, 3.9, 0.0, 0.02, 7.8, 0.02);
+  });
+  const levels = DNA.strips.map(() => 0.3);
+  const meter = () => DNA.strips.forEach((_, i) => { for (const k of [0, 1]) { const lit = Math.round(levels[i] * (k ? 0.93 : 1) * SEG);
+    for (let g = 0; g < SEG; g++) put(meters, (i * 2 + k) * SEG + g, mx(i) + 0.22 + k * 0.17, 0.95 + (g + 0.5) * segH, 0.02, 0.12, segH * 0.72, 0.03, g < lit ? segCol[g] : '#121624'); } });
+  meter();
 
   // ---- the floor: a mirror pass (planar reflection), blurred a little and only as strong as what it reflects; desktop only
   let floor = null;
   if (!small) {
-    const len = -(ZC_END - 34) + 80, dpr = renderer.getPixelRatio();
+    const len = -(ZD - 34) + 80, dpr = renderer.getPixelRatio();
     floor = new Reflector(new THREE.PlaneGeometry(70, len), { clipBias: 0.003, textureWidth: Math.round(innerWidth * dpr * 0.5), textureHeight: Math.round(innerHeight * dpr * 0.5), shader: {
       uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } },
       vertexShader: Reflector.ReflectorShader.vertexShader,
@@ -154,7 +183,7 @@ function start() {
   }
 
   // ---- 5. the record, at the end of the flight
-  const ZE = ZC_END - 34;
+  const ZE = ZD - 34;
   const vinyl = new THREE.TextureLoader().load('/assets/site/vinyl-1100.webp?v=2'); vinyl.colorSpace = THREE.SRGBColorSpace;
   const disc = new THREE.Mesh(new THREE.CircleGeometry(6, 96), new THREE.MeshBasicMaterial({ map: vinyl, transparent: true }));
   disc.position.set(0, 3, ZE); scene.add(disc);
@@ -162,16 +191,16 @@ function start() {
   const arch = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 9.6), new THREE.MeshBasicMaterial({ map: archT, transparent: true, depthWrite: false })); // his logo, arched on the record
   arch.position.set(0, 3, ZE + 0.02); scene.add(arch);
 
-  // the flight: down the road, up to the rack wall and through it, among the notes, to the record
+  // the flight: down the road, up to the rack wall and through it, among the notes, low over the mixing desk, to the record
   const path = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 9, 18), new THREE.Vector3(0, 5.2, -ROAD * 0.3), new THREE.Vector3(0, 4.6, -ROAD * 0.8), new THREE.Vector3(0, 4.2, ZB + 14),
     new THREE.Vector3(0, 3.6, ZB - 4), new THREE.Vector3(0.75, py((lo + hi) / 2) + 0.6, ZC + 8), new THREE.Vector3(0.75, py((lo + hi) / 2) + 0.6, ZC_END), // between two instruments' notes
-    new THREE.Vector3(0, 3.4, ZE + 13)]);
+    new THREE.Vector3(0, 5.6, ZD + 12), new THREE.Vector3(0, 6.6, ZD - 3), new THREE.Vector3(0, 4.8, ZD - 14), new THREE.Vector3(0, 3.4, ZE + 13)]);
   const zAt = (u) => path.getPointAt(u).z;
-  // Scroll to path: the camera slows at the channel rack, so it takes about three times the scroll of the road
+  // Scroll to path: the camera slows at the channel rack and the mixer, so each takes about three times the scroll of the road
   // (Anderson: "the channel rack and the mixer scrolls by too fast"). u = place on the path, s = scroll progress; both 0..1.
   const uAtZ = (z) => { let a = 0, b = 1; for (let k = 0; k < 30; k++) { const m = (a + b) / 2; if (zAt(m) > z) a = m; else b = m; } return a; };
-  const slow = [[uAtZ(ZB + 18), uAtZ(ZB - 6)]];
+  const slow = [[uAtZ(ZB + 18), uAtZ(ZB - 6)], [uAtZ(ZD + 16), uAtZ(ZD - 8)]];
   const N = 600, cum = new Float32Array(N + 1);
   for (let i = 1; i <= N; i++) { const u = (i - 0.5) / N; cum[i] = cum[i - 1] + (slow.some(([a, b]) => u >= a && u <= b) ? 3 : 1); }
   for (let i = 0; i <= N; i++) cum[i] /= cum[N];
@@ -190,11 +219,14 @@ function start() {
     const u = Math.min(1, Math.max(0, uOf(p))); camera.position.copy(path.getPointAt(u)); look.copy(path.getPointAt(Math.min(1, u + 0.035))); look.y -= 0.6; camera.lookAt(look);
     const cz = camera.position.z, step = Math.floor(t * (DNA.bpm / 60) * 4) % 16;
     head.position.set(0, 0.64, Math.max(-ROAD, Math.min(0, cz - 12)));
-    for (const m of mats) m.emissiveIntensity = m.userData.e * (1 + kick * 1.4);
+    for (const m of mats) m.emissiveIntensity = m.userData.e * (1 + kick * 0.5); // a pulse, not a blow-out to white (the glows are not tone mapped)
     // the rack wall: lit pads flash on their step; the wall parts as the camera reaches it
     const open = small ? THREE.MathUtils.smoothstep(ZB + 9 - cz, 0, 7) : THREE.MathUtils.smoothstep(ZB + 16 - cz, 0, 10); // the wall parts to the sides before the camera reaches it
     pads.forEach((d, i) => { const live = d.on && d.s === step; const sx2 = d.x + Math.sign(d.x) * open * 14; put(padMesh, i, sx2, d.y + (d.y - 3) * open * 0.6, ZB, 0.9 * K, 0.9 * K, live ? 0.7 : 0.35, live ? '#ffffff' : d.c); });
     padMesh.instanceMatrix.needsUpdate = true; padMesh.instanceColor.needsUpdate = true;
+    // the meters dance to the song (and jump with the beat)
+    DNA.strips.forEach(([, db], i) => { levels[i] = Math.max(0.06, Math.min(1, (0.55 + db / 30) * (0.5 + 0.35 * Math.abs(Math.sin(t * 3.1 + i * 1.7)) + kick * 0.45))); });
+    meter(); meters.instanceMatrix.needsUpdate = true; meters.instanceColor.needsUpdate = true;
     disc.rotation.z -= dt * (0.6 + kick * 2); arch.rotation.z = disc.rotation.z; // the logo spins with the record
     // the words for the part you are flying through
     words.seek(p, false);
@@ -212,8 +244,8 @@ function start() {
   frame(performance.now());
   // the words sit where the flight reaches each part
   const at = (z) => sOf(uAtZ(z)); // the scroll progress at which the camera reaches z
-  const marks = [[0, at(-ROAD * 0.85)], [at(-ROAD * 0.85), at(ZB)], [at(ZB), at(ZC_END + 8)], // each title comes in as the one before it goes, ahead of its part (Anderson: "the titles need to come before the 3D")
-    [Math.max(at(ZC_END - 2), Math.min(at(ZE + 22), 0.975)), 1.5]];
+  const marks = [[0, at(-ROAD * 0.85)], [at(-ROAD * 0.85), at(ZB)], [at(ZB), at(ZC_END + 8)], [at(ZC_END + 8), at(ZD - 8)], // each title comes in as the one before it goes, ahead of its part (Anderson: "the titles need to come before the 3D")
+    [Math.max(at(ZD - 8), Math.min(at(ZE + 22), 0.975)), 1.5]];
   // Each title arrives ahead of its part and leaves before the camera flies into it, so the 3D never runs through the words and no title
   // stays up for more than about a screen and a half of scrolling (taste-skill: a pinned title earns two screens). A GSAP timeline laid
   // out on the scroll (0..1) and seeked to the camera's smoothed place, so the words move with the flight.
