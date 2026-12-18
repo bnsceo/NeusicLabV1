@@ -13,7 +13,7 @@ DOWNLOAD_LINUX = 'https://studio.neusicwave.com/download/linux'
 # (name, width, height) of each screenshot at its largest size; the page asks for the 1200 or 2000 wide WebP, a JPEG for old browsers
 CLIPS = {'rack': (1600, 580), 'playlist': (1280, 800), 'roll': (1280, 800), 'mixer': (1280, 800), 'dj': (1280, 800), 'grab': (1280, 800), 'styles': (1280, 800), 'mouse': (1280, 800), 'flp': (1280, 800)}  # moving clips of the real studio (neusic-promo/ad-features/build.py web)
 SHOTS = {'hero': (2000, 1250), 'rack': (2000, 726), 'playlist': (2000, 1250), 'browser': (2000, 1250), 'roll': (2000, 1250), 'mixer': (2000, 1250), 'dj': (2000, 1250), 'phone': (780, 1688)}
-PRICES = ('0', '5', '15', '50')  # USD for Free, Session Pass, Studio: the same as the plans below and in the studio (checked at the end)
+PRICES = ('0', '15', '50')  # USD for Free, Week Pass, Studio (the $5 Session Pass is no longer sold, Anderson 2026-12-17): the same as the plans below and in the studio (checked at the end)
 T = {
  'en': dict(path='index.html', url=SITE + '/', other=('/es/', 'Español', 'es'), locale='en_US', share='/social/home-en-v10.jpg',
   title='NeusicWave Studio: a music studio in your browser | NeusicWave',
@@ -23,11 +23,11 @@ T = {
   skip='Skip to content', nav=('Features', 'Everything', "What's new", 'Pricing', 'FAQ'), open='Open NeusicWave Studio', see='See the prices',
   h1=('Make beats in', 'your browser.'),
   lead='NeusicWave Studio is a whole music studio that opens in a tab: channel rack, playlist, piano roll, sampler, mixer and a DJ view. Nothing to install, and making music is free.',
-  facts=('Free to make music', '$5 a day or $15 a week of saving and export', '$50 once until Dec 31: keep it, plus the desktop app'),
+  facts=('Free to make music', '$15 a week of saving and export', '$50 once: keep it, plus the desktop app'),
   dl='Windows app', dl_l='Linux app', dl_fine=f'The NeusicWave Studio desktop app for Windows and Linux comes with Studio (paid once), with your own VST3 plugins. After you pay, the downloads are on the page with your key. Already have Studio? Download it with your key: <a href="{DOWNLOAD}">Windows</a> or <a href="{DOWNLOAD_LINUX}">Linux</a>. Mac is coming.',
   all_h='Everything in it', all_p='What NeusicWave Studio has today.',
   all=[('Make beats', 'A channel rack with steps, swing and a level and pan for every sound; one playlist with pattern blocks, as in FL Studio; a piano roll with scales, chords, arpeggios, strum and humanize; a whole beat in one click in 18 styles.'),
-       ('Sounds', 'Contour, a synth with 21 presets; recorded pianos, basses, guitar, strings, brass and vibraphone; 11 drum kits; your own samples and SoundFonts; a sampler and a slicer; eight 808s that slide into the next note; free sounds to find online that you can use in beats you sell.'),
+       ('Sounds', 'Contour, a synth with 29 presets; recorded pianos, basses, guitar, strings, brass and vibraphone; 11 drum kits; your own samples and SoundFonts; a sampler and a slicer; eight 808s that slide into the next note; free sounds to find online that you can use in beats you sell.'),
        ('Record and edit audio', 'Record your voice or an instrument; import WAV, MP3, FLAC, OGG and M4A; add stems from any program, a folder or a .zip at a time; stretch audio to the song’s tempo; split and trim; clean a voice of rumble, noise and harsh S sounds.'),
        ('Grab the notes', 'Every note in any audio clip or file shows as a glowing map over the piano keys: play them, put them on a new track, or save a MIDI file.'),
        ('Works like FL Studio', 'Right-click deletes clips and notes, Shift-drag copies, Ctrl+B duplicates and Alt moves off the grid. Open .flp projects from FL Studio, Ableton Live sets, DAWproject files (Bitwig, Studio One, Cubase) and Reaper projects.'),
@@ -35,7 +35,7 @@ T = {
        ('Arrange', 'Markers, loops, pattern and song mode, coloured highlights, tempo and time signature changes.'),
        ('Export and share', 'WAV, MP3, FLAC, OGG and AIFF at 16 or 24-bit, stems, MIDI files in and out, and a vertical video for TikTok and Reels. Save files and automatic backups.'),
        ('Learn', 'A coach with 11 hands-on lessons, a tour, a demo song that shows itself and a manual, in English and Spanish. One menu where you type what you want.'),
-       ('AI assistant', 'Ask it to mix your song or build a beat, and it does the work, on your own Claude plan.'),
+       ('AI assistant', 'Ask it to mix your song or build a beat, then apply its answer. It works with the chat app you already use (Claude, ChatGPT or Gemini) or your own Claude subscription.'),
        ('DJ', 'Two or four decks with sync, key lock, hot cues, loops, EQ and filter; tempo and key worked out for every track; Make my set and AutoMIX; headphone cue, MIDI controller learn, a soundboard, and recorded sets.'),
        ('Video DJ', 'Mix two music videos with the sound: the picture blends and cuts with the crossfader, on full screen, a second screen or a projector, with your camera too.'),
        ('Desktop app for Windows and Linux', 'The whole studio as an app, with your own VST3 instruments and effects, their own windows and automation, and your plugins in every export.'),
@@ -57,7 +57,7 @@ T = {
          'The playlist of the demo beat: shaker and conga patterns on the pattern lanes and a glowing track for each drum, under intro, verse, build and chorus markers'),
         ('browser', 'Sound browser and sampler', 'Press F8 for every sound with its waveform. Click to hear it, drag it onto the rack or the playlist. The sampler trims, fades, reverses and pitches it, and the slicer cuts a loop into rack rows.',
          'The sound browser with waveforms beside the sampler window, where a percussion loop is cut into eight slices'),
-        ('roll', 'Piano roll', 'Draw notes, drag them, set their velocity, snap them to the grid and follow a scale. Contour, the built-in synth under it, has 21 presets.',
+        ('roll', 'Piano roll', 'Draw notes, drag them, set their velocity, snap them to the grid and follow a scale. Contour, the built-in synth under it, has 29 presets.',
          'The piano roll editing the demo bass line, with velocity bars below and the track’s sound panel at the bottom'),
         ('mixer', 'Mixer', 'A strip for every track with level, pan, mute and solo, sends to an effects bus, and EQ, compressor, drive, gate, de-esser, chorus, phaser, lo-fi, stereo width, reverb and echo to add.',
          'The mixer with a strip for every drum and instrument, the effect buses and the master, meters moving while the demo beat plays'),
@@ -75,10 +75,12 @@ T = {
          'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
   try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
-  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', apps='Desktop app:', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
-  new_h="What's new", new_p='The latest, from November 2026:',
+  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', apps='Desktop app:', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
+  new_h="What's new", new_p='The latest, updated December 17, 2026:',
   # The same list as the studio's main menu > What's new (neusicwave-daw, src/ui/whatsNew.ts): change both together.
-  news=[('Demo beat laid out like FL Studio', 'The Demo beat now opens as patterns, one per section, with a playlist row for every sound, just like Make a beat. Pick any pattern to see its steps in the channel rack.'),
+  news=[('New Demo song: chill hip-hop', 'The Demo song is now a chill hip-hop beat: a lo-fi jazz kit, upright piano and bass, and a clean guitar melody. Its tour shows how every part is made.'),
+        ('Week Pass', 'Save, reopen and export for 7 days for $15. Studio is $50, paid once.'),
+        ('Demo beat laid out like FL Studio', 'The Demo beat now opens as patterns, one per section, with a playlist row for every sound, just like Make a beat. Pick any pattern to see its steps in the channel rack.'),
         ('FL Studio mouse and keys', 'Right-click deletes clips and notes (keep dragging to delete several), Shift-drag copies, Ctrl+B duplicates, hold Alt to move off the grid, and Ctrl+C / Ctrl+V copies steps from one row of the channel rack to another.'),
         ('Grab the notes', 'From an audio clip\'s menu, or an audio file from the main menu: every note in the sound shows as a glowing map over the piano keys. Play them, put them on a new track, or save a MIDI file.'),
         ('Open FL Studio projects', 'Open .flp files from FL Studio, Ableton Live sets, DAWproject files (Bitwig, Studio One, Cubase) and Reaper projects: each channel on its own track, with its notes where they were.'),
@@ -93,14 +95,13 @@ T = {
         ('Desktop app for Linux', 'Your own VST3 plugins in a desktop app. It comes with Studio (paid once).')],
   pr_h='Free to make. Pay to keep.',
   plans=[('Free', '$0', 'always', ['Every instrument, pattern, genre starter and recording tool', 'Keeps one project in this browser', 'No export, except one short video a day']),
-         ('Session Pass', '$5', 'for 24 hours', ['Save, reopen and export for a day', 'When it ends, your projects stay in your browser, locked, until you get another pass or Studio']),
          ('Week Pass', '$15', 'for 7 days', ['Save, reopen and export for a week', 'When it ends, your projects stay in your browser, locked, until you get another pass or Studio']),
-         ('Studio', '$50', 'once', ['<b>$50 until Dec 31, then $100</b>', 'Save and reopen your projects', 'Export any time', 'The desktop app for Windows and Linux, with your own VST3 plugins', 'Every web update, always included', 'Desktop app updates for 1 year after you buy', '<b>Founding price: $29</b> with the code FOUNDER, for the first 50 buyers, until Dec 31'])],
+         ('Studio', '$50', 'once', ['Save and reopen your projects', 'Export any time', 'The desktop app for Windows and Linux, with your own VST3 plugins', 'Every web update, always included', 'Desktop app updates for 1 year after you buy', '<b>Founding price: $29</b> with the code FOUNDER, for the first 50 buyers, until Dec 31'])],
   fine=f'Prices in US dollars. Secure checkout by Stripe. All sales are final: try it free first. If it does not work as described, see the <a href="{TERMS}">Terms of Use</a>.',
   faq_h='Questions',
-  faq=[('Is NeusicWave Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Session Pass ($5 for 24 hours), a Week Pass ($15 for 7 days) or Studio ($50 once until Dec 31, then $100).'),
+  faq=[('Is NeusicWave Studio free?', 'Making music is free: every instrument, pattern, genre starter and the recording tools. Saving, reopening and exporting need a Week Pass ($15 for 7 days) or Studio ($50, paid once).'),
        ('Do I need to install anything?', 'No. NeusicWave Studio opens in the browser you already have, on a phone, a tablet or a computer. Studio (paid once) also comes with a desktop app for Windows and Linux that runs your own VST3 plugins.'),
-       ('Where are my projects kept?', 'In your browser, on your device. When a Session Pass ends, your projects stay there, locked, until you get another pass or Studio.'),
+       ('Where are my projects kept?', 'In your browser, on your device. When a Week Pass ends, your projects stay there, locked, until you get another pass or Studio.'),
        ('Can I use my own sounds?', 'Yes. Import WAV, MP3 or FLAC files, drag sounds from the sound browser onto the rack or the playlist, record your voice or an instrument, and load your own SoundFont (.sf2) files.'),
        ('Does it work with MIDI?', 'A MIDI keyboard can play the instruments, and MIDI files come in and go out. In the DJ view, Studio adds MIDI controller mapping.'),
        ('Who owns the music I make?', 'You do. What you make and export is yours.'),
@@ -118,11 +119,11 @@ T = {
   skip='Saltar al contenido', nav=('Funciones', 'Todo', 'Novedades', 'Precios', 'Preguntas'), open='Abrir NeusicWave Studio', see='Ver los precios',
   h1=('Haz beats en', 'tu navegador.'),
   lead='NeusicWave Studio es un estudio de música completo que se abre en una pestaña: rack de canales, playlist, piano roll, sampler, mezclador y vista DJ. Sin instalar nada, y hacer música es gratis.',
-  facts=('Hacer música es gratis', '$5 al día o $15 a la semana de guardar y exportar', '$50 una vez hasta el 31 de dic.: quédatelo, con la app de escritorio'),
+  facts=('Hacer música es gratis', '$15 a la semana de guardar y exportar', '$50 una sola vez: quédatelo, con la app de escritorio'),
   dl='App para Windows', dl_l='App para Linux', dl_fine=f'La app de escritorio de NeusicWave Studio para Windows y Linux Viene con Studio (un solo pago), con tus propios plugins VST3. Después de pagar, las descargas están en la página con tu clave. ¿Ya tienes Studio? Descárgala con tu clave: <a href="{DOWNLOAD}">Windows</a> o <a href="{DOWNLOAD_LINUX}">Linux</a>. Mac viene en camino.',
   all_h='Todo lo que trae', all_p='Lo que NeusicWave Studio tiene hoy.',
   all=[('Haz beats', 'Un rack de canales con pasos, swing y nivel y paneo para cada sonido; una sola playlist con bloques de patrones, como en FL Studio; un piano roll con escalas, acordes, arpegios, rasgueo y humanizar; un beat entero con un clic en 18 estilos.'),
-       ('Sonidos', 'Contour, un sintetizador con 21 presets; pianos, bajos, guitarra, cuerdas, metales y vibráfono grabados; 11 baterías; tus propios samples y SoundFonts; un sampler y un cortador; ocho 808 que se deslizan a la nota siguiente; sonidos gratis para buscar en línea que puedes usar en beats que vendes.'),
+       ('Sonidos', 'Contour, un sintetizador con 29 presets; pianos, bajos, guitarra, cuerdas, metales y vibráfono grabados; 11 baterías; tus propios samples y SoundFonts; un sampler y un cortador; ocho 808 que se deslizan a la nota siguiente; sonidos gratis para buscar en línea que puedes usar en beats que vendes.'),
        ('Graba y edita audio', 'Graba tu voz o un instrumento; importa WAV, MP3, FLAC, OGG y M4A; añade stems de cualquier programa, una carpeta o un .zip a la vez; ajusta el audio al tempo de la canción; corta y recorta; limpia una voz de retumbes, ruido y eses ásperas.'),
        ('Atrapa las notas', 'Cada nota de cualquier clip o archivo de audio aparece como un mapa brillante sobre las teclas del piano: tócalas, ponlas en una pista nueva o guarda un archivo MIDI.'),
        ('Funciona como FL Studio', 'El clic derecho borra clips y notas, Mayús y arrastrar copia, Ctrl+B duplica y Alt mueve fuera de la cuadrícula. Abre proyectos .flp de FL Studio, sets de Ableton Live, archivos DAWproject (Bitwig, Studio One, Cubase) y proyectos de Reaper.'),
@@ -130,7 +131,7 @@ T = {
        ('Arreglo', 'Marcadores, bucles, modo patrón y canción, resaltados de colores, cambios de tempo y de compás.'),
        ('Exporta y comparte', 'WAV, MP3, FLAC, OGG y AIFF a 16 o 24 bits, stems, archivos MIDI de entrada y salida, y un video vertical para TikTok y Reels. Archivos guardados y copias de seguridad automáticas.'),
        ('Aprende', 'Un coach con 11 lecciones prácticas, un recorrido, una canción de demostración que se muestra sola y un manual, en inglés y español. Un menú donde escribes lo que quieres.'),
-       ('Asistente de IA', 'Pídele que mezcle tu canción o arme un beat, y hace el trabajo, con tu propio plan de Claude.'),
+       ('Asistente de IA', 'Pídele que mezcle tu canción o arme un beat, y aplica su respuesta. Funciona con la app de chat que ya usas (Claude, ChatGPT o Gemini) o con tu propia suscripción de Claude.'),
        ('DJ', 'Dos o cuatro platos con sincronía, bloqueo de tono, hot cues, bucles, EQ y filtro; tempo y tonalidad calculados para cada pista; Arma mi set y AutoMIX; escucha por auriculares, aprendizaje de controladores MIDI, una botonera y sets grabados.'),
        ('Video DJ', 'Mezcla dos videos musicales con el sonido: la imagen se funde y corta con el crossfader, en pantalla completa, una segunda pantalla o un proyector, y también con tu cámara.'),
        ('App de escritorio para Windows y Linux', 'Todo el estudio como app, con tus propios instrumentos y efectos VST3, sus ventanas y su automatización, y tus plugins en cada exportación.'),
@@ -152,7 +153,7 @@ T = {
          'La playlist del beat de demostración: patrones de shaker y congas en los carriles de patrones y una pista iluminada por cada tambor, bajo los marcadores de intro, verso, subida y coro'),
         ('browser', 'Explorador de sonidos y sampler', 'Pulsa F8 y ves cada sonido con su forma de onda. Haz clic para oírlo y arrástralo al rack o a la playlist. El sampler lo recorta, le pone fundidos, lo invierte y le cambia el tono, y el cortador parte un loop en filas del rack.',
          'El explorador de sonidos con formas de onda junto a la ventana del sampler, donde un loop de percusión se corta en ocho partes'),
-        ('roll', 'Piano roll', 'Dibuja notas, muévelas, ajusta su velocidad, ajústalas a la cuadrícula y sigue una escala. Contour, el sintetizador que trae debajo, tiene 21 presets.',
+        ('roll', 'Piano roll', 'Dibuja notas, muévelas, ajusta su velocidad, ajústalas a la cuadrícula y sigue una escala. Contour, el sintetizador que trae debajo, tiene 29 presets.',
          'El piano roll editando la línea de bajo de la demo, con las barras de velocidad abajo y el panel de sonido de la pista al pie'),
         ('mixer', 'Mezclador', 'Una tira por pista con nivel, paneo, silencio y solo, envíos a un bus de efectos, y EQ, compresor, saturación, puerta, de-esser, chorus, phaser, lo-fi, anchura estéreo, reverb y eco para añadir.',
          'El mezclador con una tira por cada tambor e instrumento, los buses de efectos y el master, con los medidores moviéndose mientras suena el beat de demostración'),
@@ -170,9 +171,11 @@ T = {
          'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
   try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
-  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', apps='App de escritorio:', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
-  new_h='Novedades', new_p='Lo último, de noviembre de 2026:',
-  news=[('Demo beat organizado como en FL Studio', 'El Demo beat ahora abre como patrones, uno por sección, con una fila del playlist para cada sonido, igual que Make a beat. Elige cualquier patrón para ver sus pasos en el channel rack.'),
+  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', apps='App de escritorio:', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
+  new_h='Novedades', new_p='Lo último, actualizado el 17 de diciembre de 2026:',
+  news=[('Nueva canción de demostración de hip-hop', 'La nueva demo combina una batería de jazz lo-fi, un piano vertical, un contrabajo y una melodía de guitarra limpia. El recorrido te muestra cómo se hizo cada parte.'),
+        ('Pase semanal', 'Por $15 puedes guardar, volver a abrir y exportar tus proyectos durante 7 días. Studio cuesta $50, en un solo pago.'),
+        ('Demo beat organizado como en FL Studio', 'El Demo beat ahora abre como patrones, uno por sección, con una fila del playlist para cada sonido, igual que Make a beat. Elige cualquier patrón para ver sus pasos en el channel rack.'),
         ('Ratón y teclas de FL Studio', 'El clic derecho borra clips y notas (sigue arrastrando para borrar varios), Mayús y arrastrar copia, Ctrl+B duplica, mantén Alt para mover fuera de la cuadrícula, y Ctrl+C / Ctrl+V copia los pasos de una fila del channel rack a otra.'),
         ('Saca las notas', 'Desde el menú de un clip de audio, o con un archivo de audio desde el menú principal: cada nota del sonido aparece como un mapa brillante sobre las teclas del piano. Tócalas, ponlas en una pista nueva o guarda un archivo MIDI.'),
         ('Abre proyectos de FL Studio', 'Abre archivos .flp de FL Studio, sets de Ableton Live, archivos DAWproject (Bitwig, Studio One, Cubase) y proyectos de Reaper: cada canal en su propia pista, con sus notas donde estaban.'),
@@ -187,14 +190,13 @@ T = {
         ('App de escritorio para Linux', 'Tus propios plugins VST3 en una app de escritorio. Viene con Studio (un solo pago).')],
   pr_h='Hacer es gratis. Guardar se paga.',
   plans=[('Gratis', '$0', 'siempre', ['Todos los instrumentos, patrones, géneros para empezar y la grabación', 'Guarda un proyecto en este navegador', 'Sin exportar, salvo un video corto al día']),
-         ('Pase de sesión', '$5', 'por 24 horas', ['Guarda, reabre y exporta durante un día', 'Al terminar, tus proyectos quedan en tu navegador, bloqueados, hasta que tengas otro pase o Studio']),
          ('Pase semanal', '$15', 'por 7 días', ['Guarda, reabre y exporta durante una semana', 'Al terminar, tus proyectos quedan en tu navegador, bloqueados, hasta que tengas otro pase o Studio']),
-         ('Studio', '$50', 'una sola vez', ['<b>$50 hasta el 31 de dic., luego $100</b>', 'Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'La app de escritorio para Windows y Linux, con tus propios plugins VST3', 'Todas las actualizaciones de la web, siempre incluidas', 'Actualizaciones de la app de escritorio durante 1 año después de comprar', '<b>Precio de fundador: $29</b> con el código FOUNDER, para los primeros 50 compradores, hasta el 31 de diciembre'])],
+         ('Studio', '$50', 'una sola vez', ['Guarda y reabre tus proyectos', 'Exporta cuando quieras', 'La app de escritorio para Windows y Linux, con tus propios plugins VST3', 'Todas las actualizaciones de la web, siempre incluidas', 'Actualizaciones de la app de escritorio durante 1 año después de comprar', '<b>Precio de fundador: $29</b> con el código FOUNDER, para los primeros 50 compradores, hasta el 31 de diciembre'])],
   fine=f'Precios en dólares de EE. UU. Pago seguro con Stripe. Todas las ventas son finales: pruébalo gratis primero. Si no funciona como se describe, mira los <a href="{TERMS}">Términos de uso</a> (en inglés).',
   faq_h='Preguntas',
-  faq=[('¿NeusicWave Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase de sesión ($5 por 24 horas), un Pase semanal ($15 por 7 días) o Studio ($50 una sola vez hasta el 31 de dic., luego $100).'),
+  faq=[('¿NeusicWave Studio es gratis?', 'Hacer música es gratis: todos los instrumentos, patrones, géneros para empezar y la grabación. Para guardar, reabrir y exportar necesitas un Pase semanal ($15 por 7 días) o Studio ($50, un solo pago).'),
        ('¿Tengo que instalar algo?', 'No. NeusicWave Studio se abre en el navegador que ya tienes, en un teléfono, una tableta o una computadora. Studio (un solo pago) también trae una app de escritorio para Windows y Linux que usa tus propios plugins VST3.'),
-       ('¿Dónde se guardan mis proyectos?', 'En tu navegador, en tu dispositivo. Cuando termina un Pase de sesión, tus proyectos se quedan ahí, bloqueados, hasta que tengas otro pase o Studio.'),
+       ('¿Dónde se guardan mis proyectos?', 'En tu navegador, en tu dispositivo. Cuando termina un Pase semanal, tus proyectos se quedan ahí, bloqueados, hasta que tengas otro pase o Studio.'),
        ('¿Puedo usar mis propios sonidos?', 'Sí. Importa archivos WAV, MP3 o FLAC, arrastra sonidos del explorador al rack o a la playlist, graba tu voz o un instrumento, y carga tus propios archivos SoundFont (.sf2).'),
        ('¿Funciona con MIDI?', 'Un teclado MIDI puede tocar los instrumentos, y los archivos MIDI entran y salen. En la vista DJ, Studio añade el mapeo de controladores MIDI.'),
        ('¿De quién es la música que hago?', 'Tuya. Lo que haces y exportas es tuyo.'),
@@ -291,7 +293,7 @@ def page(lang, t):
     dl = f'<a class="btn" href="{DOWNLOAD}">{t["dl"]}</a><a class="btn" href="{DOWNLOAD_LINUX}">{t["dl_l"]}</a>'
     apps = f'<span>{t["apps"]} <a href="{DOWNLOAD}">Windows</a> · <a href="{DOWNLOAD_LINUX}">Linux</a></span>'
     def plan(i, n, p, s, li):
-        return f'<article{" class=best" if i == 3 else ""}><h3>{n}</h3><p class="price">{p} <small>{s}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
+        return f'<article{" class=best" if i == 2 else ""}><h3>{n}</h3><p class="price">{p} <small>{s}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
     plans = ''.join(plan(i, *x) for i, x in enumerate(t['plans']))
     faq = ''.join(f'<div class="qa"><h3>{q}</h3><p>{a}</p></div>' for q, a in t['faq'])
     ld_json = json.dumps(ld(lang, t), ensure_ascii=False, separators=(',', ':'))
@@ -332,7 +334,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=33" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=34" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -412,7 +414,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=52"></script>
+  <script type="module" src="/scripts/site/main.js?v=53"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>
