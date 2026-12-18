@@ -75,7 +75,7 @@ T = {
          'NeusicWave Studio on a phone: the transport and tempo on top, pattern clips in the playlist and the channel rack below')],
   dj_not='Not in the DJ view yet: scratching with a hardware jog wheel.',
   try_h='Tap a beat right here', try_p='Eight steps, four drums. Tap the pads and press play. This little board is a taste; the studio is the rest.',
-  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
+  nogl='The pad board needs WebGL, which this browser has turned off.', rows=('Kick', 'Snare', 'Hat', 'Rim'), step='Step', vol='Volume', apps='Desktop app:', play='Play', stop='Stop', clear='Clear', tap='Tap the record: play a beat', world_l='Fly through the studio', world=(('Your song is the road', 'Every sound has its own row, every section a block. Scroll to fly down the playlist.'), ('The channel rack', 'The steps of the beat, sixteen to a bar, as you paint them.'), ('The piano roll', 'Keys, bass and the hook: every note you write.'), ('The mixer', 'A fader for every track, with live meters.'), ('All of it, in one tab.', 'Free to make music. Nothing to install.')),
   new_h="What's new", new_p='The latest, from November 2026:',
   # The same list as the studio's main menu > What's new (neusicwave-daw, src/ui/whatsNew.ts): change both together.
   news=[('Demo beat laid out like FL Studio', 'The Demo beat now opens as patterns, one per section, with a playlist row for every sound, just like Make a beat. Pick any pattern to see its steps in the channel rack.'),
@@ -170,7 +170,7 @@ T = {
          'NeusicWave Studio en un teléfono: transporte y tempo arriba, clips de patrones en la playlist y el rack de canales abajo')],
   dj_not='Todavía no en la vista DJ: scratch con una rueda física.',
   try_h='Toca un beat aquí mismo', try_p='Ocho pasos, cuatro tambores. Toca los pads y dale a reproducir. Este tablero es una probadita; el estudio es todo lo demás.',
-  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
+  nogl='El tablero necesita WebGL, que este navegador tiene apagado.', rows=('Bombo', 'Caja', 'Hi-hat', 'Aro'), step='Paso', vol='Volumen', apps='App de escritorio:', play='Reproducir', stop='Parar', tap='Toca el disco: suena un beat', world_l='Vuela por el estudio', world=(('Tu canción es la carretera', 'Cada sonido tiene su fila y cada sección un bloque. Desliza para recorrer la playlist.'), ('El channel rack', 'Los pasos del beat, dieciséis por compás, como los pintas.'), ('El piano roll', 'Teclados, bajo y el gancho: cada nota que escribes.'), ('El mezclador', 'Un fader para cada pista, con medidores en vivo.'), ('Todo, en una pestaña.', 'Gratis para hacer música. Nada que instalar.')), clear='Borrar',
   new_h='Novedades', new_p='Lo último, de noviembre de 2026:',
   news=[('Demo beat organizado como en FL Studio', 'El Demo beat ahora abre como patrones, uno por sección, con una fila del playlist para cada sonido, igual que Make a beat. Elige cualquier patrón para ver sus pasos en el channel rack.'),
         ('Ratón y teclas de FL Studio', 'El clic derecho borra clips y notas (sigue arrastrando para borrar varios), Mayús y arrastrar copia, Ctrl+B duplica, mantén Alt para mover fuera de la cuadrícula, y Ctrl+C / Ctrl+V copia los pasos de una fila del channel rack a otra.'),
@@ -289,6 +289,7 @@ def page(lang, t):
     items = lambda k: ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t[k])
     news, everything, coming = items('news'), items('all'), items('next')
     dl = f'<a class="btn" href="{DOWNLOAD}">{t["dl"]}</a><a class="btn" href="{DOWNLOAD_LINUX}">{t["dl_l"]}</a>'
+    apps = f'<span>{t["apps"]} <a href="{DOWNLOAD}">Windows</a> · <a href="{DOWNLOAD_LINUX}">Linux</a></span>'
     def plan(i, n, p, s, li):
         return f'<article{" class=best" if i == 3 else ""}><h3>{n}</h3><p class="price">{p} <small>{s}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></article>'
     plans = ''.join(plan(i, *x) for i, x in enumerate(t['plans']))
@@ -331,7 +332,7 @@ def page(lang, t):
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/studio/hero-1200.webp 1200w, /assets/studio/hero-2000.webp 2000w" imagesizes="{SIZES["hero"]}" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/site/launch.css?v=32" />
+  <link rel="stylesheet" href="/css/site/launch.css?v=33" />
   <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -349,8 +350,8 @@ def page(lang, t):
       <h1 id="title"><span class="l"><span>{t["h1"][0]}</span></span> <span class="l"><span>{t["h1"][1]}</span></span></h1>
       <div class="pitch">
         <p class="lead">{t["lead"]}</p>
-        <p class="acts">{go}{dl}<a class="btn" href="#pricing">{t["see"]}</a></p>
-        <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}</p>
+        <p class="acts">{go}<a class="btn" href="#pricing">{t["see"]}</a></p>
+        <p class="facts">{"<span>" + "</span><span>".join(t["facts"]) + "</span>"}{apps}</p>
       </div>
       </div>
       <div class="deck">{nw16(t)}</div>
@@ -411,7 +412,7 @@ def page(lang, t):
   </footer>
   {REF_JS}
   {CLIP_JS}
-  <script type="module" src="/scripts/site/main.js?v=51"></script>
+  <script type="module" src="/scripts/site/main.js?v=52"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "68c7ef0c25164ef5bee363e8338dc61b"}}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Site Pulse: cookie-less page views, clicks and time on page (see the Privacy Policy) --><script src="https://site-pulse.bns-foundry-site.workers.dev/p.js" data-s="nw" defer></script>
 </body>

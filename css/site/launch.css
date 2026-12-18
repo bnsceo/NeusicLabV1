@@ -53,10 +53,11 @@ section{padding-block:var(--sec) 0}
 .hero h1::after{content:'';display:block;height:clamp(6px,.7vw,11px);margin-top:.12em;background:linear-gradient(180deg,var(--chrome-hi),var(--chrome-lo) 60%,var(--chrome-dark))} /* the logo's chrome underline */
 .deck{grid-column:8/-1;align-self:center;display:grid;gap:14px;justify-items:end}
 /* the NW-16 drum machine: case picture, WebGL canvas (pads, screen, knob) and the SVG labels and buttons, stacked and tilted as one */
+.facts a{color:var(--ink)}.facts a:hover{color:var(--cyan)}
 .nw16{position:relative;width:100%;max-width:600px;aspect-ratio:680/580;rotate:-8deg;margin:4% 7% 6% 0;filter:drop-shadow(0 34px 38px rgb(0 0 0/.55))}
 .nw16>*{position:absolute;inset:0;width:100%;height:100%}
 .nw16 img{clip-path:inset(.5% .3% round 4.9% / 5.7%)}.nw16.gl img{visibility:hidden} /* the case picture's corners are not see-through: clip them to the case */
-.nw16 canvas{opacity:0;transition:opacity .4s}.nw16.gl canvas{opacity:1}
+.nw16 canvas{opacity:0}.nw16.gl canvas{opacity:1} /* pads.js fades it in with its power-on sweep */
 .nw16 svg{fill:#181916;font-family:Archivo,Arial,sans-serif;font-weight:700;user-select:none;-webkit-user-select:none}
 .nw16 .name{fill:#eee;font-size:19px;letter-spacing:-1px}.nw16 .mono{fill:#e7e8dd;font:700 13px ui-monospace,monospace}
 .nw16 .pads{font-size:17px}.nw16 .row text{fill:#f2eee4}.nw16 .row[aria-pressed=true] text{fill:#e3fa49}
@@ -157,27 +158,30 @@ section{padding-block:var(--sec) 0}
   .plans,.pair{grid-template-columns:1fr}
   .qa h3,.qa p{grid-column:1/-1}
 }
+@media (max-width:860px){
+  .hero .copy,.hero .pitch{display:contents}
+  .hero h1{grid-column:1/-1;order:1}.deck{order:2;margin-top:0}.hero .lead{order:3}.hero .acts{order:4}.hero .facts{order:5}
+  .hero .lead,.hero .acts,.hero .facts{grid-column:1/-1;margin-top:20px}
+  .hero .nw16{width:94%;margin:5% auto 3%}
+}
 @media (max-width:480px){
   :root{--body:17px}
+  .top{column-gap:4px}
   .brand span{display:none}
   .top .btn{padding:12px 14px;font-size:15px}
-  .top nav{padding:0 calc(var(--m) - 9px)}.top nav a{padding:12px 9px;font-size:14px}
+  .top nav{padding:0 calc(var(--m) - 7px)}.top nav a{padding:12px 7px;font-size:14px}
   .pitch{gap:20px}.pitch .acts{gap:8px}.pitch .btn{padding:14px 16px}
   .book{grid-template-columns:96px 1fr}
 }
 @media not all{*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Below the hero, each part of a section rises into place once (motion.js); nothing is hidden unless that script runs */
-.js-reveal [data-r]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
-.js-reveal [data-r].in{opacity:1;transform:none}
-.js-reveal.fade [data-r]{transform:none}
+
 
 /* 4D: the record plays a beat; the hero's layers sit at different depths (mouse or phone tilt); the screens fly in through depth as you scroll */
-.kick .hero h1::after{filter:brightness(1.7) drop-shadow(0 0 14px var(--cyan))}
-.snare .hero h1::after{filter:brightness(1.4) drop-shadow(0 0 10px var(--pink))}
+.hero h1::after{filter:brightness(calc(1 + var(--pulse,0) * .7)) drop-shadow(0 0 calc(var(--pulse,0) * 14px) var(--hue,var(--cyan)))} /* pads.js: GSAP tweens --pulse on each kick and snare */
 @media all{
   .hero .copy{translate:calc(var(--mx,0) * -16px) calc(var(--my,0) * -10px);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
-  .hero h1::after{transition:filter .12s}
   @supports (animation-timeline:view()){
     .hero,.shot{perspective:1500px}
     .hero .screen,.shot figure{transform-origin:50% 100%;animation:fly linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
@@ -197,8 +201,8 @@ section{padding-block:var(--sec) 0}
 .world canvas{position:absolute;inset:0;width:100%;height:100%}
 
 .world .cap{z-index:1}
-.world .cap{list-style:none;margin:0;padding:0;position:absolute;left:var(--gutter,clamp(16px,4vw,64px));bottom:clamp(32px,9vh,96px);max-width:min(560px,86vw);pointer-events:none}
-.world .cap li{position:absolute;bottom:0;left:0;opacity:0;width:max-content;max-width:min(560px,86vw)}
+.world .cap{list-style:none;margin:0;padding:0;position:absolute;left:var(--gutter,clamp(16px,4vw,64px));top:clamp(96px,16vh,168px);max-width:min(560px,86vw);pointer-events:none}
+.world .cap li{position:absolute;top:0;left:0;opacity:0;width:max-content;max-width:min(560px,86vw)}
 .world .cap h2{font-size:clamp(40px,5.4vw,88px);line-height:.95;background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 4px 40px #040612;animation:none!important;opacity:1;transform:none;translate:none;scale:none;rotate:none}
 .world .cap p{margin-top:16px;font-size:clamp(17px,1.4vw,21px);text-shadow:0 2px 18px #040612}
 @media (min-width:861px) and (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}

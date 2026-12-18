@@ -3,6 +3,7 @@
 // a block per clip; then the channel rack's steps as a wall of pads that opens as you pass; the piano roll's notes hanging in the air beside
 // a keyboard; the mixer as a console of strips (pan, fader, meters, M and S); and the record at the end. The pad board's beat makes it all pulse.
 import * as THREE from 'three';
+import { gsap } from 'gsap';
 import { on as onBeat } from './beat.js';
 import DNA from './dna.json';
 
@@ -13,7 +14,7 @@ const BAR = 8; // world units per bar on the road
 
 function start() {
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); renderer.setClearColor(0x000000, 0); } catch (e) { document.documentElement.classList.remove('world-on'); return; }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); renderer.setClearColor(0x000000, 0); } catch (e) { document.documentElement.classList.remove('world-on'); dispatchEvent(new Event('resize')); return; } // the section folds away: ScrollTrigger measures the page again
   const small = innerWidth < 700;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.25 : 1.75));
   // no tone mapping: the studio's colours stay as punchy as they are in the app
@@ -152,6 +153,7 @@ function start() {
   const uOf = (s2) => { let a = 0, b = N; while (b - a > 1) { const m = (a + b) >> 1; if (cum[m] <= s2) a = m; else b = m; } return (a + (s2 - cum[a]) / Math.max(1e-9, cum[b] - cum[a])) / N; };
 
   let kick = 0, p = 0, pTo = 0, last = performance.now(), t0 = last;
+  const words = gsap.timeline({ paused: true });
   onBeat((row) => { if (row === 0) kick = 1; else if (row === 1) kick = Math.max(kick, 0.6); });
   const progress = () => { const r = sec.getBoundingClientRect(); pTo = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
   addEventListener('scroll', progress, { passive: true }); progress(); p = pTo;
@@ -173,7 +175,7 @@ function start() {
     for (const m of [panels, chips, slots, capsF, meters, ms, knobs]) m.instanceMatrix.needsUpdate = true; meters.instanceColor.needsUpdate = true;
     disc.rotation.z -= dt * (0.6 + kick * 2); arch.rotation.z = disc.rotation.z; // the logo spins with the record
     // the words for the part you are flying through
-    caps.forEach((li) => { const a = +li.dataset.a, b = +li.dataset.b; const v = Math.min(THREE.MathUtils.smoothstep(p, a, a + 0.02), 1 - THREE.MathUtils.smoothstep(p, b - 0.02, b)); li.style.opacity = v.toFixed(3); li.style.translate = `0 ${((1 - v) * 24).toFixed(1)}px`; });
+    words.seek(p, false);
     renderer.render(scene, camera);
   }
   const size = () => { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
@@ -189,6 +191,13 @@ function start() {
   const at = (z) => sOf(uAtZ(z)); // the scroll progress at which the camera reaches z
   const marks = [[0, at(-ROAD * 0.85)], [at(-ROAD * 0.85), at(ZB)], [at(ZB), at(ZC_END + 8)], [at(ZC_END + 8), at(ZD - 6)], // each title comes in as the one before it goes, ahead of its part (Anderson: "the titles need to come before the 3D")
     [Math.max(at(ZD - 6), Math.min(at(ZE + 22), 0.975)), 1.5]];
-  caps.forEach((li, i) => { if (marks[i]) { li.dataset.a = marks[i][0]; li.dataset.b = marks[i][1]; } });
+  // Each title arrives ahead of its part and leaves before the camera flies into it, so the 3D never runs through the words and no title
+  // stays up for more than about a screen and a half of scrolling (taste-skill: a pinned title earns two screens). A GSAP timeline laid
+  // out on the scroll (0..1) and seeked to the camera's smoothed place, so the words move with the flight.
+  const HOLD = 0.15, FADE = 0.02;
+  caps.forEach((li, i) => { if (!marks[i]) return; const a = marks[i][0], last = i === caps.length - 1, out = last ? 2 : Math.min(marks[i][1], a + HOLD);
+    words.fromTo(li, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: FADE, ease: 'power2.out', immediateRender: false }, a); // the one before is gone by now: titles never overlap
+    if (!last) words.to(li, { autoAlpha: 0, y: -20, duration: FADE, ease: 'power2.in' }, out - FADE); });
+  gsap.set(caps, { autoAlpha: 0 }); words.seek(p, false);
 }
 if (cv && !false /* the owner wants the page to move even with the phone's reduce-motion setting on */) start();

@@ -2,7 +2,8 @@
 // The case is a picture; one fragment shader draws the pads, LED screen, knob and buttons over it; the SVG on top holds the labels and the
 // buttons you press. Pick a drum on the right, tap its 16 steps, press the orange button. It plays the Studio's lo-fi jazz kit.
 import * as T from 'three';
-import { emit } from './beat.js'; // the page's chrome underline pulses on the kick and snare
+import { gsap } from 'gsap';
+import { emit, on as onBeat } from './beat.js';
 
 const box = document.querySelector('.nw16'), canvas = box.querySelector('canvas'), $ = (id) => document.getElementById(id);
 const keys = [...box.querySelectorAll('.key')], rows = [...box.querySelectorAll('.row')], play = $('play'), knob = $('volume');
@@ -105,10 +106,23 @@ function setup() {
   size(); addEventListener('resize', () => { size(); draw(); });
   draw = () => { U.channel.value = row; U.bits.value = bits[row]; U.volume.value = level; if (!failed) renderer.render(scene, camera); };
   draw();
-  if (!failed) box.classList.add('gl');
+  if (!failed) { box.classList.add('gl'); powerOn(); }
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); failed = true; box.classList.remove('gl'); });
 }
+// The machine switches on once its shader is up: the screen fades in, then a light runs across the 16 pads (GSAP)
+function powerOn() {
+  const sweep = { s: -2 };
+  gsap.timeline()
+    .fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power1.out' })
+    .to(sweep, { s: 18, duration: 1.1, ease: 'power1.inOut', onUpdate: () => { if (playing) return; for (let i = 0; i < 16; i++) hit[i] = Math.max(0, 1 - Math.abs(sweep.s - i) / 1.6); draw(); } }, 0.15)
+    .add(() => { if (!playing) { hit.fill(0); draw(); } });
+}
 try { setup(); } catch (e) { /* no WebGL: the case picture and the SVG pads stay */ }
+
+// The headline's chrome underline pulses with the kick and the snare (GSAP drives --pulse, the CSS turns it into light)
+const h1 = document.querySelector('.hero h1'); // on the headline only: a variable on the page root would restyle the whole page every frame
+if (h1) onBeat((r) => { if (r > 1) return; h1.style.setProperty('--hue', r ? 'var(--pink)' : 'var(--cyan)');
+  gsap.fromTo(h1, { '--pulse': r ? 0.75 : 1 }, { '--pulse': 0, duration: 0.32, ease: 'power2.out', overwrite: true }); });
 
 function refresh() {
   keys.forEach((k, i) => k.setAttribute('aria-pressed', String(!!(bits[row] & (1 << i)))));
